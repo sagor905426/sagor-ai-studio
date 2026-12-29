@@ -120,6 +120,61 @@ body.editing{padding-bottom:0}
 .chatBar{display:flex;gap:8px;padding:8px 0 2px}
 .chatBar input{flex:1;min-width:0;padding:13px;border-radius:999px;border:1px solid #333;background:#1c1c24;color:#fff;font-size:15px}
 .chatBar button{background:linear-gradient(135deg,#12c9dc,#ec4899);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer;white-space:nowrap}
+
+/* ===== Attractive features design v11 ===== */
+:root{--grad:linear-gradient(135deg,#12c9dc,#7c3aed 55%,#ec4899)}
+body{background:radial-gradient(900px 500px at 85% -5%,#7c3aed33,transparent 60%),radial-gradient(800px 480px at -10% 30%,#0ea5e92b,transparent 60%),#050508}
+.card{background:linear-gradient(180deg,#14141bee,#0d0d13f5)}
+.card h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;letter-spacing:.2px}
+.btn{background:var(--grad);color:#fff;box-shadow:0 6px 18px #7c3aed55;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.96);box-shadow:0 2px 8px #7c3aed66}
+button{transition:transform .15s}button:active{transform:scale(.97)}
+input[type=range]{accent-color:#ec4899;height:28px}
+select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #12c9dc;border-color:transparent}
+/* Hero: animated gradient + floating orbs */
+.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#0ea5e9,#2563eb 35%,#7c3aed 70%,#ec4899);background-size:220% 220%;animation:heroShift 9s ease-in-out infinite alternate}
+@keyframes heroShift{from{background-position:0% 30%}to{background-position:100% 70%}}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.hero:before{width:190px;height:190px;right:-50px;top:-70px;background:radial-gradient(circle at 35% 35%,#ffffffcc,#12c9dc55 60%,transparent 72%);animation:floaty 5s ease-in-out infinite alternate}
+.hero:after{width:130px;height:130px;left:-40px;bottom:-60px;background:radial-gradient(circle at 35% 35%,#ffffffb3,#ec489955 60%,transparent 72%);animation:floaty 6.5s ease-in-out infinite alternate-reverse}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(18px)}}
+.hero h1{position:relative;z-index:1;text-shadow:0 3px 18px #0006}
+.hero p{position:relative;z-index:1}
+.getStarted{position:relative;z-index:1;box-shadow:0 10px 26px #0007;animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 10px 26px #0007}50%{box-shadow:0 10px 34px #ffffff88}}
+.heroBadge{position:relative;z-index:1;display:inline-block;background:#ffffff2b;border:1px solid #ffffff66;backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:12px}
+/* Feature strip */
+.featStrip{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 8px;scrollbar-width:none}
+.featStrip::-webkit-scrollbar{display:none}
+.featCard{flex:0 0 148px;border:1px solid #ffffff1f;border-radius:20px;padding:16px 14px;color:#fff;text-align:left;cursor:pointer;box-shadow:0 10px 24px #0008}
+.featCard b{display:block;font-size:30px;margin-bottom:8px}
+.featCard span{font-weight:900;font-size:15px;display:block;line-height:1.3}
+.featCard small{color:#ffffffd9;font-size:12px;line-height:1.35;display:block;margin-top:4px}
+.featCard:nth-child(1){background:linear-gradient(145deg,#db2777,#7c3aed)}
+.featCard:nth-child(2){background:linear-gradient(145deg,#0891b2,#2563eb)}
+.featCard:nth-child(3){background:linear-gradient(145deg,#059669,#0ea5e9)}
+.featCard:nth-child(4){background:linear-gradient(145deg,#d97706,#db2777)}
+.featCard:nth-child(5){background:linear-gradient(145deg,#7c3aed,#2563eb)}
+.featCard:nth-child(6){background:linear-gradient(145deg,#0f766e,#65a30d)}
+.featTitle{padding:2px 20px 0;margin:6px 0 8px;font-size:19px}
+/* Tool cards: colorful glass */
+.toolList button{background:linear-gradient(160deg,#26262ee6,#17171f);border:1px solid #ffffff1a;box-shadow:0 8px 20px #0007;line-height:1.5}
+.toolList button:nth-child(4n+1){border-top:3px solid #12c9dc}
+.toolList button:nth-child(4n+2){border-top:3px solid #ec4899}
+.toolList button:nth-child(4n+3){border-top:3px solid #facc15}
+.toolList button:nth-child(4n){border-top:3px solid #22c55e}
+.homeActions button{box-shadow:0 12px 28px #0009}
+/* Bottom nav glass + active pill */
+.bottomNav{background:#0c0c12e6;backdrop-filter:blur(14px)}
+.bottomNav button{border-radius:16px;margin:0 3px;padding:4px 0}
+.bottomNav button.active{background:linear-gradient(135deg,#12c9dc2e,#ec48992e);color:#fff}
+/* Chat + prompt polish */
+.chatBubble.bot{background:linear-gradient(160deg,#26262e,#1a1a22)}
+.promptChips button{border-color:#7c3aed66;background:linear-gradient(135deg,#26262e,#1e1b2e)}
+/* Section entrance */
+.card:not(.hidden){animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero,.hero:before,.hero:after,.getStarted,.card:not(.hidden){animation:none}}
 </style></head><body>
 <header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
@@ -136,16 +191,26 @@ body.editing{padding-bottom:0}
 
 
 <section id="home" class="card">
-<div class="hero"><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট আর সাউন্ড — সব এডিটিং এক অ্যাপে, একদম ফ্রি।</p>
+<div class="hero"><span class="heroBadge">⭐ একদম ফ্রি • কোনো ওয়াটারমার্ক নেই</span><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট আর সাউন্ড — সব এডিটিং এক অ্যাপে, একদম ফ্রি।</p>
 <button class="getStarted" onclick="show('feed')">Get started →</button></div>
 <div class="homeActions"><button class="newVideo" onclick="show('editor')">🎬<br>New video</button>
 <button class="editPhoto" onclick="show('photo')">📷<br>Edit photo</button></div>
+<h2 class="featTitle">🔥 জনপ্রিয় ফিচার</h2>
+<div class="featStrip">
+<button class="featCard" onclick="show('sound')"><b>🎤</b><span>গান–বাজনা আলাদা</span><small>কণ্ঠ আর মিউজিক আলাদা ফাইল</small></button>
+<button class="featCard" onclick="show('chat')"><b>💬</b><span>AI সহকারী চ্যাট</span><small>বললেই সব এডিট অটো</small></button>
+<button class="featCard" onclick="show('sound')"><b>🎙️</b><span>ভয়েস পরিষ্কার</span><small>নয়েজ রিমুভ এক ক্লিকে</small></button>
+<button class="featCard" onclick="show('video')"><b>✨</b><span>ঝাপসা ভিডিও HD</span><small>শার্প + 1080p আপস্কেল</small></button>
+<button class="featCard" onclick="show('copyright')"><b>©️</b><span>কপিরাইট চেক</span><small>আপলোডের আগে ঝুঁকি জানো</small></button>
+<button class="featCard" onclick="show('feed')"><b>🖼️</b><span>ফ্রি টেমপ্লেট</span><small>ছবি দিলেই ডিজাইন তৈরি</small></button>
+</div>
 <div class="homeTools"><h2>সব টুল</h2><div class="toolList">
 <button onclick="show('feed')">▦<br>Templates</button><button onclick="show('editor')">🎞️<br>CapCut এডিটর</button>
 <button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
 <button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
 <button onclick="show('video')">🎬<br>ভিডিও টুল</button><button onclick="show('ailab')">🤖<br>AI Lab</button>
 <button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button>
+<button onclick="show('copyright')">©️<br>কপিরাইট চেক</button>
 </div></div></section>
 <section id="feed" class="card hidden">
 <div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor AI" oninput="filterFeed(this.value)"> 🔍</div></div>
@@ -156,14 +221,17 @@ body.editing{padding-bottom:0}
 <button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
 <button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
 <button onclick="show('templates')">🖼️<br>টেমপ্লেট</button><button onclick="show('editor')">🎞️<br>এডিটর</button>
-<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button></div></section>
+<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button>
+<button onclick="show('copyright')">©️<br>কপিরাইট চেক</button></div></section>
 <section id="chat" class="card hidden"><h2>💬 AI সহকারী — বললেই সব অটো হবে</h2>
 <p><small>লিখো বা 🎙️ চেপে বলো, বাকি সব আমি নিজে করব — ম্যানুয়াল কিছু করতে হবে না। ফাইল লাগলে শুধু ফাইলটা বেছে দাও, তারপরের কাজ অটো চলবে।</small></p>
 <div id="chatLog"></div>
 <div class="promptChips" style="padding:6px 0 2px">
 <button onclick="chatExample('ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো')">✨ ভিডিও পরিষ্কার + 1080p + ডাউনলোড</button>
 <button onclick="chatExample('ভয়েসটা পরিষ্কার করে দাও')">🎙️ ভয়েস পরিষ্কার</button>
+<button onclick="chatExample('বাজনা থেকে গান আলাদা করে ডাউনলোড করো')">🎤 গান–বাজনা আলাদা</button>
 <button onclick="chatExample('গোলাপি ইফেক্ট, ব্যাকগ্রাউন্ড কালো, লেখা: অসমাপ্ত ভালোবাসা')">ইফেক্ট + লেখা</button>
+<button onclick="chatExample('কপিরাইট চেক করো')">©️ কপিরাইট চেক</button>
 <button onclick="chatExample('তুমি কি কি পারো?')">কি কি পারো?</button></div>
 <div class="chatBar"><input id="chatInput" type="text" placeholder="💬 লিখো: ঝাপসা ভিডিও পরিষ্কার করো, ভয়েস পরিষ্কার করো…" onkeydown="if(event.key==='Enter')sendChat()">
 <button id="chatMicBtn" onclick="startVoice('chat')" title="ভয়েস কমান্ড">🎙️</button>
@@ -171,6 +239,56 @@ body.editing{padding-bottom:0}
 <div class="promptMsg" id="chatMsg" style="padding:2px 2px"></div>
 <p><small id="chatHistNote"></small>
 <button class="btn" onclick="clearChatHistory()">🗑️ চ্যাট হিস্টোরি মুছো</button></p></section>
+
+<section id="copyright" class="card hidden"><h2>©️ কপিরাইট রিস্ক চেকার</h2>
+<p><small>ভিডিও আপলোডের আগে কয়েকটা প্রশ্নের উত্তর দাও — আমি ক্লেইম/স্ট্রাইকের <b>ঝুঁকি কতটা</b> আন্দাজ করে বলব আর ঝুঁকি কমানোর উপায় দেব।</small></p>
+<p style="background:#3b2f12;border:1px solid #a16207;border-radius:12px;padding:10px"><small>⚠️ <b>গুরুত্বপূর্ণ:</b> এই চেকার কোনো গ্যারান্টি দিতে পারে না। এটা YouTube/Facebook-এর ডাটাবেস (Content ID / Rights Manager) স্ক্যান করে না — শুধু তোমার উত্তরের ভিত্তিতে ঝুঁকি আন্দাজ করে। "ঝুঁকি কম" মানেই ক্লেইম আসবে না, এমন নয়; আবার "ঝুঁকি বেশি" মানেই স্ট্রাইক নিশ্চিত, তাও নয়। শেষ সিদ্ধান্ত সবসময় প্ল্যাটফর্ম আর কপিরাইট মালিকের।</small></p>
+<div class="grid">
+<label>🎬 ভিডিও/ছবির মূল অংশ কার?
+<select id="crVideo"><option value="own">নিজের বানানো / নিজের তোলা</option>
+<option value="ai">AI দিয়ে নিজে বানানো</option>
+<option value="licensed">লাইসেন্স/অনুমতি নেওয়া</option>
+<option value="free">ফ্রি স্টক (Pixabay/Pexels ইত্যাদি)</option>
+<option value="others-short">অন্যের ভিডিওর ছোট অংশ</option>
+<option value="others-long">অন্যের ভিডিওর বড় অংশ / পুরোটা</option>
+<option value="unknown">জানি না</option></select></label>
+<label>🎵 গান/মিউজিক কোথা থেকে?
+<select id="crMusic"><option value="none">মিউজিক নেই</option>
+<option value="own">নিজের বানানো</option>
+<option value="library">YouTube Audio Library / Facebook Sound Collection</option>
+<option value="licensed">লাইসেন্স কেনা/অনুমতি আছে</option>
+<option value="free">ফ্রি/নো-কপিরাইট লেখা ছিল</option>
+<option value="popular">জনপ্রিয় গান / সিনেমার গান</option>
+<option value="unknown">জানি না কোথা থেকে</option></select></label>
+<label>🎙️ ভয়েস/কণ্ঠ কার?
+<select id="crVoice"><option value="own">নিজের ভয়েস</option>
+<option value="ai">AI ভয়েস (নিজের স্ক্রিপ্ট)</option>
+<option value="others">অন্যের ভয়েস/ডায়ালগ কেটে বসানো</option>
+<option value="none">ভয়েস নেই</option></select></label>
+<label>✍️ গল্প/স্ক্রিপ্ট কার?
+<select id="crScript"><option value="own">নিজের লেখা</option>
+<option value="ai">AI দিয়ে নিজে বানানো</option>
+<option value="adapted">অন্যের গল্প বদলে লেখা</option>
+<option value="copied">অন্যের লেখা হুবহু</option></select></label>
+<label>🖼️ থাম্বনেইল/ছবি কোথা থেকে?
+<select id="crThumb"><option value="own">নিজের বানানো</option>
+<option value="ai">AI দিয়ে বানানো</option>
+<option value="free">ফ্রি স্টক ছবি</option>
+<option value="others">অন্যের ছবি/পোস্টার/স্ক্রিনশট</option></select></label>
+<label>⏱️ অন্যের অংশ মোট কত সেকেন্ড?
+<input id="crSeconds" type="number" min="0" max="3600" value="0"></label>
+<label>💰 মনিটাইজেশন/আয় করবে?
+<select id="crMoney"><option value="yes">হ্যাঁ, আয় করতে চাই</option>
+<option value="no">না, শুধু শখে</option></select></label>
+<label>🔁 আগের ভিডিও আবার আপলোড (reused)?
+<select id="crReused"><option value="no">না, নতুন ভিডিও</option>
+<option value="own-again">নিজের পুরনো ভিডিও আবার</option>
+<option value="others-again">অন্যের ভিডিও আবার আপলোড</option></select></label>
+</div>
+<p><button class="btn" onclick="checkCopyrightRisk()">©️ ঝুঁকি চেক করো</button></p>
+<div id="crResult"></div>
+<p><small>✅ সবচেয়ে নিরাপদ পথ: নিজের ভিডিও + নিজের/AI স্ক্রিপ্ট + নিজের ভয়েস + Audio Library-র মিউজিক। আপলোডের পর YouTube Studio-তে "Checks" আর Facebook-এ Rights Manager-এর নোটিফিকেশন দেখে নাও — ক্লেইম এলে ভিডিও মুছে আবার বানানোই ভালো, বারবার আপিল নয়। লাইসেন্স কিনলে রসিদ/স্ক্রিনশট রেখে দাও।</small></p>
+</section>
 <section id="projects" class="card hidden"><h2>📁 Projects</h2><p><small>তোমার চলতি প্রজেক্ট এখান থেকে খোলো।</small></p><div class="toolList">
 <button onclick="show('editor')">🎞️<br>ভিডিও প্রজেক্ট</button><button onclick="show('templates')">🖼️<br>টেমপ্লেট প্রজেক্ট</button>
 <button onclick="show('photo')">📷<br>ফটো প্রজেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button></div>
@@ -262,7 +380,10 @@ body.editing{padding-bottom:0}
 <button onclick="soundPromptExample('ভলিউম বাড়াও')">ভলিউম বাড়াও</button>
 <button onclick="soundPromptExample('ইকো দাও, রিভার্ব দাও')">ইকো + রিভার্ব</button>
 <button onclick="soundPromptExample('পিচ বাড়াও')">পিচ বাড়াও</button>
-<button onclick="soundPromptExample('বেস বুস্ট করো, ফেড আউট দাও')">বেস + ফেড আউট</button></div>
+<button onclick="soundPromptExample('বেস বুস্ট করো, ফেড আউট দাও')">বেস + ফেড আউট</button>
+<button onclick="soundPromptExample('বাজনা থেকে গান আলাদা করো')">🎤 বাজনা থেকে গান আলাদা</button>
+<button onclick="soundPromptExample('শুধু বাজনা দাও, ভয়েস সরাও')">🎵 শুধু বাজনা (কারাওকে)</button>
+<button onclick="soundPromptExample('separate vocals and music')">separate vocals</button></div>
 <div class="promptMsg" id="soundPromptMsg" style="padding:2px 2px"></div>
 <div class="grid">
 <label>ভলিউম<input id="avol" type="range" min="0" max="200" value="100"></label>
@@ -291,6 +412,18 @@ body.editing{padding-bottom:0}
 <button class="btn" onclick="aa.muted=!aa.muted">🔇 মিউট/আনমিউট</button>
 <button class="btn" id="recBtn" onclick="toggleRec()">🎙️ রেকর্ড</button>
 <button class="btn" onclick="exportAudio()">⬇️ সাউন্ড ডাউনলোড (WAV)</button></p>
+<h3>🎤 গান–বাজনা আলাদা (Vocal / Music Separation)</h3>
+<p><small>গানের ফাইল দিয়ে আলাদা করলেই কণ্ঠ (গান) আর বাজনা (মিউজিক) দুটো আলাদা ফাইল হবে — শোনা ও ডাউনলোড দুটোই যাবে। স্টেরিও গানে সবচেয়ে ভালো কাজ করে।</small></p>
+<div class="grid">
+<label>🎚️ আলাদা করার মাত্রা <span id="sepVal">70%</span><input id="sepAmt" type="range" min="10" max="100" value="70" oninput="sepVal.textContent=this.value+'%'"></label>
+</div>
+<p><button class="btn" id="sepBtn" onclick="separateSound()">🎤 গান–বাজনা আলাদা করো</button></p>
+<p>🎤 কণ্ঠ (শুধু গান)<br><audio id="sepVocalAudio" controls style="width:100%"></audio><br>
+<button class="btn" onclick="downloadSeparated('vocal')">⬇️ কণ্ঠ ডাউনলোড (WAV)</button></p>
+<p>🎵 বাজনা (শুধু মিউজিক)<br><audio id="sepMusicAudio" controls style="width:100%"></audio><br>
+<button class="btn" onclick="downloadSeparated('music')">⬇️ বাজনা ডাউনলোড (WAV)</button>
+<button class="btn" onclick="downloadSeparated('both')">⬇️ দুটোই ডাউনলোড</button></p>
+<p><small id="sepMsg">গান দিলে এখানে কণ্ঠ আর বাজনা আলাদা হয়ে আসবে। চ্যাটে বললেও হবে: "বাজনা থেকে গান আলাদা করো"</small></p>
 <p><small id="smsg">ভয়েস/গান ফাইল দিয়ে "ভয়েসটা পরিষ্কার করে দাও" লিখলেই বা বললেই নয়েজ কমিয়ে কণ্ঠ স্পষ্ট হবে। তারপর ডাউনলোড করো।</small></p>
 </section>
 
@@ -423,7 +556,7 @@ body.editing{padding-bottom:0}
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 install.onclick=async()=>{if(deferred)deferred.prompt();else alert('ব্রাউজার মেনু থেকে Install / Add to Home Screen দাও')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-function show(id){['home','feed','ailab','chat','projects','me','photo','video','bg','sound','effects','trans','editor','templates'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+function show(id){['home','feed','ailab','chat','projects','me','photo','video','bg','sound','effects','trans','editor','templates','copyright'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
 if(id==='chat')renderChat();
 let nav=id==='home'?'editor':(['editor','feed','ailab','projects','me'].includes(id)?id:(id==='templates'?'feed':'ailab'));
 document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===nav));document.body.classList.toggle('editing',id==='editor');window.scrollTo(0,0)}
@@ -582,7 +715,7 @@ appbg.oninput=()=>document.body.style.background=appbg.value;
 let audioBuf=null,audioBufOrig=null,audioCleaned=false,cleaningVoice=false,actx=null,srcNode=null,gainNode=null,bassNode=null,trebNode=null;
 afile.onchange=async e=>{let f=e.target.files[0];if(!f)return;aa.src=URL.createObjectURL(f);
 try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
-audioBuf=await actx.decodeAudioData(await f.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;
+audioBuf=await actx.decodeAudioData(await f.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;clearSeparated();
 ae.value=Math.min(10,Math.floor(audioBuf.duration));
 smsg.textContent='সাউন্ড তৈরি: '+audioBuf.duration.toFixed(1)+' সেকেন্ড — এখন "ভয়েসটা পরিষ্কার করে দাও" বললেই নয়েজ কমবে 🎙️'}catch(err){smsg.textContent='এই ফাইলটি পড়া যায়নি, অন্য অডিও দাও।'}};
 avol.oninput=()=>aa.volume=Math.min(1,avol.value/100);
@@ -695,6 +828,88 @@ finally{cleaningVoice=false;vcleanBtn.textContent='🎙️ ভয়েস প�
 function resetSoundVoice(){if(!audioBufOrig){smsg.textContent='আগে সাউন্ড ফাইল দাও';return}
 audioBuf=audioBufOrig;audioCleaned=false;aa.src=URL.createObjectURL(bufferToWav(audioBufOrig));
 smsg.textContent='আগের (অরিজিনাল) সাউন্ড ফিরিয়ে আনা হয়েছে'}
+
+// VOCAL-SEPARATION-START: center-channel vocal extraction (mid/side spectral mask), pure/testable
+function detectSeparation(low){return /(বাজনা|মিউজিক|music|instrumental).*(গান|ভয়েস|কণ্ঠ|vocal).*(আলাদা|সরাও|বাদ|remove|separate|extract)/.test(low)||
+/(গান|ভয়েস|কণ্ঠ|vocal|voice).*(বাজনা|মিউজিক|music).*(আলাদা|সরাও|বাদ|remove|separate|extract)/.test(low)||
+/(ভোকাল|vocal|কণ্ঠ|গান|ভয়েস|বাজনা|মিউজিক|music).{0,25}(আলাদা|separate|extract|isolat)/.test(low)||
+/(আলাদা|separate).{0,25}(গান|ভয়েস|কণ্ঠ|বাজনা|মিউজিক|vocal|music)/.test(low)||
+/separate\s*(the\s*)?(vocals?|voice|music|instrumental)|vocal\s*(remover|removal|extraction|isolation)|remove\s*(the\s*)?(vocals?|voice|singing)|instrumental\s*(version|track|only)?|karaoke|কারাওকে/.test(low)||
+/শুধু\s*(বাজনা|মিউজিক|কণ্ঠ|গান|ভয়েস)|only\s*(music|instrumental|vocals?|voice)/.test(low)}
+function separationTarget(low){
+if(/শুধু\s*(বাজনা|মিউজিক)|only\s*(music|instrumental)|instrumental|karaoke|কারাওকে|ভয়েস\s*(সরাও|বাদ|রিমুভ)|remove\s*(the\s*)?(vocals?|voice|singing)|বাজনা\s*(দাও|চাই)/.test(low))return 'music';
+if(/শুধু\s*(কণ্ঠ|গান|ভয়েস)|only\s*(vocals?|voice)|কণ্ঠ\s*(দাও|চাই)|গানটা\s*(দাও|চাই)/.test(low))return 'vocal';
+return 'both'}
+function vocalFreqWeight(f){if(f<70)return 0;if(f<140)return (f-70)/70;
+if(f<=4500)return 1;if(f<=9000)return 1-(f-4500)/4500*.65;
+if(f<=16000)return .35-(f-9000)/7000*.25;return .1}
+async function separateChannels(left,right,sampleRate,strength,onProgress){
+let N=2048,H=512,bins=N/2+1,len=left.length;
+let win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+let frames=Math.max(1,Math.floor((len-N)/H)+1);
+let reL=new Float32Array(N),imL=new Float32Array(N),reR=new Float32Array(N),imR=new Float32Array(N);
+let vocal=new Float32Array(len),norm=new Float32Array(len),prevMask=new Float32Array(bins);
+let s=Math.max(0,Math.min(1,strength));
+let thresh=.68-.28*s,expo=1.25-.55*s;
+for(let fr=0;fr<frames;fr++){let off=fr*H;
+reL.fill(0);imL.fill(0);reR.fill(0);imR.fill(0);
+for(let i=0;i<N;i++){let idx=off+i;if(idx<len){reL[i]=left[idx]*win[i];reR[i]=right[idx]*win[i]}}
+fftInPlace(reL,imL,false);fftInPlace(reR,imR,false);
+for(let b=0;b<bins;b++){
+let midRe=(reL[b]+reR[b])/2,midIm=(imL[b]+imR[b])/2;
+let sideRe=(reL[b]-reR[b])/2,sideIm=(imL[b]-imR[b])/2;
+let midMag=Math.hypot(midRe,midIm),sideMag=Math.hypot(sideRe,sideIm);
+let centerRatio=midMag/(midMag+sideMag+1e-12);
+let mask=Math.max(0,Math.min(1,(centerRatio-thresh)/(1-thresh)));
+mask=Math.pow(mask,expo)*vocalFreqWeight(b*sampleRate/N);
+mask=prevMask[b]*.5+mask*.5;prevMask[b]=mask;
+reL[b]=midRe*mask;imL[b]=midIm*mask;
+if(b>0&&b<bins-1){reL[N-b]=reL[b];imL[N-b]=-imL[b]}}
+fftInPlace(reL,imL,true);
+for(let i=0;i<N;i++){let idx=off+i;if(idx<len){vocal[idx]+=reL[i]*win[i];norm[idx]+=win[i]*win[i]}}
+if(onProgress&&fr%250===249){onProgress(fr/frames);await new Promise(r=>setTimeout(r))}}
+for(let i=0;i<len;i++)vocal[i]=norm[i]>1e-6?vocal[i]/norm[i]:0;
+let musicL=new Float32Array(len),musicR=new Float32Array(len);
+for(let i=0;i<len;i++){musicL[i]=left[i]-vocal[i];musicR[i]=right[i]-vocal[i]}
+return{vocal,musicL,musicR}}
+// VOCAL-SEPARATION-END
+let sepVocalBuf=null,sepMusicBuf=null,separating=false;
+function clearSeparated(){sepVocalBuf=null;sepMusicBuf=null;
+let va=document.getElementById('sepVocalAudio'),ma=document.getElementById('sepMusicAudio');
+if(va)va.removeAttribute('src');if(ma)ma.removeAttribute('src');
+let sm=document.getElementById('sepMsg');
+if(sm)sm.textContent='গান দিলে এখানে কণ্ঠ আর বাজনা আলাদা হয়ে আসবে। চ্যাটে বললেও হবে: "বাজনা থেকে গান আলাদা করো"'}
+async function separateSound(strengthPct){
+if(!audioBufOrig){sepMsg.textContent='আগে গানের ফাইল দাও 🎵 — ফাইল দিলেই অটো আলাদা হবে';
+pendingAuto={kind:'separate',pct:strengthPct==null?+sepAmt.value:strengthPct,target:'both',download:false};
+afile.click();return false}
+if(separating)return false;
+let pct=strengthPct==null?+sepAmt.value:strengthPct;
+sepAmt.value=pct;sepVal.textContent=pct+'%';
+separating=true;sepBtn.textContent='⏳ আলাদা হচ্ছে…';
+try{let buf=audioBufOrig,mono=buf.numberOfChannels<2;
+let left=buf.getChannelData(0),right=mono?left:buf.getChannelData(1);
+let res=await separateChannels(left,right,buf.sampleRate,pct/100,
+p=>{sepMsg.textContent='🎤 গান–বাজনা আলাদা হচ্ছে… '+Math.round(p*100)+'%'});
+actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+sepVocalBuf=actx.createBuffer(2,buf.length,buf.sampleRate);
+sepVocalBuf.copyToChannel(res.vocal,0);sepVocalBuf.copyToChannel(res.vocal,1);
+sepMusicBuf=actx.createBuffer(2,buf.length,buf.sampleRate);
+sepMusicBuf.copyToChannel(res.musicL,0);sepMusicBuf.copyToChannel(res.musicR,1);
+sepVocalAudio.src=URL.createObjectURL(bufferToWav(sepVocalBuf));
+sepMusicAudio.src=URL.createObjectURL(bufferToWav(sepMusicBuf));
+sepMsg.textContent='✅ আলাদা হয়েছে! উপরে 🎤 কণ্ঠ আর 🎵 বাজনা চালিয়ে শোনো, পছন্দমতো ডাউনলোড করো'+
+(mono?' (ফাইলটা মনো ছিল — স্টেরিও গানে আরও পরিষ্কার আলাদা হবে)':'');
+return true}catch(e){sepMsg.textContent='আলাদা করা গেল না, আবার চেষ্টা করো';return false}
+finally{separating=false;sepBtn.textContent='🎤 গান–বাজনা আলাদা করো'}}
+function downloadSeparated(which){
+if(!sepVocalBuf||!sepMusicBuf){sepMsg.textContent='আগে "গান–বাজনা আলাদা করো" চাপো 🎤';return false}
+if(which==='vocal'||which==='both')saveBlob(bufferToWav(sepVocalBuf),'sagor-vocal-only.wav');
+if(which==='music')saveBlob(bufferToWav(sepMusicBuf),'sagor-music-only.wav');
+if(which==='both')setTimeout(()=>saveBlob(bufferToWav(sepMusicBuf),'sagor-music-only.wav'),700);
+sepMsg.textContent='⬇️ ডাউনলোড হয়েছে: '+(which==='vocal'?'শুধু কণ্ঠ 🎤':which==='music'?'শুধু বাজনা 🎵':'কণ্ঠ + বাজনা দুটোই 🎤🎵');
+return true}
+
 function soundPromptExample(t){let el=document.getElementById('soundPrompt');el.value=t;applyPrompt('sound')}
 function applyEqPreset(){let p=eqPreset.value;
 let presets={normal:[0,0],podcast:[-3,5],bass:[12,2],treble:[0,12],phone:[-14,8],radio:[-8,-10],music:[7,6]};
@@ -771,7 +986,7 @@ try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[]
 recorder.ondataavailable=e=>chunks.push(e.data);
 recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());let blob=new Blob(chunks,{type:recorder.mimeType});
 aa.src=URL.createObjectURL(blob);actx=actx||new(window.AudioContext||window.webkitAudioContext)();
-audioBuf=await actx.decodeAudioData(await blob.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;
+audioBuf=await actx.decodeAudioData(await blob.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;clearSeparated();
 ae.value=Math.floor(audioBuf.duration);smsg.textContent='রেকর্ড তৈরি হয়েছে — "ভয়েসটা পরিষ্কার করে দাও" বললেই নয়েজ কমবে 🎙️'};
 recorder.start();recBtn.textContent='⏹️ থামাও'}catch(e){alert('মাইক্রোফোন অনুমতি পাওয়া যায়নি')}}
 
@@ -1075,7 +1290,14 @@ const PROMPT_UI={photo:['photoPrompt','photoPromptMsg','photoMicBtn'],editor:['e
 sound:['soundPrompt','soundPromptMsg','soundMicBtn'],video:['videoPrompt','videoPromptMsg','videoMicBtn'],
 chat:['chatInput','chatMsg','chatMicBtn']};
 function applySoundPrompt(low,applied,msg){
-if(detectVoiceClean(low)){let pct=parseVoiceCleanStrength(low,+vclean.value);
+if(detectSeparation(low)){let target=separationTarget(low);
+let wantDl=/ডাউনলোড|download/.test(low);
+if(!audioBufOrig){msg.textContent='🎤 আগে গানের ফাইল দাও — ফাইল দিলেই অটো গান–বাজনা আলাদা হবে';
+pendingAuto={kind:'separate',pct:+sepAmt.value,target,download:wantDl};afile.click();
+applied.push('গান দিলেই কণ্ঠ–বাজনা আলাদা হবে 🎤')}
+else{separateSound().then(ok=>{if(ok&&wantDl)downloadSeparated(target)});
+applied.push('গান–বাজনা আলাদা হচ্ছে 🎤🎵'+(wantDl?' + ডাউনলোড':''))}}
+else if(detectVoiceClean(low)){let pct=parseVoiceCleanStrength(low,+vclean.value);
 if(!audioBufOrig){msg.textContent='🎙️ আগে ভয়েস/সাউন্ড ফাইল দাও বা রেকর্ড করো — ফাইল দিলেই অটো পরিষ্কার হবে';
 pendingAuto={kind:'voice-clean',pct};afile.click();applied.push('ফাইল দিলেই ভয়েস পরিষ্কার হবে 🎙️')}
 else{cleanSoundVoice(pct);applied.push('ভয়েস পরিষ্কার হচ্ছে (নয়েজ কমানো '+pct+'%) 🎙️')}}
@@ -1100,7 +1322,7 @@ let eq=/পডকাস্ট|podcast/.test(low)?'podcast':/বেস বুস�
 /রেডিও|radio/.test(low)?'radio':/ফোনের মতো|phone/.test(low)?'phone':null;
 if(eq){eqPreset.value=eq;applyEqPreset();applied.push('ইকুয়ালাইজার: '+eq)}
 if(/ইফেক্ট মুছো|সব মুছো|reset/.test(low)){resetSoundEffects();applied.push('সব ইফেক্ট মোছা 🧹')}
-if(/ডাউনলোড|এক্সপোর্ট|download|export/.test(low)){applied.push('ডাউনলোড শুরু');setTimeout(exportAudio,400)}
+if(/ডাউনলোড|এক্সপোর্ট|download|export/.test(low)&&!detectSeparation(low)){applied.push('ডাউনলোড শুরু');setTimeout(exportAudio,400)}
 else if(/ইফেক্টসহ শোনাও|শোনাও/.test(low)){playProcessedAudio();applied.push('ইফেক্টসহ বাজছে ▶️')}
 else if(/চালাও|play/.test(low)){aa.play().catch(()=>{});applied.push('চালানো হচ্ছে ▶️')}
 else if(/থামাও|pause|stop/.test(low)){aa.pause();applied.push('থামানো হয়েছে ⏸️')}
@@ -1247,6 +1469,65 @@ recognition.onend=()=>{btn.textContent='🎙️';let had=voiceMode;recognition=n
 if(had&&input.value.trim()){if(had==='chat')sendChat();else applyPrompt(had)}};
 try{recognition.start()}catch(e){btn.textContent='🎙️';msg.textContent='🎙️ ভয়েস শুরু হলো না, আবার চাপো'}}
 
+
+// COPYRIGHT-RISK-START: heuristic checklist only - NOT a database scan, cannot guarantee
+function copyrightRiskScore(a){
+let score=0,reasons=[],tips=[];
+function add(pts,reason,tip){score+=pts;if(reason)reasons.push(reason);if(tip)tips.push(tip)}
+let V={'own':0,'ai':2,'licensed':5,'free':10,'others-short':35,'others-long':70,'unknown':30};
+let M={'none':0,'own':0,'library':3,'licensed':5,'free':20,'popular':65,'unknown':35};
+let Vo={'own':0,'ai':2,'others':40,'none':0};
+let Sc={'own':0,'ai':2,'adapted':25,'copied':50};
+let T={'own':0,'ai':2,'free':10,'others':30};
+add(V[a.video]||0,
+ a.video==='others-long'?'অন্যের ভিডিওর বড় অংশ — ক্লেইম/স্ট্রাইকের ঝুঁকি সবচেয়ে বেশি':
+ a.video==='others-short'?'অন্যের ভিডিওর ছোট অংশ — ছোট হলেও ক্লেইম আসতে পারে, "৫ সেকেন্ডের নিয়ম" বলে কিছু নেই':
+ a.video==='unknown'?'ভিডিওর উৎস জানা নেই — অজানা মানেই ঝুঁকি':
+ a.video==='free'?'ফ্রি স্টক — লাইসেন্সের শর্ত (ক্রেডিট লাগবে কিনা) দেখে নাও':null,
+ (a.video==='others-long'||a.video==='others-short')?'নিজে বানানো/AI অ্যানিমেশন ব্যবহার করো, অন্যের ক্লিপ বাদ দাও':null);
+add(M[a.music]||0,
+ a.music==='popular'?'জনপ্রিয়/সিনেমার গান — Content ID প্রায় নিশ্চিতভাবে ধরবে, আয় মালিকের কাছে যেতে পারে বা ভিডিও ব্লক হতে পারে':
+ a.music==='unknown'?'মিউজিকের উৎস অজানা — কোথা থেকে এসেছে না জানলে ঝুঁকি':
+ a.music==='free'?'\"নো-কপিরাইট\" লেখা থাকলেও অনেক সময় পরে ক্লেইম আসে — উৎস যাচাই করো':
+ a.music==='library'?'Audio Library/Sound Collection — সাধারণত নিরাপদ, তবু শর্ত পড়ে নাও':null,
+ (a.music==='popular'||a.music==='unknown'||a.music==='free')?'YouTube Audio Library বা Facebook Sound Collection-এর মিউজিক ব্যবহার করো':null);
+add(Vo[a.voice]||0,a.voice==='others'?'অন্যের ভয়েস/ডায়ালগ — মালিক ক্লেইম করতে পারে':null,
+ a.voice==='others'?'নিজের ভয়েস বা AI ভয়েসে নিজের স্ক্রিপ্ট পড়ো':null);
+add(Sc[a.script]||0,
+ a.script==='copied'?'অন্যের লেখা হুবহু — কপিরাইট লঙ্ঘন হতে পারে':
+ a.script==='adapted'?'অন্যের গল্প বদলে লেখা — মূল গল্পের মালিক আপত্তি করতে পারে':null,
+ (a.script==='copied'||a.script==='adapted')?'নিজের গল্প লেখো বা পুরোপুরি নতুন করে বানাও':null);
+add(T[a.thumb]||0,a.thumb==='others'?'অন্যের ছবি/পোস্টার থাম্বনেইলে — ক্লেইম/রিপোর্ট হতে পারে':null,
+ a.thumb==='others'?'নিজে/AI দিয়ে থাম্বনেইল বানাও':null);
+let sec=+a.seconds||0;
+if(sec>30)add(25,'অন্যের অংশ '+sec+' সেকেন্ড — লম্বা অংশে ঝুঁকি অনেক বেশি','অন্যের অংশ যতটা পারো কমাও বা বাদ দাও');
+else if(sec>10)add(15,'অন্যের অংশ '+sec+' সেকেন্ড — মাঝারি ঝুঁকি',null);
+else if(sec>0)add(8,'অন্যের অংশ '+sec+' সেকেন্ড — অল্প হলেও শূন্য ঝুঁকি নয়',null);
+if(a.reused==='others-again')add(60,'অন্যের ভিডিও আবার আপলোড — স্ট্রাইক + মনিটাইজেশন বন্ধের (reused content) ঝুঁকি','অন্যের ভিডিও রি-আপলোড কোরো না');
+else if(a.reused==='own-again')add(20,'নিজের পুরনো ভিডিও আবার — reused content হিসেবে মনিটাইজেশনে সমস্যা হতে পারে','নতুন করে এডিট/নতুন মূল্য যোগ করে দাও');
+if(a.money==='yes'&&score>=40)add(10,'আয় করতে চাও + ঝুঁকিপূর্ণ উপাদান — ক্লেইম এলে আয় মালিক পাবে বা মনিটাইজেশন আটকাবে',null);
+score=Math.max(0,Math.min(100,score));
+let level=score<20?'low':score<50?'medium':'high';
+return{score,level,reasons,tips}}
+// COPYRIGHT-RISK-END
+function checkCopyrightRisk(){
+let a={video:crVideo.value,music:crMusic.value,voice:crVoice.value,script:crScript.value,
+thumb:crThumb.value,seconds:+crSeconds.value||0,money:crMoney.value,reused:crReused.value};
+let r=copyrightRiskScore(a);
+let head=r.level==='low'?'🟢 ঝুঁকি কম ('+r.score+'/100)':
+r.level==='medium'?'🟡 ঝুঁকি মাঝারি ('+r.score+'/100)':'🔴 ঝুঁকি বেশি ('+r.score+'/100)';
+let meaning=r.level==='low'?'তোমার উত্তর অনুযায়ী বেশিরভাগই নিজের/নিরাপদ উপাদান। তবু ক্লেইম আসবে না — এমন গ্যারান্টি দেওয়া যায় না।':
+r.level==='medium'?'কিছু উপাদানে ক্লেইম আসতে পারে। আপলোডের আগে নিচের পরামর্শগুলো মেনে ঝুঁকি কমাও।':
+'এই অবস্থায় আপলোড করলে ক্লেইম, আয় বন্ধ, ভিডিও ব্লক বা স্ট্রাইকের সম্ভাবনা বেশি। আগে উপাদান বদলাও।';
+let html='<div style="border:1px solid #333;border-radius:12px;padding:12px;background:#17171f"><h3>'+head+'</h3><p>'+meaning+'</p>';
+if(r.reasons.length)html+='<p><b>কেন এই ঝুঁকি:</b></p><ul>'+r.reasons.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+if(r.tips.length)html+='<p><b>ঝুঁকি কমাতে:</b></p><ul>'+[...new Set(r.tips)].map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+html+='<p><small>⚠️ মনে রেখো: এই ফলাফল শুধু তোমার উত্তরের ভিত্তিতে আন্দাজ — আসল স্ক্যান (Content ID / Rights Manager) আপলোডের পর প্ল্যাটফর্মই করবে। কোনো টুলই কপিরাইট ক্লেইম না আসার গ্যারান্টি দিতে পারে না।</small></p></div>';
+crResult.innerHTML=html;crResult.scrollIntoView({behavior:'smooth',block:'center'});
+return r}
+function detectCopyrightCheck(low){return /কপিরাইট|copyright|ক্লেইম|claim|স্ট্রাইক|strike/.test(low)&&
+/চেক|check|ঝুঁকি|risk|আসবে|হবে|নিরাপদ|safe/.test(low)}
+
 // Chat assistant: commands + history (auto-do, no manual steps)
 const CHAT_KEY='sagor-ai-studio-chat-v1';
 let chatHistory=[];
@@ -1279,8 +1560,11 @@ let low=raw.toLowerCase();
 if(/^(হাই|হ্যালো|আসসালামু|hi|hello|hey)\b/.test(low))
 return 'হ্যালো সাগর 👋 বলো কি এডিট করতে হবে — ভিডিও পরিষ্কার, ভয়েস পরিষ্কার, ইফেক্ট, লেখা, টেমপ্লেট… সব অটো করে দেব।';
 if(/কি কি পারো|কী কী পারো|help|সাহায্য|কমান্ড/.test(low))
-return 'আমি অটো করতে পারি:\n✨ ঝাপসা ভিডিও শার্প + 720p/1080p আপস্কেল + ডাউনলোড\n🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো)\n🔊 সাউন্ড: ভলিউম, বেস/ট্রেবল, পিচ, ইকো, রিভার্ব, ফেড ইন/আউট, নরমালাইজ, রিভার্স, পডকাস্ট প্রিসেট\n🎨 ইফেক্ট, ব্যাকগ্রাউন্ড রঙ, লেখা/স্টিকার\n🔀 ট্রানজিশন, স্পিড, স্লো/ফাস্ট, রিভার্স\n📐 TikTok/YouTube সাইজ, এক্সপোর্ট\n🖼️ টেমপ্লেট, ফটো, সাউন্ড টুল খোলা\nশুধু এক লাইনে বলো, যেমন: "ঝাপসা ভিডিও পরিষ্কার করে ভয়েস পরিষ্কার করে ডাউনলোড করো"';
-let wantsClean=detectVoiceClean(low),wantsEnhance=detectEnhance(low);
+return 'আমি অটো করতে পারি:\n✨ ঝাপসা ভিডিও শার্প + 720p/1080p আপস্কেল + ডাউনলোড\n🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো)\n🎤 গান–বাজনা আলাদা (কণ্ঠ / শুধু বাজনা কারাওকে)\n🔊 সাউন্ড: ভলিউম, বেস/ট্রেবল, পিচ, ইকো, রিভার্ব, ফেড ইন/আউট, নরমালাইজ, রিভার্স, পডকাস্ট প্রিসেট\n🎨 ইফেক্ট, ব্যাকগ্রাউন্ড রঙ, লেখা/স্টিকার\n🔀 ট্রানজিশন, স্পিড, স্লো/ফাস্ট, রিভার্স\n📐 TikTok/YouTube সাইজ, এক্সপোর্ট\n🖼️ টেমপ্লেট, ফটো, সাউন্ড টুল খোলা\n©️ কপিরাইট ঝুঁকি চেক (গ্যারান্টি নয়, শুধু আন্দাজ)\nশুধু এক লাইনে বলো, যেমন: "ঝাপসা ভিডিও পরিষ্কার করে ভয়েস পরিষ্কার করে ডাউনলোড করো"';
+if(detectCopyrightCheck(low)){show('copyright');
+return '©️ কপিরাইট রিস্ক চেকার খুলে দিলাম — প্রশ্নগুলোর উত্তর দিয়ে "ঝুঁকি চেক করো" চাপো।\n⚠️ আগেই বলে রাখি: এটা শুধু ঝুঁকি আন্দাজ করবে, ক্লেইম আসবে না এমন গ্যারান্টি কেউ দিতে পারে না — আসল স্ক্যান আপলোডের পর YouTube/Facebook-ই করে।'}
+let wantsSep=detectSeparation(low);
+let wantsClean=!wantsSep&&detectVoiceClean(low),wantsEnhance=detectEnhance(low);
 let wantsDownload=/ডাউনলোড|এক্সপোর্ট|download|export/.test(low);
 let done=[];
 // open-tool commands
@@ -1290,6 +1574,16 @@ let toolMap=[[/টেমপ্লেট|template/,'templates','টেমপ্�
 [/এডিটর|editor|capcut/,'editor','এডিটর'],[/ভিডিও টুল|video tool/,'video','ভিডিও']];
 if(/খোলো|খুলো|open|যাও|দেখাও/.test(low)&&!wantsClean&&!wantsEnhance){
 for(let[re,id,name]of toolMap)if(re.test(low)){show(id);return '✅ '+name+' টুল খুলে দিলাম। এখন ফাইল দাও, বাকিটা অটো হবে।'}}
+// vocal/music separation
+if(wantsSep){let target=separationTarget(low);
+if(audioBufOrig){show('sound');
+separateSound().then(ok=>{if(!ok){addChat('bot','আলাদা করা গেল না 😔');return}
+if(wantsDownload)downloadSeparated(target);
+addChat('bot','✅ গান–বাজনা আলাদা হয়ে গেছে! সাউন্ড টুলে 🎤 কণ্ঠ আর 🎵 বাজনা চালিয়ে শুনতে পারো'+(wantsDownload?', ডাউনলোডও শুরু হয়েছে ⬇️':', ডাউনলোড বাটনও আছে।'))});
+return '🎤 গান থেকে কণ্ঠ আর বাজনা আলাদা করছি… একটু অপেক্ষা করো'}
+pendingAuto={kind:'separate',pct:70,target,download:wantsDownload};
+show('sound');setTimeout(()=>afile.click(),350);
+return '🎤 ঠিক আছে! শুধু গানের ফাইলটা বেছে দাও — দিলেই আমি অটো কণ্ঠ আর বাজনা আলাদা'+(wantsDownload?' করে ডাউনলোডও':'')+' করে দেব, আর কিছু করতে হবে না।'}
 // voice clean: use whatever audio is already loaded, else ask file once then auto-continue
 if(wantsClean){let pct=parseVoiceCleanStrength(low,70);
 if(vFile){done.push('🎙️ ভিডিওর ভয়েস পরিষ্কার করছি ('+pct+'%)…');
@@ -1359,6 +1653,10 @@ if(p.download&&vv.src&&vv.videoWidth){show('video');setTimeout(exportEnhancedVid
 addChat('bot','⬇️ এখন অটো ডাউনলোড হচ্ছে…')}}
 else if(p.kind==='voice-clean-editor'){await new Promise(r=>setTimeout(r,400));
 if(await cleanEditorAudio(p.pct))addChat('bot','✅ ভয়েস পরিষ্কার হয়ে গেছে!')}
+else if(p.kind==='separate'){await new Promise(r=>setTimeout(r,700));
+show('sound');
+if(await separateSound(p.pct)){if(p.download)downloadSeparated(p.target||'both');
+addChat('bot','✅ গান পেয়েছি — কণ্ঠ আর বাজনা অটো আলাদা হয়ে গেছে! সাউন্ড টুলে শুনতে ও ডাউনলোড করতে পারো 🎤🎵')}}
 else if(p.kind==='sound-command'){await new Promise(r=>setTimeout(r,700));
 let applied=applySoundPrompt(p.raw.toLowerCase(),[],document.getElementById('soundPromptMsg'));
 if(applied.length)addChat('bot','✅ সাউন্ড পেয়েছি — অটো ইফেক্ট বসে গেছে: '+applied.join(' • '))}
