@@ -112,6 +112,14 @@ body.editing{padding-bottom:0}
 .promptChips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 2px;scrollbar-width:none}
 .promptChips button{flex:0 0 auto;background:#26262e;color:#ddd;border:1px solid #333;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
 .promptMsg{padding:2px 14px;font-size:13px;color:#5eead4;min-height:18px}
+#chatLog{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:10px 2px}
+.chatBubble{max-width:86%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.chatBubble.me{align-self:flex-end;background:linear-gradient(135deg,#12c9dc,#2563eb);color:#fff;border-bottom-right-radius:5px}
+.chatBubble.bot{align-self:flex-start;background:#26262e;color:#f3f4f6;border:1px solid #333;border-bottom-left-radius:5px}
+.chatBubble small{display:block;opacity:.65;font-size:11px;margin-top:4px}
+.chatBar{display:flex;gap:8px;padding:8px 0 2px}
+.chatBar input{flex:1;min-width:0;padding:13px;border-radius:999px;border:1px solid #333;background:#1c1c24;color:#fff;font-size:15px}
+.chatBar button{background:linear-gradient(135deg,#12c9dc,#ec4899);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer;white-space:nowrap}
 </style></head><body>
 <header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
@@ -137,6 +145,7 @@ body.editing{padding-bottom:0}
 <button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
 <button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
 <button onclick="show('video')">🎬<br>ভিডিও টুল</button><button onclick="show('ailab')">🤖<br>AI Lab</button>
+<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button>
 </div></div></section>
 <section id="feed" class="card hidden">
 <div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor AI" oninput="filterFeed(this.value)"> 🔍</div></div>
@@ -146,7 +155,22 @@ body.editing{padding-bottom:0}
 <button onclick="show('photo')">📷<br>ফটো</button><button onclick="show('video')">🎬<br>ভিডিও</button>
 <button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
 <button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
-<button onclick="show('templates')">🖼️<br>টেমপ্লেট</button><button onclick="show('editor')">🎞️<br>এডিটর</button></div></section>
+<button onclick="show('templates')">🖼️<br>টেমপ্লেট</button><button onclick="show('editor')">🎞️<br>এডিটর</button>
+<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button></div></section>
+<section id="chat" class="card hidden"><h2>💬 AI সহকারী — বললেই সব অটো হবে</h2>
+<p><small>লিখো বা 🎙️ চেপে বলো, বাকি সব আমি নিজে করব — ম্যানুয়াল কিছু করতে হবে না। ফাইল লাগলে শুধু ফাইলটা বেছে দাও, তারপরের কাজ অটো চলবে।</small></p>
+<div id="chatLog"></div>
+<div class="promptChips" style="padding:6px 0 2px">
+<button onclick="chatExample('ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো')">✨ ভিডিও পরিষ্কার + 1080p + ডাউনলোড</button>
+<button onclick="chatExample('ভয়েসটা পরিষ্কার করে দাও')">🎙️ ভয়েস পরিষ্কার</button>
+<button onclick="chatExample('গোলাপি ইফেক্ট, ব্যাকগ্রাউন্ড কালো, লেখা: অসমাপ্ত ভালোবাসা')">ইফেক্ট + লেখা</button>
+<button onclick="chatExample('তুমি কি কি পারো?')">কি কি পারো?</button></div>
+<div class="chatBar"><input id="chatInput" type="text" placeholder="💬 লিখো: ঝাপসা ভিডিও পরিষ্কার করো, ভয়েস পরিষ্কার করো…" onkeydown="if(event.key==='Enter')sendChat()">
+<button id="chatMicBtn" onclick="startVoice('chat')" title="ভয়েস কমান্ড">🎙️</button>
+<button onclick="sendChat()">পাঠাও ➤</button></div>
+<div class="promptMsg" id="chatMsg" style="padding:2px 2px"></div>
+<p><small id="chatHistNote"></small>
+<button class="btn" onclick="clearChatHistory()">🗑️ চ্যাট হিস্টোরি মুছো</button></p></section>
 <section id="projects" class="card hidden"><h2>📁 Projects</h2><p><small>তোমার চলতি প্রজেক্ট এখান থেকে খোলো।</small></p><div class="toolList">
 <button onclick="show('editor')">🎞️<br>ভিডিও প্রজেক্ট</button><button onclick="show('templates')">🖼️<br>টেমপ্লেট প্রজেক্ট</button>
 <button onclick="show('photo')">📷<br>ফটো প্রজেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button></div>
@@ -181,7 +205,20 @@ body.editing{padding-bottom:0}
 
 <section id="video" class="card hidden"><h2>🎬 ভিডিও এডিটিং</h2>
 <input type="file" id="vfile" accept="video/*"><br><br><video id="vv" controls playsinline></video>
+<div class="promptBox" style="padding:8px 0 2px"><input id="videoPrompt" type="text" placeholder="✨ লিখো বা বলো: ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করো" onkeydown="if(event.key==='Enter')applyPrompt('video')">
+<button id="videoMicBtn" onclick="startVoice('video')" title="ভয়েস কমান্ড">🎙️</button>
+<button onclick="applyPrompt('video')">✨ Apply</button></div>
+<div class="promptChips" style="padding:6px 0 2px">
+<button onclick="videoPromptExample('ঝাপসা ভিডিওটা পরিষ্কার করে দাও')">✨ ঝাপসা ভিডিও পরিষ্কার করো</button>
+<button onclick="videoPromptExample('বেশি শার্প করে 1080p আপস্কেল করো')">শার্প + 1080p</button>
+<button onclick="videoPromptExample('enhance and upscale to 720p')">enhance 720p</button>
+<button onclick="videoPromptExample('ভয়েসটা পরিষ্কার করে দাও')">🎙️ ভয়েস পরিষ্কার</button></div>
+<div class="promptMsg" id="videoPromptMsg" style="padding:2px 2px"></div>
+<canvas id="venc" class="hidden" style="width:min(100%,380px);margin:auto;background:#000"></canvas>
 <div class="grid">
+<label>✨ শার্পনেস (ঝাপসা কমানো) <span id="vsharpVal">60%</span><input id="vsharp" type="range" min="0" max="100" value="60" oninput="vsharpVal.textContent=this.value+'%';drawEnhancedFrame()"></label>
+<label>🧹 ভিডিও নয়েজ কমানো <span id="vdenoiseVal">30%</span><input id="vdenoise" type="range" min="0" max="100" value="30" oninput="vdenoiseVal.textContent=this.value+'%';drawEnhancedFrame()"></label>
+<label>⬆️ আপস্কেল (সাইজ বাড়ানো)<select id="vupscale" onchange="drawEnhancedFrame()"><option value="1">অরিজিনাল সাইজ</option><option value="1.5">1.5× বড়</option><option value="2" selected>2× বড়</option><option value="720">720p HD</option><option value="1080">1080p Full HD</option></select></label>
 <label>শুরু (সেকেন্ড)<input id="vs" type="number" value="0"></label>
 <label>শেষ (সেকেন্ড)<input id="ve" type="number" value="10"></label>
 <label>স্পিড<select id="sp"><option>.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
@@ -189,8 +226,12 @@ body.editing{padding-bottom:0}
 <label>ভিডিওর সাউন্ড<input id="vvol" type="range" min="0" max="100" value="100"></label>
 <label>প্রিভিউ ব্যাকগ্রাউন্ড রঙ<input id="vbg" type="color" value="#000000"></label>
 </div>
+<p><button class="btn" id="vencBtn" onclick="enhanceVideoPreview()">✨ ঝাপসা ভিডিও পরিষ্কার করো</button>
+<button class="btn" onclick="exportEnhancedVideo()">⬇️ এনহ্যান্স করে ডাউনলোড (WebM)</button>
+<button class="btn" onclick="resetEnhance()">↩️ আগের ভিডিও</button></p>
 <p><button class="btn" onclick="playTrim()">▶️ ট্রিম চালাও</button> <button class="btn" onclick="frame()">📸 ফ্রেম নাও</button>
 <button class="btn" onclick="vv.muted=!vv.muted">🔇 মিউট/আনমিউট</button></p>
+<p><small id="vmsg">ঝাপসা ভিডিও দিয়ে "ঝাপসা ভিডিওটা পরিষ্কার করে দাও" লিখলেই শার্প + আপস্কেল প্রিভিউ দেখাবে। এক্সপোর্ট রিয়েল-টাইমে হবে।</small></p>
 <canvas id="vc" class="hidden"></canvas></section>
 
 <section id="bg" class="card hidden"><h2>🎨 ব্যাকগ্রাউন্ড কালার চেঞ্জ</h2>
@@ -210,19 +251,47 @@ body.editing{padding-bottom:0}
 
 <section id="sound" class="card hidden"><h2>🔊 সাউন্ড এডিটিং</h2>
 <input type="file" id="afile" accept="audio/*"><br><br><audio id="aa" controls></audio>
+<div class="promptBox" style="padding:8px 0 2px"><input id="soundPrompt" type="text" placeholder="✨ লিখো বা বলো: ভয়েসটা পরিষ্কার করে দাও" onkeydown="if(event.key==='Enter')applyPrompt('sound')">
+<button id="soundMicBtn" onclick="startVoice('sound')" title="ভয়েস কমান্ড">🎙️</button>
+<button onclick="applyPrompt('sound')">✨ Apply</button></div>
+<div class="promptChips" style="padding:6px 0 2px">
+<button onclick="soundPromptExample('ভয়েসটা পরিষ্কার করে দাও')">🎙️ ভয়েসটা পরিষ্কার করে দাও</button>
+<button onclick="soundPromptExample('নয়েজ সরাও, বেশি পরিষ্কার করো')">নয়েজ সরাও (বেশি)</button>
+<button onclick="soundPromptExample('এক্সট্রা নয়েজ রিমুভ করো')">🧹 এক্সট্রা নয়েজ রিমুভ</button>
+<button onclick="soundPromptExample('clean voice, remove noise')">clean voice</button>
+<button onclick="soundPromptExample('ভলিউম বাড়াও')">ভলিউম বাড়াও</button>
+<button onclick="soundPromptExample('ইকো দাও, রিভার্ব দাও')">ইকো + রিভার্ব</button>
+<button onclick="soundPromptExample('পিচ বাড়াও')">পিচ বাড়াও</button>
+<button onclick="soundPromptExample('বেস বুস্ট করো, ফেড আউট দাও')">বেস + ফেড আউট</button></div>
+<div class="promptMsg" id="soundPromptMsg" style="padding:2px 2px"></div>
 <div class="grid">
 <label>ভলিউম<input id="avol" type="range" min="0" max="200" value="100"></label>
 <label>স্পিড<input id="asp" type="range" min="50" max="200" value="100"></label>
 <label>বেস (Bass)<input id="bass" type="range" min="-20" max="20" value="0"></label>
 <label>ট্রেবল (Treble)<input id="treb" type="range" min="-20" max="20" value="0"></label>
+<label>🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো) <span id="vcleanVal">70%</span><input id="vclean" type="range" min="0" max="100" value="70" oninput="vcleanVal.textContent=this.value+'%'"></label>
+<label>🎚️ ইকুয়ালাইজার প্রিসেট<select id="eqPreset" onchange="applyEqPreset()"><option value="normal">নরমাল</option><option value="podcast">🎙️ পডকাস্ট ভয়েস</option><option value="bass">🔊 বেস বুস্ট</option><option value="treble">✨ ট্রেবল/স্পষ্ট</option><option value="phone">📱 ফোনের মতো</option><option value="radio">📻 পুরনো রেডিও</option><option value="music">🎵 মিউজিক</option></select></label>
+<label>🎵 পিচ (গলার সুর) <span id="pitchVal">0</span><input id="pitch" type="range" min="-12" max="12" value="0" oninput="pitchVal.textContent=this.value"></label>
+<label>🔁 ইকো (প্রতিধ্বনি) <span id="echoVal">0%</span><input id="echoAmt" type="range" min="0" max="100" value="0" oninput="echoVal.textContent=this.value+'%'"></label>
+<label>🏛️ রিভার্ব (হল/ঘরের শব্দ) <span id="reverbVal">0%</span><input id="reverbAmt" type="range" min="0" max="100" value="0" oninput="reverbVal.textContent=this.value+'%'"></label>
+<label>🌅 ফেড ইন (সেকেন্ড)<input id="fadeIn" type="number" min="0" max="10" step="0.5" value="0"></label>
+<label>🌇 ফেড আউট (সেকেন্ড)<input id="fadeOut" type="number" min="0" max="10" step="0.5" value="0"></label>
 <label>শুরু (সেকেন্ড)<input id="as" type="number" value="0"></label>
 <label>শেষ (সেকেন্ড)<input id="ae" type="number" value="10"></label>
+<label>🔊 নরমালাইজ (সমান জোরে) <input id="normalize" type="checkbox" style="width:24px;height:24px"></label>
+<label>↩️ রিভার্স (উল্টো বাজবে) <input id="audioReverse" type="checkbox" style="width:24px;height:24px"></label>
 </div>
-<p><button class="btn" onclick="playAudioTrim()">▶️ ট্রিম চালাও</button>
+<p><button class="btn" id="vcleanBtn" onclick="cleanSoundVoice()">🎙️ ভয়েস পরিষ্কার করো</button>
+<button class="btn" onclick="cleanSoundVoice(95)">🧹 এক্সট্রা নয়েজ রিমুভ (95%)</button>
+<button class="btn" onclick="resetSoundVoice()">↩️ আগের সাউন্ড</button>
+<button class="btn" onclick="playProcessedAudio()">▶️ ইফেক্টসহ শোনো</button>
+<button class="btn" onclick="resetSoundEffects()">🧹 সব ইফেক্ট মুছো</button></p>
+<p>
+<button class="btn" onclick="playAudioTrim()">▶️ ট্রিম চালাও</button>
 <button class="btn" onclick="aa.muted=!aa.muted">🔇 মিউট/আনমিউট</button>
 <button class="btn" id="recBtn" onclick="toggleRec()">🎙️ রেকর্ড</button>
 <button class="btn" onclick="exportAudio()">⬇️ সাউন্ড ডাউনলোড (WAV)</button></p>
-<p><small id="smsg">গান/ভয়েস ফাইল দিলে ভলিউম, স্পিড, বেস, ট্রেবল ও ট্রিম করে ডাউনলোড করা যাবে।</small></p>
+<p><small id="smsg">ভয়েস/গান ফাইল দিয়ে "ভয়েসটা পরিষ্কার করে দাও" লিখলেই বা বললেই নয়েজ কমিয়ে কণ্ঠ স্পষ্ট হবে। তারপর ডাউনলোড করো।</small></p>
 </section>
 
 <section id="effects" class="card hidden"><h2>✨ ইফেক্ট টুল</h2>
@@ -264,7 +333,7 @@ body.editing{padding-bottom:0}
 <section id="editor" class="card hidden"><div class="edTop"><button onclick="show('home')">✕</button><b>🎞️ এডিটর</b><span><button id="edUndoBtn" onclick="edUndo()" title="Undo">↩️</button><button id="edRedoBtn" onclick="edRedo()" title="Redo">↪️</button> <button class="edExport" onclick="edExport()">Export</button></span></div><h2>🎞️ CapCut-স্টাইল ভিডিও এডিটর</h2>
 <p><small>একসাথে অনেক ভিডিও/ছবি দাও। টাইমলাইনে ক্লিপ বেছে ট্রিম, স্প্লিট, স্পিড, রিভার্স, ফিল্টার ও ট্রানজিশন দাও; তারপর টেক্সট/স্টিকার বসিয়ে এক্সপোর্ট করো।</small></p>
 <canvas id="edCanvas" width="720" height="1280"></canvas><div class="edAddRow"><button onclick="document.getElementById('edFiles').click()">➕ Add clip</button><button onclick="document.getElementById('edMusic').click()">🎵 Add audio</button><button onclick="edFocusText()">✍️ Add text</button></div>
-<div class="promptBox"><input id="edPrompt" type="text" placeholder="✨ লিখো: সাদা-কালো করো, ব্যাকগ্রাউন্ড কালো, লেখা: অসমাপ্ত ভালোবাসা" onkeydown="if(event.key==='Enter')applyPrompt('editor')">
+<div class="promptBox"><input id="edPrompt" type="text" placeholder="✨ লিখো: ভয়েসটা পরিষ্কার করে দাও / সাদা-কালো করো, লেখা: অসমাপ্ত ভালোবাসা" onkeydown="if(event.key==='Enter')applyPrompt('editor')">
 <button id="edMicBtn" onclick="startVoice('editor')" title="ভয়েস কমান্ড">🎙️</button>
 <button onclick="applyPrompt('editor')">✨ Apply</button></div>
 <div class="promptChips"><span style="align-self:center;font-size:12px;color:#aaa">🎙️ ভয়েসের ভাষা:</span>
@@ -277,6 +346,9 @@ body.editing{padding-bottom:0}
 <button onclick="promptExample('লেখা: অসমাপ্ত ভালোবাসা ❤️')">লেখা বসাও</button>
 <button onclick="promptExample('pink effect, speed 2, 1080p')">pink, speed 2, 1080p</button>
 <button onclick="promptExample('ফেড ট্রানজিশন, স্লো মোশন')">ফেড + স্লো</button>
+<button onclick="promptExample('ভয়েসটা পরিষ্কার করে দাও')">🎙️ ভয়েসটা পরিষ্কার করে দাও</button>
+<button onclick="promptExample('নয়েজ সরাও')">নয়েজ সরাও</button>
+<button onclick="promptExample('ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করো')">✨ ঝাপসা ভিডিও পরিষ্কার + 1080p</button>
 </div><div class="promptMsg" id="edPromptMsg"></div>
 <p><button class="btn" id="edPlayBtn" onclick="edToggle()">▶️ চালাও</button>
 <button class="btn" onclick="edSeek(0)">⏮️ শুরু</button>
@@ -351,7 +423,8 @@ body.editing{padding-bottom:0}
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 install.onclick=async()=>{if(deferred)deferred.prompt();else alert('ব্রাউজার মেনু থেকে Install / Add to Home Screen দাও')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-function show(id){['home','feed','ailab','projects','me','photo','video','bg','sound','effects','trans','editor','templates'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+function show(id){['home','feed','ailab','chat','projects','me','photo','video','bg','sound','effects','trans','editor','templates'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+if(id==='chat')renderChat();
 let nav=id==='home'?'editor':(['editor','feed','ailab','projects','me'].includes(id)?id:(id==='templates'?'feed':'ailab'));
 document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===nav));document.body.classList.toggle('editing',id==='editor');window.scrollTo(0,0)}
 function saveBlob(blob,name){if(window.AndroidDownload&&AndroidDownload.saveBase64){let r=new FileReader();
@@ -381,11 +454,111 @@ function rot(){angle+=90;draw()}function flip(){fl*=-1;draw()}
 function txt(given){let t=given||prompt('লেখা');if(!t)return;let x=pc.getContext('2d');x.font='bold 60px sans-serif';x.fillStyle='#fff';x.strokeStyle='#000';x.strokeText(t,30,pc.height-40);x.fillText(t,30,pc.height-40)}
 
 // Video
-vfile.onchange=e=>{if(e.target.files[0])vv.src=URL.createObjectURL(e.target.files[0])};
+let vEnhanceOn=false,vEnhRaf=null,vProc=document.createElement('canvas'),vBlur=document.createElement('canvas');
+let vFile=null,vCleanedAudioBuf=null,pendingAuto=null;
+vfile.onchange=e=>{if(e.target.files[0]){vFile=e.target.files[0];vCleanedAudioBuf=null;
+vv.src=URL.createObjectURL(vFile);resetEnhance();
+vv.onloadedmetadata=()=>{ve.value=Math.min(10,Math.floor(vv.duration||10));
+vmsg.textContent='ভিডিও তৈরি: '+vv.videoWidth+'×'+vv.videoHeight+' — এখন "ঝাপসা ভিডিওটা পরিষ্কার করে দাও" বলো ✨'}}};
 sp.onchange=()=>vv.playbackRate=+sp.value;vf.onchange=()=>vv.style.filter=vf.value;
 vvol.oninput=()=>vv.volume=vvol.value/100;vbg.oninput=()=>vv.style.background=vbg.value;
 function playTrim(){vv.currentTime=+vs.value;vv.play();let t=setInterval(()=>{if(vv.currentTime>=+ve.value){vv.pause();clearInterval(t)}},200)}
-function frame(){vc.width=vv.videoWidth;vc.height=vv.videoHeight;vc.getContext('2d').drawImage(vv,0,0);dl(vc,'frame.png')}
+function frame(){if(vEnhanceOn&&venc.width){dl(venc,'frame-enhanced.png');return}
+vc.width=vv.videoWidth;vc.height=vv.videoHeight;vc.getContext('2d').drawImage(vv,0,0);dl(vc,'frame.png')}
+// ENHANCE-START: blurry video sharpen + upscale (pure helpers, testable)
+function enhanceOutSize(sw,sh,mode){if(!sw||!sh)return{w:0,h:0};
+let scale=1;if(mode==='720'||mode==='1080'){let target=+mode;scale=target/Math.min(sw,sh)}
+else scale=parseFloat(mode)||1;
+scale=Math.max(.25,Math.min(3,scale));
+let w=Math.round(sw*scale/2)*2,h=Math.round(sh*scale/2)*2;
+let maxSide=1920;if(Math.max(w,h)>maxSide){let k=maxSide/Math.max(w,h);w=Math.round(w*k/2)*2;h=Math.round(h*k/2)*2}
+return{w,h,scale}}
+function sharpenImageData(im,amount){let w=im.width,h=im.height,d=im.data,src=new Uint8ClampedArray(d),a=Math.max(0,Math.min(1,amount))*.85;
+if(a<=0)return im;
+for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let i=(y*w+x)*4;
+for(let c=0;c<3;c++){let v=src[i+c]*(1+4*a)-a*(src[i-4+c]+src[i+4+c]+src[i-w*4+c]+src[i+w*4+c]);
+d[i+c]=v<0?0:v>255?255:v}}
+return im}
+function detectEnhance(low){return /ঝাপসা|blurry|blur|শার্প|sharp|আপস্কেল|upscale|এনহ্যান্স|enhance|কোয়ালিটি (বাড়াও|ভালো|পরিষ্কার)|quality (improve|enhance|up)|hd করো|full hd|1080p|720p/.test(low)||
+((/ভিডিও|video/.test(low))&&/পরিষ্কার|স্পষ্ট|ক্লিয়ার|clear|clean/.test(low))}
+function parseEnhance(low){let bn=low.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+let sharp=/বেশি|strong|high|খুব/.test(bn)?85:/হালকা|light|low|কম/.test(bn)?35:60;
+let sm=bn.match(/(?:শার্প|sharp(?:ness)?)\s*(\d{1,3})/);if(sm)sharp=Math.max(0,Math.min(100,+sm[1]));
+let up=/1080\s*p|full\s*hd/.test(bn)?'1080':/720\s*p|\bhd\b/.test(bn)?'720':
+/2\s*[x×]|দুই গুণ|double/.test(bn)?'2':/1\.5\s*[x×]/.test(bn)?'1.5':
+/আপস্কেল|upscale|বড় করো|bigger/.test(bn)?'2':null;
+return{sharp,upscale:up}}
+// ENHANCE-END
+function drawEnhancedFrame(){if(!vEnhanceOn||!vv.videoWidth)return;
+let out=enhanceOutSize(vv.videoWidth,vv.videoHeight,vupscale.value);
+if(venc.width!==out.w||venc.height!==out.h){venc.width=out.w;venc.height=out.h}
+// process at capped resolution for phone speed, then upscale with smoothing
+let pw=out.w,ph=out.h,maxPx=900000;
+if(pw*ph>maxPx){let k=Math.sqrt(maxPx/(pw*ph));pw=Math.max(2,Math.round(pw*k));ph=Math.max(2,Math.round(ph*k))}
+if(vProc.width!==pw||vProc.height!==ph){vProc.width=pw;vProc.height=ph;vBlur.width=pw;vBlur.height=ph}
+let px=smooth(vProc.getContext('2d'));
+px.filter='contrast(1.09) saturate(1.16) brightness(1.03)';
+px.drawImage(vv,0,0,pw,ph);px.filter='none';
+let den=+vdenoise.value/100;
+if(den>0){let bx=vBlur.getContext('2d');bx.filter='blur(1.2px)';bx.drawImage(vProc,0,0);bx.filter='none';
+px.globalAlpha=den*.38;px.drawImage(vBlur,0,0);px.globalAlpha=1}
+try{let im=px.getImageData(0,0,pw,ph);sharpenImageData(im,+vsharp.value/100);px.putImageData(im,0,0)}catch(e){}
+let ox=smooth(venc.getContext('2d'));ox.drawImage(vProc,0,0,out.w,out.h)}
+function enhLoop(){if(!vEnhanceOn)return;drawEnhancedFrame();
+if(!vv.paused&&!vv.ended)vEnhRaf=requestAnimationFrame(enhLoop)}
+vv.addEventListener('play',()=>{if(vEnhanceOn)enhLoop()});
+vv.addEventListener('seeked',drawEnhancedFrame);
+vv.addEventListener('timeupdate',()=>{if(vEnhanceOn&&vv.paused)drawEnhancedFrame()});
+function enhanceVideoPreview(sharp,upscale){if(!vv.src||!vv.videoWidth){vmsg.textContent='আগে ভিডিও ফাইল দাও, তারপর পরিষ্কার হবে ✨';vfile.click();return false}
+if(sharp!=null){vsharp.value=sharp;vsharpVal.textContent=sharp+'%'}
+if(upscale){vupscale.value=upscale}
+vEnhanceOn=true;venc.classList.remove('hidden');venc.style.display='block';drawEnhancedFrame();
+let out=enhanceOutSize(vv.videoWidth,vv.videoHeight,vupscale.value);
+vmsg.textContent='✨ এনহ্যান্স চালু: '+vv.videoWidth+'×'+vv.videoHeight+' → '+out.w+'×'+out.h+', শার্পনেস '+vsharp.value+'% — ভিডিও চালালে পরিষ্কার প্রিভিউ চলবে';
+if(!vv.paused)enhLoop();return true}
+function resetEnhance(){vEnhanceOn=false;if(vEnhRaf)cancelAnimationFrame(vEnhRaf);
+venc.classList.add('hidden');venc.style.display='';if(vv.videoWidth)vmsg.textContent='আগের ভিডিও দেখানো হচ্ছে'}
+async function cleanVideoAudio(pct){if(!vFile)return false;if(cleaningVoice)return false;
+cleaningVoice=true;
+try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+let buf=await actx.decodeAudioData(await vFile.arrayBuffer());
+vCleanedAudioBuf=await cleanVoiceBuffer(buf,pct,p=>{
+vmsg.textContent='🎙️ ভিডিওর ভয়েস পরিষ্কার হচ্ছে… '+Math.round(p*100)+'%'});
+vmsg.textContent='✅ ভিডিওর ভয়েস পরিষ্কার হয়েছে (নয়েজ কমানো '+pct+'%) — এনহ্যান্স ডাউনলোডে এই সাউন্ড যাবে';
+return true}catch(e){vmsg.textContent='এই ভিডিওর সাউন্ড পরিষ্কার করা গেল না (সাউন্ড ট্র্যাক নাও থাকতে পারে)';return false}
+finally{cleaningVoice=false}}
+async function exportEnhancedVideo(){if(!vv.src||!vv.videoWidth){alert('আগে ভিডিও ফাইল দাও');return}
+if(!vEnhanceOn)enhanceVideoPreview();
+if(!window.MediaRecorder||!venc.captureStream){alert('এই ব্রাউজারে এক্সপোর্ট হচ্ছে না, Chrome-এ চেষ্টা করো');return}
+let start=Math.max(0,+vs.value||0),end=Math.min(vv.duration||10,Math.max(start+.2,+ve.value||10));
+let stream=venc.captureStream(30),cleanSrc=null,prevVol=vv.volume;
+if(vCleanedAudioBuf){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+await actx.resume();let dest=actx.createMediaStreamDestination();
+cleanSrc=actx.createBufferSource();cleanSrc.buffer=vCleanedAudioBuf;
+cleanSrc.playbackRate.value=+sp.value||1;
+let cg=actx.createGain();cg.gain.value=vvol.value/100;
+cleanSrc.connect(cg);cg.connect(dest);cg.connect(actx.destination);
+dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));vv.volume=0}catch(e){cleanSrc=null}}
+if(!cleanSrc){try{if(vv.captureStream)vv.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}}
+let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+let shortSide=Math.min(venc.width,venc.height);
+let bitrate=shortSide>=1080?12000000:shortSide>=720?7000000:4000000;
+let rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:bitrate,audioBitsPerSecond:192000}:undefined),ch=[];
+rec.ondataavailable=e=>ch.push(e.data);
+rec.onstop=()=>{saveBlob(new Blob(ch,{type:'video/webm'}),'sagor-enhanced-'+venc.width+'x'+venc.height+'.webm');
+if(cleanSrc){try{cleanSrc.stop()}catch(e){}}vv.volume=prevVol;
+vmsg.textContent='✅ এনহ্যান্স করা ভিডিও ডাউনলোড হয়েছে ('+venc.width+'×'+venc.height+(vCleanedAudioBuf?', পরিষ্কার ভয়েসসহ 🎙️':'')+')'};
+vv.pause();vv.currentTime=start;vv.playbackRate=+sp.value||1;
+await new Promise(r=>{let done=()=>{vv.removeEventListener('seeked',done);r()};
+vv.addEventListener('seeked',done);setTimeout(r,600)});
+drawEnhancedFrame();rec.start(250);
+vmsg.textContent='✨ এনহ্যান্স এক্সপোর্ট হচ্ছে… ভিডিওটা চলবে, শেষ হলে ডাউনলোড হবে';
+await vv.play().catch(()=>{});
+if(cleanSrc){try{cleanSrc.start(0,start)}catch(e){}}
+enhLoop();
+let wait=setInterval(()=>{drawEnhancedFrame();
+if(vv.currentTime>=end||vv.ended){clearInterval(wait);vv.pause();setTimeout(()=>rec.stop(),300)}},100)}
+function videoPromptExample(t){let el=document.getElementById('videoPrompt');el.value=t;applyPrompt('video')}
 
 // Background color change
 let bimg=new Image(),pick=null;
@@ -406,26 +579,184 @@ b.onclick=()=>{newbg.value=c;changeBg(false)};swatches.appendChild(b)});
 appbg.oninput=()=>document.body.style.background=appbg.value;
 
 // Sound
-let audioBuf=null,actx=null,srcNode=null,gainNode=null,bassNode=null,trebNode=null;
+let audioBuf=null,audioBufOrig=null,audioCleaned=false,cleaningVoice=false,actx=null,srcNode=null,gainNode=null,bassNode=null,trebNode=null;
 afile.onchange=async e=>{let f=e.target.files[0];if(!f)return;aa.src=URL.createObjectURL(f);
 try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
-audioBuf=await actx.decodeAudioData(await f.arrayBuffer());ae.value=Math.min(10,Math.floor(audioBuf.duration));
-smsg.textContent='সাউন্ড তৈরি: '+audioBuf.duration.toFixed(1)+' সেকেন্ড'}catch(err){smsg.textContent='এই ফাইলটি পড়া যায়নি, অন্য অডিও দাও।'}};
+audioBuf=await actx.decodeAudioData(await f.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;
+ae.value=Math.min(10,Math.floor(audioBuf.duration));
+smsg.textContent='সাউন্ড তৈরি: '+audioBuf.duration.toFixed(1)+' সেকেন্ড — এখন "ভয়েসটা পরিষ্কার করে দাও" বললেই নয়েজ কমবে 🎙️'}catch(err){smsg.textContent='এই ফাইলটি পড়া যায়নি, অন্য অডিও দাও।'}};
 avol.oninput=()=>aa.volume=Math.min(1,avol.value/100);
 asp.oninput=()=>aa.playbackRate=asp.value/100;
 function playAudioTrim(){aa.currentTime=+as.value;aa.playbackRate=asp.value/100;aa.play();
 let t=setInterval(()=>{if(aa.currentTime>=+ae.value){aa.pause();clearInterval(t)}},200)}
-async function exportAudio(){if(!audioBuf){alert('আগে সাউন্ড ফাইল দাও');return}
-let start=Math.max(0,+as.value),end=Math.min(audioBuf.duration,Math.max(start+0.1,+ae.value));
-let rate=asp.value/100,dur=(end-start)/rate;
+// VOICE-CLEAN-START: noise reduction (spectral gating) + prompt parsing, pure/testable
+function bnToEnDigits(s){return String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))}
+function detectVoiceClean(low){return /(ভয়েস|কণ্ঠ|voice).*(পরিষ্কার|ক্লিয়ার|স্পষ্ট|নয়েজ|noise|clean|clear|enhance|ভালো)/.test(low)||
+/নয়েজ\s*(কমাও|সরাও|বাদ|মুক্ত|রিমুভ)|এক্সট্রা\s*নয়েজ|extra\s*noise|noise\s*(reduction|remove|cancel|free)|denoise|remove\s*noise|clean\s*(the\s*)?voice|clear\s*voice|voice\s*(clean|enhance|clear)/.test(low)||
+((/সাউন্ড|অডিও|শব্দ|sound|audio/.test(low))&&/পরিষ্কার|স্পষ্ট|ক্লিয়ার|clean|clear/.test(low))}
+function parseVoiceCleanStrength(low,fallback){let bn=bnToEnDigits(low);
+let m=bn.match(/(\d{1,3})\s*%/)||bn.match(/(?:পরিষ্কার|নয়েজ|clean|noise)\D{0,12}(\d{1,3})/);
+if(m)return Math.max(0,Math.min(100,+m[1]));
+if(/এক্সট্রা|extra|সব নয়েজ|পুরোপুরি|maximum/.test(bn))return 95;
+if(/বেশি|খুব|strong|high|max/.test(bn))return 90;
+if(/হালকা|light|low|কম/.test(bn))return 40;
+if(/মাঝারি|medium/.test(bn))return 65;
+return fallback==null?70:fallback}
+function fftInPlace(re,im,inverse){let n=re.length;
+for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
+if(i<j){let tr=re[i];re[i]=re[j];re[j]=tr;let ti=im[i];im[i]=im[j];im[j]=ti}}
+for(let len=2;len<=n;len<<=1){let ang=2*Math.PI/len*(inverse?1:-1),wr=Math.cos(ang),wi=Math.sin(ang);
+for(let i=0;i<n;i+=len){let cwr=1,cwi=0;
+for(let k=0;k<len/2;k++){let ur=re[i+k],ui=im[i+k];
+let vr=re[i+k+len/2]*cwr-im[i+k+len/2]*cwi,vi=re[i+k+len/2]*cwi+im[i+k+len/2]*cwr;
+re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;
+let nwr=cwr*wr-cwi*wi;cwi=cwr*wi+cwi*wr;cwr=nwr}}}
+if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+async function denoiseChannel(input,sampleRate,strength,onProgress,extra){
+let N=2048,H=512,bins=N/2+1,len=input.length;
+let win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+let frames=Math.max(1,Math.floor((len-N)/H)+1);
+let re=new Float32Array(N),im=new Float32Array(N);
+function loadFrame(f){re.fill(0);im.fill(0);let off=f*H;
+for(let i=0;i<N;i++){let idx=off+i;re[i]=(idx<len?input[idx]:0)*win[i]}}
+// pass 1: frame energies -> quiet-frame threshold (noise estimate source)
+let energies=new Float32Array(frames);
+for(let f=0;f<frames;f++){let off=f*H,e=0;
+for(let i=0;i<N;i+=4){let idx=off+i,v=idx<len?input[idx]:0;e+=v*v}
+energies[f]=e;
+if(onProgress&&f%400===399){onProgress(f/frames*.25);await new Promise(r=>setTimeout(r))}}
+let sorted=Float32Array.from(energies).sort();
+let thresh=sorted[Math.min(frames-1,Math.floor(frames*.15))]||0;
+// pass 2: average magnitude spectrum of quiet frames = noise profile
+let noise=new Float32Array(bins),quiet=0;
+for(let f=0;f<frames;f++){if(energies[f]>thresh)continue;quiet++;
+loadFrame(f);fftInPlace(re,im,false);
+for(let b=0;b<bins;b++)noise[b]+=Math.hypot(re[b],im[b]);
+if(onProgress&&f%400===399){onProgress(.25+f/frames*.25);await new Promise(r=>setTimeout(r))}}
+if(quiet)for(let b=0;b<bins;b++)noise[b]/=quiet;
+// pass 3: Wiener-style spectral gating with temporal gain smoothing + overlap-add
+let out=new Float32Array(len),norm=new Float32Array(len),prevGain=new Float32Array(bins).fill(1);
+let alpha=(.4+strength*2.2)*(extra?1.35:1),floor=Math.max(.02,(.28-strength*.23)*(extra?.55:1));
+for(let f=0;f<frames;f++){loadFrame(f);fftInPlace(re,im,false);
+for(let b=0;b<bins;b++){let mag=Math.hypot(re[b],im[b]),freq=b*sampleRate/N;
+let g=mag>1e-9?Math.max(floor,(mag*mag-alpha*noise[b]*noise[b])/(mag*mag)):floor;
+if(freq<90)g*=Math.max(.04,freq/90);if(freq>12000)g*=.45;
+// mains hum (50Hz + harmonics) extra notch
+for(let hum of[50,100,150,200,250])if(Math.abs(freq-hum)<9)g*=(extra?.08:.3);
+g=prevGain[b]*.55+g*.45;prevGain[b]=g;
+re[b]*=g;im[b]*=g;
+if(b>0&&b<bins-1){re[N-b]*=g;im[N-b]*=g}}
+fftInPlace(re,im,true);
+let off=f*H;for(let i=0;i<N;i++){let idx=off+i;if(idx<len){out[idx]+=re[i]*win[i];norm[idx]+=win[i]*win[i]}}
+if(onProgress&&f%300===299){onProgress(.5+f/frames*.5);await new Promise(r=>setTimeout(r))}}
+for(let i=0;i<len;i++)out[i]=norm[i]>1e-6?out[i]/norm[i]:input[i];
+return out}
+// VOICE-CLEAN-END
+async function cleanVoiceBuffer(buf,strengthPct,onProgress){
+let strength=Math.max(0,Math.min(1,strengthPct/100));
+let chans=[],extra=strength>=.85;
+for(let c=0;c<buf.numberOfChannels;c++){
+let prog=onProgress?p=>onProgress((c+p*(extra?.6:1))/buf.numberOfChannels):null;
+let cleaned=await denoiseChannel(buf.getChannelData(c),buf.sampleRate,strength,prog,extra);
+if(extra){cleaned=await denoiseChannel(cleaned,buf.sampleRate,Math.min(1,strength*.85),
+onProgress?p=>onProgress((c+.6+p*.4)/buf.numberOfChannels):null,true)}
+chans.push(cleaned)}
+// presence EQ + gentle compression, then peak-normalize
+let off=new OfflineAudioContext(buf.numberOfChannels,buf.length,buf.sampleRate);
+let tmp=off.createBuffer(buf.numberOfChannels,buf.length,buf.sampleRate);
+chans.forEach((d,c)=>tmp.copyToChannel(d,c));
+let s=off.createBufferSource();s.buffer=tmp;
+let hp=off.createBiquadFilter();hp.type='highpass';hp.frequency.value=75;hp.Q.value=.7;
+let mud=off.createBiquadFilter();mud.type='peaking';mud.frequency.value=250;mud.Q.value=1;mud.gain.value=-2.5*strength;
+let pres=off.createBiquadFilter();pres.type='peaking';pres.frequency.value=3200;pres.Q.value=.9;pres.gain.value=3.5*strength;
+let air=off.createBiquadFilter();air.type='highshelf';air.frequency.value=8000;air.gain.value=2*strength;
+let comp=off.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=18;
+comp.ratio.value=3;comp.attack.value=.003;comp.release.value=.25;
+s.connect(hp);hp.connect(mud);mud.connect(pres);pres.connect(air);air.connect(comp);comp.connect(off.destination);
+s.start();let rendered=await off.startRendering();
+let peak=0;for(let c=0;c<rendered.numberOfChannels;c++){let d=rendered.getChannelData(c);
+for(let i=0;i<d.length;i+=7)peak=Math.max(peak,Math.abs(d[i]))}
+if(peak>.01&&Math.abs(peak-.89)>.02){let g=.89/peak;
+for(let c=0;c<rendered.numberOfChannels;c++){let d=rendered.getChannelData(c);
+for(let i=0;i<d.length;i++)d[i]*=g}}
+return rendered}
+async function cleanSoundVoice(strengthPct){if(!audioBufOrig){smsg.textContent='আগে ভয়েস/সাউন্ড ফাইল দাও বা রেকর্ড করো, তারপর পরিষ্কার হবে 🎙️';return false}
+if(cleaningVoice)return false;
+let pct=strengthPct==null?+vclean.value:strengthPct;
+vclean.value=pct;vcleanVal.textContent=pct+'%';
+cleaningVoice=true;vcleanBtn.textContent='⏳ পরিষ্কার হচ্ছে…';
+try{let cleaned=await cleanVoiceBuffer(audioBufOrig,pct,p=>{
+smsg.textContent='🎙️ ভয়েস পরিষ্কার হচ্ছে… '+Math.round(p*100)+'% (নয়েজ কমানো হচ্ছে)'});
+audioBuf=cleaned;audioCleaned=true;
+aa.src=URL.createObjectURL(bufferToWav(cleaned));ae.value=Math.min(10,Math.floor(cleaned.duration));
+smsg.textContent='✅ ভয়েস পরিষ্কার হয়েছে (নয়েজ কমানো '+pct+'%) — চালিয়ে শোনো, পছন্দ হলে ডাউনলোড করো';
+return true}catch(e){smsg.textContent='ভয়েস পরিষ্কার করা গেল না, আবার চেষ্টা করো';return false}
+finally{cleaningVoice=false;vcleanBtn.textContent='🎙️ ভয়েস পরিষ্কার করো'}}
+function resetSoundVoice(){if(!audioBufOrig){smsg.textContent='আগে সাউন্ড ফাইল দাও';return}
+audioBuf=audioBufOrig;audioCleaned=false;aa.src=URL.createObjectURL(bufferToWav(audioBufOrig));
+smsg.textContent='আগের (অরিজিনাল) সাউন্ড ফিরিয়ে আনা হয়েছে'}
+function soundPromptExample(t){let el=document.getElementById('soundPrompt');el.value=t;applyPrompt('sound')}
+function applyEqPreset(){let p=eqPreset.value;
+let presets={normal:[0,0],podcast:[-3,5],bass:[12,2],treble:[0,12],phone:[-14,8],radio:[-8,-10],music:[7,6]};
+let v=presets[p]||[0,0];bass.value=v[0];treb.value=v[1];
+smsg.textContent='ইকুয়ালাইজার প্রিসেট বসেছে: '+eqPreset.options[eqPreset.selectedIndex].text+' — "ইফেক্টসহ শোনো" চাপো'}
+function resetSoundEffects(){avol.value=100;asp.value=100;bass.value=0;treb.value=0;pitch.value=0;pitchVal.textContent='0';
+echoAmt.value=0;echoVal.textContent='0%';reverbAmt.value=0;reverbVal.textContent='0%';
+fadeIn.value=0;fadeOut.value=0;normalize.checked=false;audioReverse.checked=false;eqPreset.value='normal';
+aa.volume=1;aa.playbackRate=1;smsg.textContent='সব সাউন্ড ইফেক্ট মুছে ফেলা হয়েছে 🧹'}
+function reversedBuffer(buf,ctx){let out=ctx.createBuffer(buf.numberOfChannels,buf.length,buf.sampleRate);
+for(let c=0;c<buf.numberOfChannels;c++){let d=buf.getChannelData(c),o=out.getChannelData(c);
+for(let i=0;i<d.length;i++)o[i]=d[d.length-1-i]}return out}
+function impulseResponse(ctx,seconds,decay){let rate=ctx.sampleRate,len=Math.floor(rate*seconds);
+let buf=ctx.createBuffer(2,len,rate);
+for(let c=0;c<2;c++){let d=buf.getChannelData(c);
+for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}
+return buf}
+async function renderSoundBuffer(){if(!audioBuf)return null;
+let start=Math.max(0,+as.value||0),end=Math.min(audioBuf.duration,Math.max(start+0.1,+ae.value||audioBuf.duration));
+let pitchRate=Math.pow(2,(+pitch.value||0)/12);
+let rate=(asp.value/100)*pitchRate;
+let echo=+echoAmt.value/100,reverb=+reverbAmt.value/100;
+let tail=(echo>0?1.2:0)+(reverb>0?1.8:0);
+let dur=(end-start)/rate+tail;
 let off=new OfflineAudioContext(audioBuf.numberOfChannels,Math.ceil(dur*audioBuf.sampleRate),audioBuf.sampleRate);
-let s=off.createBufferSource();s.buffer=audioBuf;s.playbackRate.value=rate;
-let g=off.createGain();g.gain.value=avol.value/100;
+let srcBuf=audioReverse.checked?reversedBuffer(audioBuf,off):audioBuf;
+let s=off.createBufferSource();s.buffer=srcBuf;s.playbackRate.value=rate;
 let b=off.createBiquadFilter();b.type='lowshelf';b.frequency.value=200;b.gain.value=+bass.value;
 let tr=off.createBiquadFilter();tr.type='highshelf';tr.frequency.value=4000;tr.gain.value=+treb.value;
-s.connect(b);b.connect(tr);tr.connect(g);g.connect(off.destination);s.start(0,start,end-start);
-let rendered=await off.startRendering(),blob=bufferToWav(rendered);
-saveBlob(blob,'sagor-sound.wav')}
+let g=off.createGain();let baseGain=avol.value/100;
+if(normalize.checked){let peak=0,sr=audioBuf.sampleRate;
+for(let c=0;c<audioBuf.numberOfChannels;c++){let d=audioBuf.getChannelData(c);
+for(let i=Math.floor(start*sr);i<Math.min(d.length,end*sr);i+=5)peak=Math.max(peak,Math.abs(d[i]))}
+if(peak>.01)baseGain*=Math.min(4,.89/peak)}
+let fi=Math.max(0,+fadeIn.value||0),fo=Math.max(0,+fadeOut.value||0),bodyDur=(end-start)/rate;
+g.gain.setValueAtTime(fi>0?0:baseGain,0);
+if(fi>0)g.gain.linearRampToValueAtTime(baseGain,Math.min(fi,bodyDur));
+if(fo>0){g.gain.setValueAtTime(baseGain,Math.max(0,bodyDur-fo));
+g.gain.linearRampToValueAtTime(0,bodyDur)}
+s.connect(b);b.connect(tr);tr.connect(g);g.connect(off.destination);
+if(echo>0){let delay=off.createDelay(1);delay.delayTime.value=.28;
+let fb=off.createGain();fb.gain.value=echo*.45;
+let wet=off.createGain();wet.gain.value=echo*.6;
+g.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(off.destination)}
+if(reverb>0){let conv=off.createConvolver();conv.buffer=impulseResponse(off,1.8,2.5);
+let wet=off.createGain();wet.gain.value=reverb*.7;
+g.connect(conv);conv.connect(wet);wet.connect(off.destination)}
+s.start(0,audioReverse.checked?audioBuf.duration-end:start,end-start);
+return await off.startRendering()}
+let processedSrc=null;
+async function playProcessedAudio(){if(!audioBuf){alert('আগে সাউন্ড ফাইল দাও');return}
+smsg.textContent='⏳ ইফেক্টসহ সাউন্ড তৈরি হচ্ছে…';
+let rendered=await renderSoundBuffer();
+actx=actx||new(window.AudioContext||window.webkitAudioContext)();await actx.resume();
+if(processedSrc){try{processedSrc.stop()}catch(e){}}
+processedSrc=actx.createBufferSource();processedSrc.buffer=rendered;
+processedSrc.connect(actx.destination);processedSrc.start();
+smsg.textContent='▶️ ইফেক্টসহ বাজছে — পছন্দ হলে ডাউনলোড করো'}
+async function exportAudio(){if(!audioBuf){alert('আগে সাউন্ড ফাইল দাও');return}
+let rendered=await renderSoundBuffer(),blob=bufferToWav(rendered);
+saveBlob(blob,audioCleaned?'sagor-voice-clean.wav':'sagor-sound-edited.wav');
+smsg.textContent='✅ সাউন্ড ডাউনলোড হয়েছে (সব ইফেক্টসহ)'}
 function bufferToWav(buf){let n=buf.numberOfChannels,len=buf.length*n*2+44,out=new ArrayBuffer(len),v=new DataView(out);
 function ws(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
 ws(0,'RIFF');v.setUint32(4,len-8,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);
@@ -440,7 +771,8 @@ try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[]
 recorder.ondataavailable=e=>chunks.push(e.data);
 recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());let blob=new Blob(chunks,{type:recorder.mimeType});
 aa.src=URL.createObjectURL(blob);actx=actx||new(window.AudioContext||window.webkitAudioContext)();
-audioBuf=await actx.decodeAudioData(await blob.arrayBuffer());ae.value=Math.floor(audioBuf.duration);smsg.textContent='রেকর্ড তৈরি হয়েছে'};
+audioBuf=await actx.decodeAudioData(await blob.arrayBuffer());audioBufOrig=audioBuf;audioCleaned=false;
+ae.value=Math.floor(audioBuf.duration);smsg.textContent='রেকর্ড তৈরি হয়েছে — "ভয়েসটা পরিষ্কার করে দাও" বললেই নয়েজ কমবে 🎙️'};
 recorder.start();recBtn.textContent='⏹️ থামাও'}catch(e){alert('মাইক্রোফোন অনুমতি পাওয়া যায়নি')}}
 
 // Effects
@@ -529,7 +861,21 @@ let el=document.createElement(isV?'video':'img');el.src=url;if(isV){el.muted=fal
 let c={id:edSeq++,type:isV?'video':'image',name:f.name,url,el,dur:isV?0:3,trimS:0,trimE:3,speed:1,filter:'',reverse:false,trans:'none'};
 edClips.push(c);let ready=()=>{c.dur=isV?(el.duration||3):3;c.trimE=c.dur;edRefresh();edRender()};
 if(isV)el.onloadedmetadata=ready;else el.onload=ready});edSel=edClips.length-1;edRefresh();edRender()};
-edMusic.onchange=e=>{if(e.target.files[0])edAudio.src=URL.createObjectURL(e.target.files[0])};
+let edMusicFile=null,edMusicCleanUrl=null;
+edMusic.onchange=e=>{if(e.target.files[0]){edMusicFile=e.target.files[0];
+edAudio.src=URL.createObjectURL(edMusicFile);edMsg.textContent='অডিও যোগ হয়েছে 🎵 — "ভয়েসটা পরিষ্কার করে দাও" বললে নয়েজ কমবে'}};
+async function cleanEditorAudio(pct){let msg=document.getElementById('edPromptMsg');
+if(!edMusicFile){msg.textContent='🎙️ আগে 🎵 Add audio দিয়ে ভয়েস/গান যোগ করো, তারপর "ভয়েসটা পরিষ্কার করে দাও" বলো';return false}
+if(cleaningVoice)return false;cleaningVoice=true;
+try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+let buf=await actx.decodeAudioData(await edMusicFile.arrayBuffer());
+let cleaned=await cleanVoiceBuffer(buf,pct,p=>{
+msg.textContent='🎙️ ভয়েস পরিষ্কার হচ্ছে… '+Math.round(p*100)+'% (নয়েজ কমানো হচ্ছে)'});
+if(edMusicCleanUrl)URL.revokeObjectURL(edMusicCleanUrl);
+edMusicCleanUrl=URL.createObjectURL(bufferToWav(cleaned));edAudio.src=edMusicCleanUrl;
+msg.textContent='✅ ভয়েস পরিষ্কার হয়েছে (নয়েজ কমানো '+pct+'%) — এক্সপোর্টে এই পরিষ্কার সাউন্ডই যাবে';
+return true}catch(e){msg.textContent='ভয়েস পরিষ্কার করা গেল না, আবার চেষ্টা করো';return false}
+finally{cleaningVoice=false}}
 edMusicVol.oninput=()=>edAudio.volume=edMusicVol.value/100;
 edRatio.onchange=()=>{let[a,b]=edRatio.value.split('x');edCv.width=+a;edCv.height=+b;edCv.dataset.ratio=edRatio.value;edRender()};
 function edRefresh(){let tl=document.getElementById('edTimeline');tl.innerHTML='<div class="playhead" id="edHead"></div>';
@@ -549,7 +895,8 @@ let mw=c.type==='video'?el.videoWidth:el.naturalWidth,mh=c.type==='video'?el.vid
 if(c.type==='video'){let st=c.reverse?c.trimE-local*c.speed:c.trimS+local*c.speed;
 if(Math.abs(el.currentTime-st)>.28){try{el.currentTime=Math.max(0,Math.min(c.dur-.05,st))}catch(e){}}}
 let s=Math.max(w/mw,h/mh)*(scale||1);edX.save();edX.globalAlpha=alpha==null?1:alpha;
-edX.filter=((c.filter||'')+(blur?' blur('+blur+'px)':'')).trim()||'none';
+let enh=c.enhance?(' contrast('+(1+c.enhance/100*.16)+') saturate('+(1+c.enhance/100*.22)+') brightness('+(1+c.enhance/100*.05)+')'):'';
+edX.filter=((c.filter||'')+enh+(blur?' blur('+blur+'px)':'')).trim()||'none';
 edX.translate(w/2+(dx||0),h/2);edX.drawImage(el,-mw*s/2,-mh*s/2,mw*s,mh*s);edX.restore()}
 function edRender(){edX.fillStyle=edBgColor;edX.fillRect(0,0,edCv.width,edCv.height);
 let loc=edLocate(edT);if(loc){let{c,local,i}=loc;
@@ -724,9 +1071,63 @@ const PROMPT_EFFECTS=[
 [/অন্ধকার|dark|moody/,'brightness(.75) contrast(1.2)','অন্ধকার ইফেক্ট'],
 [/নরমাল|normal|original|আগের মতো/,'','নরমাল (ইফেক্ট সরানো)']];
 function promptExample(t){let el=document.getElementById('edPrompt');el.value=t;applyPrompt('editor')}
+const PROMPT_UI={photo:['photoPrompt','photoPromptMsg','photoMicBtn'],editor:['edPrompt','edPromptMsg','edMicBtn'],
+sound:['soundPrompt','soundPromptMsg','soundMicBtn'],video:['videoPrompt','videoPromptMsg','videoMicBtn'],
+chat:['chatInput','chatMsg','chatMicBtn']};
+function applySoundPrompt(low,applied,msg){
+if(detectVoiceClean(low)){let pct=parseVoiceCleanStrength(low,+vclean.value);
+if(!audioBufOrig){msg.textContent='🎙️ আগে ভয়েস/সাউন্ড ফাইল দাও বা রেকর্ড করো — ফাইল দিলেই অটো পরিষ্কার হবে';
+pendingAuto={kind:'voice-clean',pct};afile.click();applied.push('ফাইল দিলেই ভয়েস পরিষ্কার হবে 🎙️')}
+else{cleanSoundVoice(pct);applied.push('ভয়েস পরিষ্কার হচ্ছে (নয়েজ কমানো '+pct+'%) 🎙️')}}
+if(/আগের সাউন্ড|অরিজিনাল|original/.test(low)&&audioBufOrig){resetSoundVoice();applied.push('আগের সাউন্ড ফিরিয়ে আনা')}
+let vm=bnToEnDigits(low).match(/(?:ভলিউম|volume)\s*(\d{1,3})/);
+if(vm){avol.value=Math.min(200,+vm[1]);aa.volume=Math.min(1,avol.value/100);applied.push('ভলিউম '+avol.value+'%')}
+else if(/ভলিউম বাড়াও|volume up|জোরে/.test(low)){avol.value=Math.min(200,+avol.value+30);aa.volume=Math.min(1,avol.value/100);applied.push('ভলিউম বাড়ানো '+avol.value+'%')}
+else if(/ভলিউম কমাও|volume down|আস্তে/.test(low)){avol.value=Math.max(0,+avol.value-30);aa.volume=avol.value/100;applied.push('ভলিউম কমানো '+avol.value+'%')}
+if(/বেস বাড়াও|bass up/.test(low)){bass.value=Math.min(20,+bass.value+6);applied.push('বেস বাড়ানো')}
+if(/ট্রেবল বাড়াও|treble up/.test(low)){treb.value=Math.min(20,+treb.value+6);applied.push('ট্রেবল বাড়ানো')}
+let sm=bnToEnDigits(low).match(/(?:স্পিড|speed)\s*([0-9]*\.?[0-9]+)/);
+if(sm){asp.value=Math.max(50,Math.min(200,+sm[1]*100));aa.playbackRate=asp.value/100;applied.push('স্পিড '+(asp.value/100)+'×')}
+if(/পিচ বাড়াও|pitch up|গলা চিকন|কার্টুন গলা/.test(low)){pitch.value=Math.min(12,+pitch.value+4);pitchVal.textContent=pitch.value;applied.push('পিচ বাড়ানো '+pitch.value)}
+else if(/পিচ কমাও|pitch down|গলা মোটা|ভারী গলা/.test(low)){pitch.value=Math.max(-12,+pitch.value-4);pitchVal.textContent=pitch.value;applied.push('পিচ কমানো '+pitch.value)}
+if(/ইকো|echo|প্রতিধ্বনি/.test(low)){echoAmt.value=/বেশি|strong/.test(low)?70:40;echoVal.textContent=echoAmt.value+'%';applied.push('ইকো '+echoAmt.value+'%')}
+if(/রিভার্ব|reverb|হলের শব্দ/.test(low)){reverbAmt.value=/বেশি|strong/.test(low)?70:40;reverbVal.textContent=reverbAmt.value+'%';applied.push('রিভার্ব '+reverbAmt.value+'%')}
+if(/ফেড ইন|fade in/.test(low)){fadeIn.value=2;applied.push('ফেড ইন ২ সেকেন্ড')}
+if(/ফেড আউট|fade out/.test(low)){fadeOut.value=2;applied.push('ফেড আউট ২ সেকেন্ড')}
+if(/নরমালাইজ|normalize|সমান জোরে/.test(low)){normalize.checked=true;applied.push('নরমালাইজ চালু 🔊')}
+if(/রিভার্স|reverse|উল্টো বাজাও/.test(low)){audioReverse.checked=!audioReverse.checked;applied.push('রিভার্স '+(audioReverse.checked?'চালু':'বন্ধ'))}
+let eq=/পডকাস্ট|podcast/.test(low)?'podcast':/বেস বুস্ট|bass boost/.test(low)?'bass':
+/রেডিও|radio/.test(low)?'radio':/ফোনের মতো|phone/.test(low)?'phone':null;
+if(eq){eqPreset.value=eq;applyEqPreset();applied.push('ইকুয়ালাইজার: '+eq)}
+if(/ইফেক্ট মুছো|সব মুছো|reset/.test(low)){resetSoundEffects();applied.push('সব ইফেক্ট মোছা 🧹')}
+if(/ডাউনলোড|এক্সপোর্ট|download|export/.test(low)){applied.push('ডাউনলোড শুরু');setTimeout(exportAudio,400)}
+else if(/ইফেক্টসহ শোনাও|শোনাও/.test(low)){playProcessedAudio();applied.push('ইফেক্টসহ বাজছে ▶️')}
+else if(/চালাও|play/.test(low)){aa.play().catch(()=>{});applied.push('চালানো হচ্ছে ▶️')}
+else if(/থামাও|pause|stop/.test(low)){aa.pause();applied.push('থামানো হয়েছে ⏸️')}
+return applied}
+function applyVideoPrompt(low,applied,msg){
+let wantsClean=detectVoiceClean(low),wantsEnhance=detectEnhance(low);
+if(wantsEnhance){let p=parseEnhance(low);
+if(!vv.src||!vv.videoWidth){msg.textContent='✨ আগে ভিডিও ফাইল দাও — ফাইল দিলেই অটো শার্প + আপস্কেল হবে';
+pendingAuto={kind:'enhance',sharp:p.sharp,upscale:p.upscale||'2'};vfile.click();
+applied.push('ভিডিও দিলেই এনহ্যান্স হবে ✨')}
+else if(enhanceVideoPreview(p.sharp,p.upscale))applied.push('ঝাপসা ভিডিও শার্প '+p.sharp+'%'+(p.upscale?', আপস্কেল '+p.upscale:'')+' ✨')}
+if(wantsClean){let pct=parseVoiceCleanStrength(low,70);
+if(vFile)cleanVideoAudio(pct).then(ok=>{if(ok)msg.textContent='✅ ভিডিওর ভয়েস পরিষ্কার হয়েছে — এনহ্যান্স ডাউনলোডে এই সাউন্ড যাবে'});
+else if(audioBufOrig)cleanSoundVoice(pct);
+else{pendingAuto={kind:'voice-clean',pct};msg.textContent='🎙️ আগে ভিডিও/ভয়েস ফাইল দাও — দিলেই অটো পরিষ্কার হবে'}
+applied.push('ভয়েস পরিষ্কার হচ্ছে (নয়েজ কমানো '+pct+'%) 🎙️')}
+if(/ডাউনলোড|এক্সপোর্ট|download|export/.test(low)){
+if(vv.src&&vv.videoWidth){applied.push('এনহ্যান্স ডাউনলোড শুরু');setTimeout(exportEnhancedVideo,wantsClean?2500:400)}
+else applied.push('ভিডিও দিলেই ডাউনলোড হবে')}
+else if(/চালাও|play/.test(low)){vv.play().catch(()=>{});applied.push('চালানো হচ্ছে ▶️')}
+else if(/থামাও|pause|stop/.test(low)){vv.pause();applied.push('থামানো হয়েছে ⏸️')}
+if(/মিউট|mute/.test(low)){vv.muted=!vv.muted;applied.push(vv.muted?'মিউট 🔇':'সাউন্ড চালু 🔊')}
+return applied}
 function applyPrompt(mode){
-let input=document.getElementById(mode==='photo'?'photoPrompt':'edPrompt');
-let msg=document.getElementById(mode==='photo'?'photoPromptMsg':'edPromptMsg');
+let ui=PROMPT_UI[mode]||PROMPT_UI.editor;
+let input=document.getElementById(ui[0]);
+let msg=document.getElementById(ui[1]);
 let raw=(input.value||'').trim();if(!raw){msg.textContent='আগে কিছু লিখো — যেমন: গোলাপি ইফেক্ট, ব্যাকগ্রাউন্ড কালো';return []}
 let text=null,cmd=raw;
 let tm=raw.match(/(?:লেখা|টেক্সট|ক্যাপশন|text|caption)\s*[:：]\s*(.+)$/i)||raw.match(/(?:লেখা|টেক্সট|ক্যাপশন|text|caption)\s+(.+)$/i);
@@ -734,6 +1135,16 @@ if(tm){text=tm[1].trim();cmd=raw.slice(0,tm.index)}
 let low=cmd.toLowerCase(),applied=[];
 let snap=(mode==='editor')?edSnapshot():null,changed=false;
 let clip=(mode==='editor')?edClips[edSel]:null;
+if(mode==='sound'||mode==='video'){
+if(mode==='sound')applySoundPrompt(low,applied,msg);else applyVideoPrompt(low,applied,msg);
+if(applied.length){msg.textContent='✅ হয়েছে: '+applied.join(' • ');input.value=''}
+else msg.textContent=mode==='sound'?'বুঝতে পারিনি 🤔 এভাবে বলো: "ভয়েসটা পরিষ্কার করে দাও" বা "ভলিউম বাড়াও"':
+'বুঝতে পারিনি 🤔 এভাবে বলো: "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করো"';
+return applied}
+if(mode==='photo'&&(detectVoiceClean(low)||detectEnhance(low))){
+msg.textContent=detectVoiceClean(low)?'🎙️ ভয়েস পরিষ্কার সাউন্ড টুলে হবে — সেখানে ফাইল দিয়ে বলো "ভয়েসটা পরিষ্কার করে দাও"':
+'✨ ঝাপসা ভিডিও পরিষ্কার ভিডিও টুলে হবে — সেখানে ভিডিও দিয়ে বলো "ঝাপসা ভিডিওটা পরিষ্কার করে দাও"';
+return applied}
 // background color
 let hex=low.match(/#[0-9a-f]{6}\b/);
 let bgWord=Object.keys(PROMPT_COLORS).find(c=>low.includes(c)&&
@@ -752,6 +1163,23 @@ for(let[re,filter,label]of PROMPT_EFFECTS){if(re.test(low)){
   else{msg.textContent='আগে একটা ক্লিপ যোগ করে বেছে নাও, তারপর ইফেক্ট হবে';return applied}
   applied.push(label);break}}
 if(mode==='editor'){
+  // voice clean (noise reduction)
+  if(detectVoiceClean(low)){let pct=parseVoiceCleanStrength(low,70);
+    if(edMusicFile){cleanEditorAudio(pct);applied.push('ভয়েস পরিষ্কার হচ্ছে (নয়েজ কমানো '+pct+'%) 🎙️')}
+    else if(audioBufOrig){cleanSoundVoice(pct);applied.push('ভয়েস পরিষ্কার হচ্ছে সাউন্ড টুলে 🎙️')}
+    else{pendingAuto={kind:'voice-clean-editor',pct};
+      msg.textContent='🎙️ 🎵 Add audio দিয়ে ভয়েস যোগ করো — যোগ হলেই অটো পরিষ্কার হবে';
+      document.getElementById('edMusic').click();applied.push('অডিও দিলেই ভয়েস পরিষ্কার হবে 🎙️')}}
+  // blurry video enhance: sharpen + upscale export
+  if(detectEnhance(low)){let p=parseEnhance(low);
+    if(clip){clip.enhance=p.sharp;changed=true;
+      applied.push('ঝাপসা ভিডিও শার্প '+p.sharp+'% ✨')}
+    else if(vv.src&&vv.videoWidth){enhanceVideoPreview(p.sharp,p.upscale);show('video');
+      applied.push('ভিডিও টুলে এনহ্যান্স চালু ✨')}
+    else{pendingAuto={kind:'enhance',sharp:p.sharp,upscale:p.upscale||'2'};
+      applied.push('ভিডিও দিলেই এনহ্যান্স হবে ✨')}
+    if(p.upscale==='720'||p.upscale==='1080'){document.getElementById('edQuality').value=p.upscale;
+      applied.push('আপস্কেল এক্সপোর্ট '+p.upscale+'p ⬆️')}}
   // transition
   let tr=/ফেড|fade/.test(low)?'fade':/স্লাইড|slide/.test(low)?'slide':/জুম|zoom/.test(low)?'zoom':/ব্লার|blur/.test(low)?'blur':null;
   if(tr&&clip){clip.trans=tr;changed=true;applied.push('ট্রানজিশন: '+tr)}
@@ -768,7 +1196,8 @@ if(mode==='editor'){
   // export quality
   let q=low.match(/(480|720|1080)\s*p/);
   if(q){document.getElementById('edQuality').value=q[1];applied.push('এক্সপোর্ট '+q[1]+'p')}
-  if(/এক্সপোর্ট|export|ডাউনলোড করো/.test(low)){applied.push('এক্সপোর্ট শুরু');setTimeout(edExport,300)}
+  if(/এক্সপোর্ট|export|ডাউনলোড করো/.test(low)){applied.push('এক্সপোর্ট শুরু');
+    setTimeout(edExport,detectVoiceClean(low)?3000:300)}
   else if(/^(চালাও|play|প্লে)/.test(low.trim())){edPlay();applied.push('চালানো হচ্ছে ▶️')}
   else if(/থামাও|pause|stop|বন্ধ করো/.test(low)){edPause();applied.push('থামানো হয়েছে ⏸️')}
   if(/undo|আগের অবস্থা/.test(low)){edUndo();applied.push('Undo')}
@@ -796,9 +1225,10 @@ document.getElementById('voiceLangBtn').textContent=voiceLang==='bn-BD'?'বা�
 try{localStorage.setItem('sagor-voice-lang',voiceLang)}catch(e){}}
 try{let vl=localStorage.getItem('sagor-voice-lang');if(vl==='en-US')toggleVoiceLang()}catch(e){}
 function startVoice(mode){
-let msg=document.getElementById(mode==='photo'?'photoPromptMsg':'edPromptMsg');
-let btn=document.getElementById(mode==='photo'?'photoMicBtn':'edMicBtn');
-let input=document.getElementById(mode==='photo'?'photoPrompt':'edPrompt');
+let ui=PROMPT_UI[mode]||PROMPT_UI.editor;
+let msg=document.getElementById(ui[1]);
+let btn=document.getElementById(ui[2]);
+let input=document.getElementById(ui[0]);
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){msg.textContent='🎙️ এই অ্যাপ/ব্রাউজারে ভয়েস কমান্ড চলছে না — Chrome ব্রাউজারে খুললে বাংলায় বলা যাবে। লিখে কমান্ড দাও।';return}
 if(recognition&&voiceMode===mode){recognition.stop();return}
@@ -814,12 +1244,135 @@ recognition.onerror=e=>{btn.textContent='🎙️';
 msg.textContent=e.error==='not-allowed'?'🎙️ মাইক্রোফোন অনুমতি দাও, তারপর আবার চাপো':
 e.error==='no-speech'?'🎙️ কিছু শুনতে পাইনি, আবার বলো':'🎙️ ভয়েস চলল না ('+e.error+'), লিখে কমান্ড দাও'};
 recognition.onend=()=>{btn.textContent='🎙️';let had=voiceMode;recognition=null;voiceMode=null;
-if(had&&input.value.trim())applyPrompt(had)};
+if(had&&input.value.trim()){if(had==='chat')sendChat();else applyPrompt(had)}};
 try{recognition.start()}catch(e){btn.textContent='🎙️';msg.textContent='🎙️ ভয়েস শুরু হলো না, আবার চাপো'}}
+
+// Chat assistant: commands + history (auto-do, no manual steps)
+const CHAT_KEY='sagor-ai-studio-chat-v1';
+let chatHistory=[];
+try{chatHistory=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chatHistory=[]}
+function saveChatHistory(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(chatHistory.slice(-200)))}catch(e){}}
+function renderChat(){let log=document.getElementById('chatLog');if(!log)return;
+if(!chatHistory.length)chatHistory=[{role:'bot',at:Date.now(),
+text:'আসসালামু আলাইকুম সাগর 👋 আমি তোমার AI সহকারী। শুধু বলো কি করতে হবে — বাকি সব আমি অটো করব।\nযেমন: "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো" বা "ভয়েসটা পরিষ্কার করে দাও"'}];
+log.innerHTML='';
+chatHistory.forEach(m=>{let d=document.createElement('div');
+d.className='chatBubble '+(m.role==='me'?'me':'bot');d.textContent=m.text;
+let s=document.createElement('small');
+s.textContent=new Date(m.at).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});
+d.appendChild(s);log.appendChild(d)});
+log.scrollTop=log.scrollHeight;
+document.getElementById('chatHistNote').textContent='💾 চ্যাট হিস্টোরি সেভ আছে ('+chatHistory.length+'টি মেসেজ) — অ্যাপ বন্ধ করে খুললেও থাকবে। '}
+function addChat(role,text){chatHistory.push({role,text,at:Date.now()});
+if(chatHistory.length>200)chatHistory=chatHistory.slice(-200);
+saveChatHistory();renderChat()}
+function clearChatHistory(){chatHistory=[];saveChatHistory();renderChat();
+document.getElementById('chatMsg').textContent='চ্যাট হিস্টোরি মুছে ফেলা হয়েছে 🗑️'}
+function chatExample(t){document.getElementById('chatInput').value=t;sendChat()}
+async function sendChat(){let input=document.getElementById('chatInput');
+let raw=(input.value||'').trim();if(!raw)return;input.value='';
+addChat('me',raw);
+let reply=await routeChatCommand(raw);
+if(reply)addChat('bot',reply)}
+async function routeChatCommand(raw){
+let low=raw.toLowerCase();
+if(/^(হাই|হ্যালো|আসসালামু|hi|hello|hey)\b/.test(low))
+return 'হ্যালো সাগর 👋 বলো কি এডিট করতে হবে — ভিডিও পরিষ্কার, ভয়েস পরিষ্কার, ইফেক্ট, লেখা, টেমপ্লেট… সব অটো করে দেব।';
+if(/কি কি পারো|কী কী পারো|help|সাহায্য|কমান্ড/.test(low))
+return 'আমি অটো করতে পারি:\n✨ ঝাপসা ভিডিও শার্প + 720p/1080p আপস্কেল + ডাউনলোড\n🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো)\n🔊 সাউন্ড: ভলিউম, বেস/ট্রেবল, পিচ, ইকো, রিভার্ব, ফেড ইন/আউট, নরমালাইজ, রিভার্স, পডকাস্ট প্রিসেট\n🎨 ইফেক্ট, ব্যাকগ্রাউন্ড রঙ, লেখা/স্টিকার\n🔀 ট্রানজিশন, স্পিড, স্লো/ফাস্ট, রিভার্স\n📐 TikTok/YouTube সাইজ, এক্সপোর্ট\n🖼️ টেমপ্লেট, ফটো, সাউন্ড টুল খোলা\nশুধু এক লাইনে বলো, যেমন: "ঝাপসা ভিডিও পরিষ্কার করে ভয়েস পরিষ্কার করে ডাউনলোড করো"';
+let wantsClean=detectVoiceClean(low),wantsEnhance=detectEnhance(low);
+let wantsDownload=/ডাউনলোড|এক্সপোর্ট|download|export/.test(low);
+let done=[];
+// open-tool commands
+let toolMap=[[/টেমপ্লেট|template/,'templates','টেমপ্লেট'],[/ব্যাকগ্রাউন্ড|background/,'bg','ব্যাকগ্রাউন্ড'],
+[/ট্রানজিশন|transition/,'trans','ট্রানজিশন'],[/ইফেক্ট টুল|effects? tool/,'effects','ইফেক্ট'],
+[/সাউন্ড টুল|sound tool/,'sound','সাউন্ড'],[/ফটো|photo/,'photo','ফটো'],
+[/এডিটর|editor|capcut/,'editor','এডিটর'],[/ভিডিও টুল|video tool/,'video','ভিডিও']];
+if(/খোলো|খুলো|open|যাও|দেখাও/.test(low)&&!wantsClean&&!wantsEnhance){
+for(let[re,id,name]of toolMap)if(re.test(low)){show(id);return '✅ '+name+' টুল খুলে দিলাম। এখন ফাইল দাও, বাকিটা অটো হবে।'}}
+// voice clean: use whatever audio is already loaded, else ask file once then auto-continue
+if(wantsClean){let pct=parseVoiceCleanStrength(low,70);
+if(vFile){done.push('🎙️ ভিডিওর ভয়েস পরিষ্কার করছি ('+pct+'%)…');
+cleanVideoAudio(pct).then(ok=>addChat('bot',ok?'✅ ভয়েস পরিষ্কার হয়েছে! এনহ্যান্স ডাউনলোডে এই পরিষ্কার সাউন্ডই যাবে।':'ভয়েস পরিষ্কার করা গেল না 😔'))}
+else if(edMusicFile){done.push('🎙️ এডিটরের ভয়েস পরিষ্কার করছি ('+pct+'%)…');
+cleanEditorAudio(pct).then(ok=>addChat('bot',ok?'✅ ভয়েস পরিষ্কার হয়েছে! এক্সপোর্টে এই সাউন্ড যাবে।':'ভয়েস পরিষ্কার করা গেল না 😔'))}
+else if(audioBufOrig){done.push('🎙️ ভয়েস পরিষ্কার করছি ('+pct+'%)…');
+cleanSoundVoice(pct).then(ok=>addChat('bot',ok?'✅ ভয়েস পরিষ্কার হয়েছে! সাউন্ড টুলে চালিয়ে শুনতে পারো, ডাউনলোডও হবে।':'ভয়েস পরিষ্কার করা গেল না 😔'))}
+else{pendingAuto={kind:'voice-clean-any',pct,download:wantsDownload,enhance:wantsEnhance?parseEnhance(low):null};
+show('video');setTimeout(()=>vfile.click(),350);
+return '🎙️ ঠিক আছে! শুধু ভিডিও/ভয়েস ফাইলটা বেছে দাও — ফাইল দিলেই আমি অটো ভয়েস পরিষ্কার'+(wantsEnhance?' + ভিডিও শার্প/আপস্কেল':'')+(wantsDownload?' + ডাউনলোড':'')+' করে দেব, আর কিছু করতে হবে না।'}}
+// blurry video enhance
+if(wantsEnhance){let p=parseEnhance(low);
+if(vv.src&&vv.videoWidth){enhanceVideoPreview(p.sharp,p.upscale);show('video');
+done.push('✨ ঝাপসা ভিডিও শার্প '+p.sharp+'%'+(p.upscale?', আপস্কেল '+p.upscale+'p/×':'')+' করে দিলাম')}
+else if(edClips[edSel]){let clip=edClips[edSel];edPushHistory();clip.enhance=p.sharp;
+if(p.upscale==='720'||p.upscale==='1080')document.getElementById('edQuality').value=p.upscale;
+edRefresh();edRender();show('editor');done.push('✨ ক্লিপ শার্প '+p.sharp+'% করে দিলাম')}
+else{pendingAuto={kind:'enhance',sharp:p.sharp,upscale:p.upscale||'2',download:wantsDownload};
+show('video');setTimeout(()=>vfile.click(),350);
+return '✨ ঠিক আছে! শুধু ঝাপসা ভিডিওটা বেছে দাও — দিলেই অটো শার্প + আপস্কেল'+(wantsDownload?' + ডাউনলোড':'')+' হয়ে যাবে।'}}
+// sound editing commands (all features)
+if(/ইকো|echo|রিভার্ব|reverb|পিচ|pitch|বেস|bass|ট্রেবল|treble|ফেড|fade|নরমালাইজ|normalize|ভলিউম|volume|পডকাস্ট|podcast/.test(low)&&!wantsEnhance){
+if(audioBufOrig){let applied=applySoundPrompt(low,[],document.getElementById('soundPromptMsg'));
+if(applied.length)return '✅ সাউন্ডে হয়ে গেছে: '+applied.join(' • ')+'\n"ইফেক্টসহ শোনাও" বা "ডাউনলোড করো" বললেই হবে।'}
+pendingAuto={kind:'sound-command',raw};show('sound');setTimeout(()=>afile.click(),350);
+return '🔊 ঠিক আছে! শুধু সাউন্ড ফাইলটা বেছে দাও — দিলেই এই ইফেক্ট অটো বসে যাবে।'}
+// editor-style commands (effect/bg/text/speed/transition/ratio/sticker)
+let editorish=/ইফেক্ট|effect|ব্যাকগ্রাউন্ড|background|লেখা|টেক্সট|ক্যাপশন|text|caption|স্পিড|speed|স্লো|slow|ফাস্ট|fast|রিভার্স|reverse|ট্রানজিশন|transition|ফেড|fade|স্টিকার|sticker|tiktok|youtube|টিকটক|ইউটিউব|সাদা-কালো|গোলাপি|সেপিয়া|নিয়ন|উজ্জ্বল|রঙিন/.test(low);
+if(editorish&&!wantsClean&&!wantsEnhance){
+if(edClips.length){let el=document.getElementById('edPrompt');el.value=raw;
+let applied=applyPrompt('editor');show('editor');
+if(applied.length)return '✅ হয়ে গেছে: '+applied.join(' • ')}
+else{let el=document.getElementById('photoPrompt');el.value=raw;
+let applied=applyPrompt('photo');
+if(applied.length)return '✅ হয়ে গেছে: '+applied.join(' • ')+' (ফটোতে)';
+pendingAuto={kind:'editor-command',raw};show('editor');
+setTimeout(()=>document.getElementById('edFiles').click(),350);
+return 'ঠিক আছে! শুধু ভিডিও/ছবি ক্লিপটা বেছে দাও — দিলেই এই এডিট অটো হয়ে যাবে।'}}
+if(wantsDownload&&!wantsClean&&!wantsEnhance){
+if(vv.src&&vv.videoWidth){show('video');setTimeout(exportEnhancedVideo,400);
+return '⬇️ এনহ্যান্স করে ডাউনলোড শুরু করলাম — শেষ হলে ফাইলটা Downloads-এ পাবে।'}
+if(edClips.length){show('editor');setTimeout(edExport,400);return '⬇️ এক্সপোর্ট শুরু করলাম।'}
+if(audioBuf){setTimeout(exportAudio,400);return '⬇️ সাউন্ড ডাউনলোড শুরু করলাম।'}
+return 'আগে একটা ভিডিও/সাউন্ড ফাইল দাও, তারপর ডাউনলোড অটো হবে।'}
+if(done.length){
+if(wantsDownload&&(vv.src&&vv.videoWidth)){show('video');
+setTimeout(exportEnhancedVideo,wantsClean?3500:600);
+done.push('⬇️ তারপর অটো ডাউনলোড হবে')}
+return done.join('\n')}
+return 'বুঝতে পারিনি 🤔 এভাবে বলো:\n• "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো"\n• "ভয়েসটা পরিষ্কার করে দাও"\n• "গোলাপি ইফেক্ট, লেখা: অসমাপ্ত ভালোবাসা"'}
+async function runPendingAuto(source){
+if(!pendingAuto)return;let p=pendingAuto;pendingAuto=null;
+if(p.kind==='enhance'){await new Promise(r=>setTimeout(r,500));
+if(enhanceVideoPreview(p.sharp,p.upscale)){show('video');
+addChat('bot','✨ ভিডিও পেয়েছি — অটো শার্প + আপস্কেল করে দিলাম!'+(p.download?' এখন ডাউনলোড হচ্ছে…':''));
+if(p.download)setTimeout(exportEnhancedVideo,600)}}
+else if(p.kind==='voice-clean'||p.kind==='voice-clean-any'){
+await new Promise(r=>setTimeout(r,600));
+let ok=false;
+if(vFile)ok=await cleanVideoAudio(p.pct);
+else if(edMusicFile)ok=await cleanEditorAudio(p.pct);
+else if(audioBufOrig)ok=await cleanSoundVoice(p.pct);
+if(ok)addChat('bot','✅ ভয়েস পরিষ্কার হয়ে গেছে — আর কিছু করতে হয়নি!');
+if(p.enhance&&vv.src&&vv.videoWidth)enhanceVideoPreview(p.enhance.sharp,p.enhance.upscale);
+if(p.download&&vv.src&&vv.videoWidth){show('video');setTimeout(exportEnhancedVideo,600);
+addChat('bot','⬇️ এখন অটো ডাউনলোড হচ্ছে…')}}
+else if(p.kind==='voice-clean-editor'){await new Promise(r=>setTimeout(r,400));
+if(await cleanEditorAudio(p.pct))addChat('bot','✅ ভয়েস পরিষ্কার হয়ে গেছে!')}
+else if(p.kind==='sound-command'){await new Promise(r=>setTimeout(r,700));
+let applied=applySoundPrompt(p.raw.toLowerCase(),[],document.getElementById('soundPromptMsg'));
+if(applied.length)addChat('bot','✅ সাউন্ড পেয়েছি — অটো ইফেক্ট বসে গেছে: '+applied.join(' • '))}
+else if(p.kind==='editor-command'){await new Promise(r=>setTimeout(r,600));
+let el=document.getElementById('edPrompt');el.value=p.raw;
+let applied=applyPrompt('editor');
+if(applied.length)addChat('bot','✅ ক্লিপ পেয়েছি — অটো এডিট হয়ে গেছে: '+applied.join(' • '))}}
+['vfile','afile','edFiles','edMusic'].forEach(id=>{
+document.getElementById(id).addEventListener('change',()=>{if(pendingAuto)runPendingAuto(id)})});
+renderChat();
 
 // Autosave: settings + editor project meta (media file browser e rakha jay na)
 const SAVE_KEY='sagor-ai-studio-autosave-v1';
-const SAVE_IDS=['imgQuality','transQuality','edQuality','edFps','edRatio','edMusicVol','tplTitle','tplSub','tplZoom','tplX','tplY','br','co','sa','bl','pbg','ehue','eamt','eover','eframe','avol','asp','bass','treb','ttype','tdur','ttext','edTextColor','edTextSize','edTextPos','edOverlayDur'];
+const SAVE_IDS=['imgQuality','transQuality','edQuality','edFps','edRatio','edMusicVol','tplTitle','tplSub','tplZoom','tplX','tplY','br','co','sa','bl','pbg','ehue','eamt','eover','eframe','avol','asp','bass','treb','vclean','eqPreset','pitch','echoAmt','reverbAmt','fadeIn','fadeOut','vsharp','vdenoise','vupscale','ttype','tdur','ttext','edTextColor','edTextSize','edTextPos','edOverlayDur'];
 let saveTimer=null;
 function scheduleAutosave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveAutosave,600)}
 function saveAutosave(){try{let data={at:Date.now(),vals:{},tpl:tplSel.id,
