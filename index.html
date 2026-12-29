@@ -19,6 +19,60 @@ audio{width:100%}small{color:#444}
 select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #ccc}
 .stickers button{font-size:28px;background:#fff;border:1px solid #ddd;border-radius:12px;padding:6px 10px;margin:3px;cursor:pointer}
 .tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.tpl{border:3px solid transparent;border-radius:16px;padding:18px 8px;color:#fff;font-weight:800;cursor:pointer;min-height:96px}.tpl.sel{border-color:#facc15;box-shadow:0 4px 18px #0005}#tplCanvas{width:min(100%,460px);display:block;margin:12px auto;background:#111}.overlayItem{display:flex;justify-content:space-between;gap:8px;background:#f3f4f6;padding:8px;border-radius:10px;margin:5px 0}
+
+/* Dark feed redesign like screenshot */
+body{background:#000;color:#fff;padding-bottom:78px}
+header,.tabs{display:none}
+.card{background:#15151a;color:#fff;margin:0 auto;max-width:760px;border-radius:0;min-height:calc(100vh - 78px)}
+.card small{color:#bbb}.btn{background:#18c8d8;color:#001318}
+select,input[type=text],input[type=number]{background:#22222a;color:#fff;border-color:#333}
+.overlayItem{background:#22222a}.stickers button{background:#22222a;color:#fff;border-color:#333}
+#feed{padding:0;max-width:520px}
+.feedTop{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:14px 14px 10px;background:linear-gradient(#000c,#0000)}
+.autoCut{font-size:12px;text-align:center;line-height:1.1}.autoCut b{font-size:24px;display:block}
+.search{flex:1;background:#ffffff55;border-radius:999px;padding:12px 16px;color:#eee;backdrop-filter:blur(8px)}
+.search input{background:none;border:0;color:#fff;width:85%;outline:0;font-size:16px}.search input::placeholder{color:#eee}
+.feedCard{position:relative;height:calc(100vh - 150px);min-height:560px;margin:0 0 14px;overflow:hidden;background:#222}
+.feedCard .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px}
+.feedCard .art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000c)}
+.play{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:#0008;color:#fff;border:0;font-size:34px;z-index:2}
+.rail{position:absolute;right:12px;bottom:118px;z-index:3;display:flex;flex-direction:column;gap:18px;text-align:center;font-size:13px}
+.rail button{background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;text-shadow:0 2px 8px #000}
+.rail .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#18c8d8,#ec4899);display:grid;place-items:center;font-size:24px;margin:auto;border:2px solid #fff}
+.meta{position:absolute;left:16px;bottom:96px;z-index:3;text-shadow:0 2px 8px #000}.meta .tag{background:#0007;padding:4px 8px;border-radius:6px;font-size:13px}
+.meta h3{margin:8px 0 4px;font-size:22px}.useTpl{position:absolute;left:16px;right:86px;bottom:24px;z-index:3;background:#12c9dc;color:#001318;border:0;border-radius:12px;padding:17px;font-size:20px;font-weight:800;cursor:pointer}
+.cam{position:absolute;right:14px;bottom:22px;z-index:3;width:58px;height:58px;border-radius:16px;background:#fff;color:#000;border:0;font-size:28px}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#101014f2;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #26262e}
+.bottomNav button{background:none;border:0;color:#9a9aa5;font-size:13px;cursor:pointer}.bottomNav button span{display:block;font-size:25px;line-height:1.15}
+.bottomNav button.active{color:#fff}.bottomNav button.active span{color:#18c8d8}
+.toolList{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toolList button{background:#22222a;color:#fff;border:0;border-radius:18px;padding:24px 10px;font-size:17px;font-weight:700;cursor:pointer}
+.profile{text-align:center;padding-top:50px}.profile .big{width:110px;height:110px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#18c8d8,#ec4899)}
+
+#home{padding:0;max-width:760px;background:#0b0b10}
+.hero{background:linear-gradient(145deg,#0ea5e9,#2563eb 45%,#7c3aed);padding:54px 24px 34px;border-radius:0 0 34px 34px;text-align:left}
+.hero h1{font-size:42px;margin:0 0 10px}.hero p{font-size:18px;opacity:.92}
+.getStarted{background:#fff;color:#1d4ed8;border:0;border-radius:999px;padding:16px 30px;font-size:19px;font-weight:900;cursor:pointer;margin-top:14px}
+.homeActions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
+.homeActions button{border:0;border-radius:24px;padding:28px 12px;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.newVideo{background:linear-gradient(135deg,#06b6d4,#2563eb)}.editPhoto{background:linear-gradient(135deg,#ec4899,#7c3aed)}
+.homeTools{padding:0 20px 24px}.homeTools h2{margin:4px 0 14px}
+
+/* Editor like screenshot */
+#editor{background:#0d0d11;padding:0 0 92px}
+.edTop{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0d0d11;position:sticky;top:0;z-index:6}
+.edTop button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.edExport{background:#12c9dc!important;color:#001318!important;border-radius:10px;padding:11px 22px;font-size:17px!important;font-weight:900}
+#editor h2,#editor>p{padding:0 16px}
+#edCanvas{border-radius:0;width:min(100%,460px)}
+.edAddRow{display:flex;gap:10px;justify-content:center;padding:14px}
+.edAddRow button{background:#26262e;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer}
+.timeline{background:#15151a repeating-linear-gradient(90deg,#2a2a33 0 1px,transparent 1px 42px);border-radius:0;min-height:112px}
+.clip{background:linear-gradient(135deg,#164e63,#db2777);border-radius:8px}
+.edToolbar{position:fixed;left:0;right:0;bottom:70px;z-index:19;background:#101014f5;display:flex;overflow-x:auto;gap:4px;padding:8px 6px;border-top:1px solid #26262e}
+.edToolbar button{flex:1;min-width:72px;background:none;border:0;color:#cfcfd6;font-size:13px;cursor:pointer}
+.edToolbar button span{display:block;font-size:25px;line-height:1.2}
+.edToolbar button.active{color:#12c9dc}
+.edPanel{padding:0 16px}
 </style></head><body>
 <header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
@@ -33,7 +87,40 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 <button onclick="show('templates')">🖼️ টেমপ্লেট</button>
 </div>
 
-<section id="photo" class="card"><h2>📷 ফটো এডিটিং</h2>
+
+<section id="home" class="card">
+<div class="hero"><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট আর সাউন্ড — সব এডিটিং এক অ্যাপে, একদম ফ্রি।</p>
+<button class="getStarted" onclick="show('feed')">Get started →</button></div>
+<div class="homeActions"><button class="newVideo" onclick="show('editor')">🎬<br>New video</button>
+<button class="editPhoto" onclick="show('photo')">📷<br>Edit photo</button></div>
+<div class="homeTools"><h2>সব টুল</h2><div class="toolList">
+<button onclick="show('feed')">▦<br>Templates</button><button onclick="show('editor')">🎞️<br>CapCut এডিটর</button>
+<button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
+<button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
+<button onclick="show('video')">🎬<br>ভিডিও টুল</button><button onclick="show('ailab')">🤖<br>AI Lab</button>
+</div></div></section>
+<section id="feed" class="card hidden">
+<div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor AI" oninput="filterFeed(this.value)"> 🔍</div></div>
+<div id="feedList"></div>
+</section>
+<section id="ailab" class="card hidden"><h2>✨ AI Lab</h2><p><small>সব AI টুল এক জায়গায় — একদম ফ্রি।</small></p><div class="toolList">
+<button onclick="show('photo')">📷<br>ফটো</button><button onclick="show('video')">🎬<br>ভিডিও</button>
+<button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
+<button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
+<button onclick="show('templates')">🖼️<br>টেমপ্লেট</button><button onclick="show('editor')">🎞️<br>এডিটর</button></div></section>
+<section id="projects" class="card hidden"><h2>📁 Projects</h2><p><small>তোমার চলতি প্রজেক্ট এখান থেকে খোলো।</small></p><div class="toolList">
+<button onclick="show('editor')">🎞️<br>ভিডিও প্রজেক্ট</button><button onclick="show('templates')">🖼️<br>টেমপ্লেট প্রজেক্ট</button>
+<button onclick="show('photo')">📷<br>ফটো প্রজেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button></div></section>
+<section id="me" class="card hidden"><div class="profile"><div class="big">👤</div><h2>Sagor</h2><p>@SagorEdits • Sagor AI Studio</p>
+<p><button class="btn" onclick="document.getElementById('install').click()">📱 অ্যাপ ইনস্টল</button></p>
+<p><small>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট, সাউন্ড — সব ফ্রি।</small></p></div></section>
+<nav class="bottomNav">
+<button data-nav="editor" class="active" onclick="show('home')"><span>✂️</span>Edit</button>
+<button data-nav="feed" onclick="show('feed')"><span>▦</span>Templates</button>
+<button data-nav="ailab" onclick="show('ailab')"><span>✨</span>AI Lab</button>
+<button data-nav="projects" onclick="show('projects')"><span>📁</span>Projects</button>
+<button data-nav="me" onclick="show('me')"><span>👤</span>Me</button></nav>
+<section id="photo" class="card hidden"><h2>📷 ফটো এডিটিং</h2>
 <input type="file" id="pfile" accept="image/*"><br><br><canvas id="pc"></canvas>
 <div class="grid">
 <label>উজ্জ্বলতা<input id="br" type="range" min="50" max="150" value="100"></label>
@@ -127,7 +214,7 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 <p><small id="tmsg"></small></p>
 </section>
 
-<section id="editor" class="card hidden"><h2>🎞️ CapCut-স্টাইল ভিডিও এডিটর</h2>
+<section id="editor" class="card hidden"><div class="edTop"><button onclick="show('home')">✕</button><b>🎞️ এডিটর</b><button class="edExport" onclick="edExport()">Export</button></div><h2>🎞️ CapCut-স্টাইল ভিডিও এডিটর</h2>
 <p><small>একসাথে অনেক ভিডিও/ছবি দাও। টাইমলাইনে ক্লিপ বেছে ট্রিম, স্প্লিট, স্পিড, রিভার্স, ফিল্টার ও ট্রানজিশন দাও; তারপর টেক্সট/স্টিকার বসিয়ে এক্সপোর্ট করো।</small></p>
 <div class="grid">
 <label>ভিডিও / ছবি যোগ করো<input type="file" id="edFiles" accept="video/*,image/*" multiple></label>
@@ -135,13 +222,13 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 <label>সাইজ (Aspect Ratio)<select id="edRatio"><option value="720x1280">9:16 TikTok/Reels</option><option value="1280x720">16:9 YouTube</option><option value="1080x1080">1:1 Square</option><option value="1080x1350">4:5 Facebook</option></select></label>
 <label>মিউজিক ভলিউম<input id="edMusicVol" type="range" min="0" max="100" value="70"></label>
 </div>
-<canvas id="edCanvas" width="720" height="1280"></canvas>
+<canvas id="edCanvas" width="720" height="1280"></canvas><div class="edAddRow"><button onclick="document.getElementById('edMusic').click()">🎵 Add audio</button><button onclick="edFocusText()">✍️ Add text</button></div>
 <p><button class="btn" id="edPlayBtn" onclick="edToggle()">▶️ চালাও</button>
 <button class="btn" onclick="edSeek(0)">⏮️ শুরু</button>
 <b id="edTime">0.0 / 0.0 সেকেন্ড</b></p>
 <input id="edScrub" type="range" min="0" max="0" step="0.01" value="0" style="width:100%">
 <div class="timeline" id="edTimeline"><div class="playhead" id="edHead"></div></div>
-<h3>✂️ বেছে নেওয়া ক্লিপ</h3>
+<h3 id="edClipHead" class="edPanel">✂️ বেছে নেওয়া ক্লিপ</h3>
 <div class="toolgrid">
 <label>ট্রিম শুরু<input id="edTrimS" type="number" min="0" step="0.1" value="0"></label>
 <label>ট্রিম শেষ<input id="edTrimE" type="number" min="0" step="0.1" value="3"></label>
@@ -156,7 +243,7 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 <button class="btn" onclick="edMove(-1)">⬅️ আগে</button>
 <button class="btn" onclick="edMove(1)">➡️ পরে</button>
 <button class="btn" onclick="edDelete()">🗑️ ডিলিট</button></p>
-<h3>✍️ টেক্সট ও স্টিকার</h3>
+<h3 id="edTextHead" class="edPanel">✍️ টেক্সট ও স্টিকার</h3>
 <div class="toolgrid">
 <label>লেখা<input id="edText" type="text" placeholder="যেমন: অসমাপ্ত ভালোবাসা ❤️"></label>
 <label>লেখার রঙ<input id="edTextColor" type="color" value="#ffffff"></label>
@@ -169,6 +256,14 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 <div id="edOverlays"></div>
 <p><button class="btn" onclick="edExport()">⬇️ এক্সপোর্ট ভিডিও (WebM)</button></p>
 <p><small id="edMsg">এক্সপোর্ট রিয়েল-টাইমে হবে; ভিডিও যত লম্বা, তত সময় লাগবে। রিভার্স ভিডিও কিছু ফোনে একটু আটকে আটকে চলতে পারে।</small></p>
+<nav class="edToolbar" id="edToolbar">
+<button class="active" onclick="edTool(this,'clip')"><span>✂️</span>Edit</button>
+<button onclick="edTool(this,'audio')"><span>🎵</span>Audio</button>
+<button onclick="edTool(this,'text')"><span>T</span>Text</button>
+<button onclick="edTool(this,'effects')"><span>✨</span>Effects</button>
+<button onclick="edTool(this,'overlay')"><span>▦</span>Overlay</button>
+<button onclick="edTool(this,'captions')"><span>💬</span>Captions</button>
+<button onclick="edTool(this,'filters')"><span>◐</span>Filters</button></nav>
 <audio id="edAudio" loop></audio>
 </section>
 
@@ -193,7 +288,9 @@ select,input[type=text],input[type=number]{width:100%;padding:10px;border-radius
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 install.onclick=async()=>{if(deferred)deferred.prompt();else alert('ব্রাউজার মেনু থেকে Install / Add to Home Screen দাও')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-function show(id){['photo','video','bg','sound','effects','trans','editor','templates'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function show(id){['home','feed','ailab','projects','me','photo','video','bg','sound','effects','trans','editor','templates'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+let nav=id==='home'?'editor':(['editor','feed','ailab','projects','me'].includes(id)?id:(id==='templates'?'feed':'ailab'));
+document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===nav));window.scrollTo(0,0)}
 function dl(c,name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
 
 // Photo
@@ -470,5 +567,41 @@ let c={id:edSeq++,type:'image',name:'template.png',url,el,dur:3,trimS:0,trimE:3,
 el.onload=()=>{edClips.push(c);edSel=edClips.length-1;show('editor');edRefresh();edRender();
 edMsg.textContent='টেমপ্লেট ছবি টাইমলাইনে যোগ হয়েছে ✅'}},'image/png')}
 tplDraw();
+
+// Dark template feed
+const FEED=[
+['love','ভালোবাসা','@SagorEdits','❤️','linear-gradient(160deg,#334155,#7f1d1d 55%,#111827)','1.1K','3','636','00:16'],
+['tiktok','TikTok কভার','@SagorEdits','🔥','linear-gradient(160deg,#0f172a,#db2777 60%,#111827)','2.4K','18','920','00:15'],
+['birthday','জন্মদিন','@SagorEdits','🎂','linear-gradient(160deg,#581c87,#f59e0b 65%,#111827)','986','7','410','00:12'],
+['youtube','YouTube থাম্বনেইল','@SagorEdits','▶️','linear-gradient(160deg,#450a0a,#f97316 60%,#111827)','3.2K','25','1.2K','00:10'],
+['quote','উক্তি / কবিতা','@SagorEdits','✨','linear-gradient(160deg,#172554,#7c3aed 65%,#111827)','1.8K','12','777','00:20'],
+['eid','ঈদ শুভেচ্ছা','@SagorEdits','🌙','linear-gradient(160deg,#022c22,#14b8a6 65%,#111827)','2.1K','9','850','00:14'],
+['business','বিজনেস বিজ্ঞাপন','@SagorEdits','💼','linear-gradient(160deg,#052e16,#0ea5e9 65%,#111827)','764','4','301','00:18'],
+['profile','প্রোফাইল ছবি','@SagorEdits','⭐','linear-gradient(160deg,#020617,#2563eb 65%,#111827)','1.5K','11','690','00:09']];
+function renderFeed(list){feedList.innerHTML=list.map(f=>`<article class="feedCard"><div class="art" style="background:${f[4]}">${f[3]}</div>
+<button class="play" onclick="useTemplate('${f[0]}')">▶</button>
+<div class="rail"><div><div class="avatar">👤</div></div>
+<div><button onclick="this.textContent=this.textContent==='♡'?'❤️':'♡'">♡</button><br>${f[5]}</div>
+<div><button onclick="useTemplate('${f[0]}')">💬</button><br>${f[6]}</div>
+<div><button onclick="this.textContent=this.textContent==='🔖'?'📌':'🔖'">🔖</button><br>${f[7]}</div>
+<div><button>•••</button></div></div>
+<div class="meta"><span class="tag">Edit template</span><h3>${f[2]} <small>Edits</small></h3><div>◷ ${f[8]} &nbsp; ▦ 1</div><div>${f[1]}</div></div>
+<button class="useTpl" onclick="useTemplate('${f[0]}')">Use template</button>
+<button class="cam" onclick="show('editor')">📷</button></article>`).join('')||'<p style="padding:20px">কোনো টেমপ্লেট পাওয়া যায়নি</p>'}
+function filterFeed(q){q=q.trim().toLowerCase();renderFeed(FEED.filter(f=>(f[1]+f[0]).toLowerCase().includes(q)))}
+function useTemplate(id){let i=TEMPLATES.findIndex(t=>t.id===id);if(i<0)i=0;tplSel=TEMPLATES[i];
+document.querySelectorAll('.tpl').forEach((x,j)=>x.classList.toggle('sel',j===i));tplDraw();show('templates');
+tplMsg.textContent='টেমপ্লেট বেছে নেওয়া হয়েছে — এখন ছবি দাও, অটো অ্যাপ্লাই হবে ✅'}
+renderFeed(FEED);
+
+function edFocusText(){document.getElementById('edTextHead').scrollIntoView({behavior:'smooth'});setTimeout(()=>edText.focus(),400)}
+function edTool(btn,kind){document.querySelectorAll('#edToolbar button').forEach(b=>b.classList.toggle('active',b===btn));
+if(kind==='audio'){document.getElementById('edMusic').click();return}
+if(kind==='effects'){show('effects');return}
+if(kind==='text'||kind==='captions'){if(kind==='captions'&&!edText.value)edText.value='ক্যাপশন লেখো 💬';edFocusText();return}
+if(kind==='overlay'){document.getElementById('edStickers').scrollIntoView({behavior:'smooth'});return}
+if(kind==='filters'){document.getElementById('edFilter').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('edFilter').focus();return}
+document.getElementById('edClipHead').scrollIntoView({behavior:'smooth'})}
+
 
 </script></body></html>
