@@ -1,5 +1,164 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111827"><title>Sagor AI Studio</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(135deg,#dbeafe,#ede9fe,#fce7f3);color:#111827}header{padding:20px;text-align:center}.tabs{display:flex;gap:10px;justify-content:center}.tabs button,.btn{background:#111827;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700}.card{max-width:900px;margin:12px auto;background:#ffffffcc;border-radius:20px;padding:16px}canvas,video{max-width:100%;border-radius:14px;background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}input[type=range]{width:100%}.hidden{display:none}</style></head><body><header><h1>✨ Sagor AI Studio</h1><p>ফটো ও ভিডিও এডিটিং — আলাদা টুল</p><button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header><div class="tabs"><button onclick="show('photo')">📷 ফটো টুল</button><button onclick="show('video')">🎬 ভিডিও টুল</button></div>
-<section id="photo" class="card"><h2>📷 ফটো এডিটিং</h2><input type="file" id="pfile" accept="image/*"><br><br><canvas id="pc"></canvas><div class="grid"><label>উজ্জ্বলতা<input id="br" type="range" min="50" max="150" value="100"></label><label>কনট্রাস্ট<input id="co" type="range" min="50" max="150" value="100"></label><label>রঙ<input id="sa" type="range" min="0" max="200" value="100"></label><label>ব্লার<input id="bl" type="range" min="0" max="10" value="0"></label></div><p><button class="btn" onclick="rot()">↻ ঘোরাও</button> <button class="btn" onclick="flip()">↔ উল্টাও</button> <button class="btn" onclick="txt()">✍️ লেখা</button> <button class="btn" onclick="dl()">⬇️ ডাউনলোড</button></p></section>
-<section id="video" class="card hidden"><h2>🎬 ভিডিও এডিটিং</h2><input type="file" id="vfile" accept="video/*"><br><br><video id="vv" controls playsinline></video><div class="grid"><label>শুরু<input id="vs" type="number" value="0"></label><label>শেষ<input id="ve" type="number" value="10"></label><label>স্পিড<select id="sp"><option>.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label><label>ফিল্টার<select id="vf"><option value="">নরমাল</option><option value="grayscale(1)">সাদা-কালো</option><option value="sepia(1)">সেপিয়া</option><option value="saturate(2)">রঙিন</option></select></label></div><p><button class="btn" onclick="playTrim()">▶️ ট্রিম</button> <button class="btn" onclick="frame()">📸 ফ্রেম</button> <button class="btn" onclick="vv.muted=!vv.muted">🔇 মিউট</button></p><canvas id="vc" class="hidden"></canvas></section>
-<script>let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});install.onclick=async()=>{if(deferred){deferred.prompt()}else alert('ব্রাউজার মেনু থেকে Install / Add to Home Screen দাও')};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-function show(id){photo.classList.toggle('hidden',id!='photo');video.classList.toggle('hidden',id!='video')}let img=new Image(),angle=0,fl=1;pfile.onchange=e=>{img.onload=draw;img.src=URL.createObjectURL(e.target.files[0])};document.querySelectorAll('#photo input[type=range]').forEach(x=>x.oninput=draw);function draw(){if(!img.width)return;pc.width=img.width;pc.height=img.height;let x=pc.getContext('2d');x.translate(pc.width/2,pc.height/2);x.rotate(angle*Math.PI/180);x.scale(fl,1);x.filter=`brightness(${br.value}%) contrast(${co.value}%) saturate(${sa.value}%) blur(${bl.value}px)`;x.drawImage(img,-img.width/2,-img.height/2)}function rot(){angle+=90;draw()}function flip(){fl*=-1;draw()}function txt(){let t=prompt('লেখা');if(!t)return;let x=pc.getContext('2d');x.font='bold 60px sans-serif';x.fillStyle='#fff';x.fillText(t,30,pc.height-40)}function dl(){let a=document.createElement('a');a.download='sagor-photo.png';a.href=pc.toDataURL();a.click()}vfile.onchange=e=>vv.src=URL.createObjectURL(e.target.files[0]);sp.onchange=()=>vv.playbackRate=+sp.value;vf.onchange=()=>vv.style.filter=vf.value;function playTrim(){vv.currentTime=+vs.value;vv.play();let t=setInterval(()=>{if(vv.currentTime>=+ve.value){vv.pause();clearInterval(t)}},200)}function frame(){vc.width=vv.videoWidth;vc.height=vv.videoHeight;vc.getContext('2d').drawImage(vv,0,0);let a=document.createElement('a');a.download='frame.png';a.href=vc.toDataURL();a.click()}</script></body></html>
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111827"><title>Sagor AI Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(135deg,#dbeafe,#ede9fe,#fce7f3);color:#111827;min-height:100vh}
+header{padding:20px;text-align:center}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px}
+.tabs button,.btn{background:#111827;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.card{max-width:900px;margin:12px auto;background:#ffffffd9;border-radius:20px;padding:16px}
+canvas,video{max-width:100%;border-radius:14px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px}
+video{background:#000}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+input[type=range]{width:100%}input[type=color]{width:100%;height:44px;border:0;background:none}
+.hidden{display:none}.swatches{display:flex;gap:8px;flex-wrap:wrap}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px #0005;cursor:pointer}
+audio{width:100%}small{color:#444}
+</style></head><body>
+<header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, ব্যাকগ্রাউন্ড ও সাউন্ড — আলাদা আলাদা টুল</p>
+<button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
+<div class="tabs">
+<button onclick="show('photo')">📷 ফটো টুল</button>
+<button onclick="show('video')">🎬 ভিডিও টুল</button>
+<button onclick="show('bg')">🎨 ব্যাকগ্রাউন্ড টুল</button>
+<button onclick="show('sound')">🔊 সাউন্ড টুল</button>
+</div>
+
+<section id="photo" class="card"><h2>📷 ফটো এডিটিং</h2>
+<input type="file" id="pfile" accept="image/*"><br><br><canvas id="pc"></canvas>
+<div class="grid">
+<label>উজ্জ্বলতা<input id="br" type="range" min="50" max="150" value="100"></label>
+<label>কনট্রাস্ট<input id="co" type="range" min="50" max="150" value="100"></label>
+<label>রঙ<input id="sa" type="range" min="0" max="200" value="100"></label>
+<label>ব্লার<input id="bl" type="range" min="0" max="10" value="0"></label>
+<label>ছবির পেছনের রঙ<input id="pbg" type="color" value="#ffffff"></label>
+</div>
+<p><button class="btn" onclick="rot()">↻ ঘোরাও</button> <button class="btn" onclick="flip()">↔ উল্টাও</button>
+<button class="btn" onclick="txt()">✍️ লেখা</button> <button class="btn" onclick="dl(pc,'sagor-photo.png')">⬇️ ডাউনলোড</button></p>
+</section>
+
+<section id="video" class="card hidden"><h2>🎬 ভিডিও এডিটিং</h2>
+<input type="file" id="vfile" accept="video/*"><br><br><video id="vv" controls playsinline></video>
+<div class="grid">
+<label>শুরু (সেকেন্ড)<input id="vs" type="number" value="0"></label>
+<label>শেষ (সেকেন্ড)<input id="ve" type="number" value="10"></label>
+<label>স্পিড<select id="sp"><option>.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+<label>ফিল্টার<select id="vf"><option value="">নরমাল</option><option value="grayscale(1)">সাদা-কালো</option><option value="sepia(1)">সেপিয়া</option><option value="saturate(2)">রঙিন</option></select></label>
+<label>ভিডিওর সাউন্ড<input id="vvol" type="range" min="0" max="100" value="100"></label>
+<label>প্রিভিউ ব্যাকগ্রাউন্ড রঙ<input id="vbg" type="color" value="#000000"></label>
+</div>
+<p><button class="btn" onclick="playTrim()">▶️ ট্রিম চালাও</button> <button class="btn" onclick="frame()">📸 ফ্রেম নাও</button>
+<button class="btn" onclick="vv.muted=!vv.muted">🔇 মিউট/আনমিউট</button></p>
+<canvas id="vc" class="hidden"></canvas></section>
+
+<section id="bg" class="card hidden"><h2>🎨 ব্যাকগ্রাউন্ড কালার চেঞ্জ</h2>
+<p><small>ছবি দাও, তারপর নতুন রঙ বেছে “ব্যাকগ্রাউন্ড বদলাও” চাপো। ছবির কোণার রঙের মতো অংশ বদলে যাবে। ছবিতে ট্যাপ করে সরানোর রঙও বেছে নিতে পারো।</small></p>
+<input type="file" id="bfile" accept="image/*"><br><br><canvas id="bc"></canvas>
+<div class="grid">
+<label>নতুন ব্যাকগ্রাউন্ড রঙ<input id="newbg" type="color" value="#00c853"></label>
+<label>রঙ মেলানোর মাত্রা<input id="tol" type="range" min="10" max="160" value="70"></label>
+<label>অ্যাপের ব্যাকগ্রাউন্ড রঙ<input id="appbg" type="color" value="#dbeafe"></label>
+</div>
+<p class="swatches" id="swatches"></p>
+<p><button class="btn" onclick="changeBg(false)">🎨 ব্যাকগ্রাউন্ড বদলাও</button>
+<button class="btn" onclick="changeBg(true)">🫥 স্বচ্ছ (Transparent) করো</button>
+<button class="btn" onclick="resetBg()">↩️ আগের ছবি</button>
+<button class="btn" onclick="dl(bc,'sagor-background.png')">⬇️ ডাউনলোড</button></p>
+</section>
+
+<section id="sound" class="card hidden"><h2>🔊 সাউন্ড এডিটিং</h2>
+<input type="file" id="afile" accept="audio/*"><br><br><audio id="aa" controls></audio>
+<div class="grid">
+<label>ভলিউম<input id="avol" type="range" min="0" max="200" value="100"></label>
+<label>স্পিড<input id="asp" type="range" min="50" max="200" value="100"></label>
+<label>বেস (Bass)<input id="bass" type="range" min="-20" max="20" value="0"></label>
+<label>ট্রেবল (Treble)<input id="treb" type="range" min="-20" max="20" value="0"></label>
+<label>শুরু (সেকেন্ড)<input id="as" type="number" value="0"></label>
+<label>শেষ (সেকেন্ড)<input id="ae" type="number" value="10"></label>
+</div>
+<p><button class="btn" onclick="playAudioTrim()">▶️ ট্রিম চালাও</button>
+<button class="btn" onclick="aa.muted=!aa.muted">🔇 মিউট/আনমিউট</button>
+<button class="btn" id="recBtn" onclick="toggleRec()">🎙️ রেকর্ড</button>
+<button class="btn" onclick="exportAudio()">⬇️ সাউন্ড ডাউনলোড (WAV)</button></p>
+<p><small id="smsg">গান/ভয়েস ফাইল দিলে ভলিউম, স্পিড, বেস, ট্রেবল ও ট্রিম করে ডাউনলোড করা যাবে।</small></p>
+</section>
+
+<script>
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+install.onclick=async()=>{if(deferred)deferred.prompt();else alert('ব্রাউজার মেনু থেকে Install / Add to Home Screen দাও')};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+function show(id){['photo','video','bg','sound'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function dl(c,name){let a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()}
+
+// Photo
+let img=new Image(),angle=0,fl=1;
+pfile.onchange=e=>{if(e.target.files[0]){img.onload=draw;img.src=URL.createObjectURL(e.target.files[0])}};
+document.querySelectorAll('#photo input[type=range]').forEach(x=>x.oninput=draw);pbg.oninput=draw;
+function draw(){if(!img.width)return;pc.width=img.width;pc.height=img.height;let x=pc.getContext('2d');
+x.fillStyle=pbg.value;x.fillRect(0,0,pc.width,pc.height);x.translate(pc.width/2,pc.height/2);
+x.rotate(angle*Math.PI/180);x.scale(fl,1);
+x.filter=`brightness(${br.value}%) contrast(${co.value}%) saturate(${sa.value}%) blur(${bl.value}px)`;
+x.drawImage(img,-img.width/2,-img.height/2)}
+function rot(){angle+=90;draw()}function flip(){fl*=-1;draw()}
+function txt(){let t=prompt('লেখা');if(!t)return;let x=pc.getContext('2d');x.font='bold 60px sans-serif';x.fillStyle='#fff';x.strokeStyle='#000';x.strokeText(t,30,pc.height-40);x.fillText(t,30,pc.height-40)}
+
+// Video
+vfile.onchange=e=>{if(e.target.files[0])vv.src=URL.createObjectURL(e.target.files[0])};
+sp.onchange=()=>vv.playbackRate=+sp.value;vf.onchange=()=>vv.style.filter=vf.value;
+vvol.oninput=()=>vv.volume=vvol.value/100;vbg.oninput=()=>vv.style.background=vbg.value;
+function playTrim(){vv.currentTime=+vs.value;vv.play();let t=setInterval(()=>{if(vv.currentTime>=+ve.value){vv.pause();clearInterval(t)}},200)}
+function frame(){vc.width=vv.videoWidth;vc.height=vv.videoHeight;vc.getContext('2d').drawImage(vv,0,0);dl(vc,'frame.png')}
+
+// Background color change
+let bimg=new Image(),pick=null;
+bfile.onchange=e=>{if(e.target.files[0]){bimg.onload=resetBg;bimg.src=URL.createObjectURL(e.target.files[0])}};
+function resetBg(){if(!bimg.width)return;bc.width=bimg.width;bc.height=bimg.height;bc.getContext('2d').drawImage(bimg,0,0);pick=null}
+bc.onclick=e=>{let r=bc.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*bc.width/r.width),y=Math.floor((e.clientY-r.top)*bc.height/r.height);
+let d=bc.getContext('2d').getImageData(x,y,1,1).data;pick=[d[0],d[1],d[2]];alert('এই রঙটা সরানো হবে। এখন নতুন রঙ বেছে ব্যাকগ্রাউন্ড বদলাও চাপো।')};
+function hexRgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function changeBg(transparent){if(!bimg.width){alert('আগে ছবি দাও');return}resetBg();
+let x=bc.getContext('2d'),im=x.getImageData(0,0,bc.width,bc.height),d=im.data;
+let target=pick||[d[0],d[1],d[2]],nr=hexRgb(newbg.value),t=+tol.value;
+for(let i=0;i<d.length;i+=4){let dist=Math.hypot(d[i]-target[0],d[i+1]-target[1],d[i+2]-target[2]);
+if(dist<t){if(transparent){d[i+3]=0}else{d[i]=nr[0];d[i+1]=nr[1];d[i+2]=nr[2];d[i+3]=255}}}
+x.putImageData(im,0,0)}
+['#ffffff','#000000','#00c853','#2196f3','#e91e63','#ffeb3b','#ff5722','#9c27b0'].forEach(c=>{
+let b=document.createElement('button');b.className='sw';b.style.background=c;b.title=c;
+b.onclick=()=>{newbg.value=c;changeBg(false)};swatches.appendChild(b)});
+appbg.oninput=()=>document.body.style.background=appbg.value;
+
+// Sound
+let audioBuf=null,actx=null,srcNode=null,gainNode=null,bassNode=null,trebNode=null;
+afile.onchange=async e=>{let f=e.target.files[0];if(!f)return;aa.src=URL.createObjectURL(f);
+try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+audioBuf=await actx.decodeAudioData(await f.arrayBuffer());ae.value=Math.min(10,Math.floor(audioBuf.duration));
+smsg.textContent='সাউন্ড তৈরি: '+audioBuf.duration.toFixed(1)+' সেকেন্ড'}catch(err){smsg.textContent='এই ফাইলটি পড়া যায়নি, অন্য অডিও দাও।'}};
+avol.oninput=()=>aa.volume=Math.min(1,avol.value/100);
+asp.oninput=()=>aa.playbackRate=asp.value/100;
+function playAudioTrim(){aa.currentTime=+as.value;aa.playbackRate=asp.value/100;aa.play();
+let t=setInterval(()=>{if(aa.currentTime>=+ae.value){aa.pause();clearInterval(t)}},200)}
+async function exportAudio(){if(!audioBuf){alert('আগে সাউন্ড ফাইল দাও');return}
+let start=Math.max(0,+as.value),end=Math.min(audioBuf.duration,Math.max(start+0.1,+ae.value));
+let rate=asp.value/100,dur=(end-start)/rate;
+let off=new OfflineAudioContext(audioBuf.numberOfChannels,Math.ceil(dur*audioBuf.sampleRate),audioBuf.sampleRate);
+let s=off.createBufferSource();s.buffer=audioBuf;s.playbackRate.value=rate;
+let g=off.createGain();g.gain.value=avol.value/100;
+let b=off.createBiquadFilter();b.type='lowshelf';b.frequency.value=200;b.gain.value=+bass.value;
+let tr=off.createBiquadFilter();tr.type='highshelf';tr.frequency.value=4000;tr.gain.value=+treb.value;
+s.connect(b);b.connect(tr);tr.connect(g);g.connect(off.destination);s.start(0,start,end-start);
+let rendered=await off.startRendering(),blob=bufferToWav(rendered);
+let a=document.createElement('a');a.download='sagor-sound.wav';a.href=URL.createObjectURL(blob);a.click()}
+function bufferToWav(buf){let n=buf.numberOfChannels,len=buf.length*n*2+44,out=new ArrayBuffer(len),v=new DataView(out);
+function ws(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+ws(0,'RIFF');v.setUint32(4,len-8,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);
+v.setUint16(22,n,true);v.setUint32(24,buf.sampleRate,true);v.setUint32(28,buf.sampleRate*n*2,true);
+v.setUint16(32,n*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len-44,true);
+let off=44,ch=[];for(let i=0;i<n;i++)ch.push(buf.getChannelData(i));
+for(let i=0;i<buf.length;i++)for(let c=0;c<n;c++){let s=Math.max(-1,Math.min(1,ch[c][i]));v.setInt16(off,s<0?s*0x8000:s*0x7fff,true);off+=2}
+return new Blob([out],{type:'audio/wav'})}
+let recorder=null,chunks=[];
+async function toggleRec(){if(recorder&&recorder.state==='recording'){recorder.stop();recBtn.textContent='🎙️ রেকর্ড';return}
+try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());let blob=new Blob(chunks,{type:recorder.mimeType});
+aa.src=URL.createObjectURL(blob);actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+audioBuf=await actx.decodeAudioData(await blob.arrayBuffer());ae.value=Math.floor(audioBuf.duration);smsg.textContent='রেকর্ড তৈরি হয়েছে'};
+recorder.start();recBtn.textContent='⏹️ থামাও'}catch(e){alert('মাইক্রোফোন অনুমতি পাওয়া যায়নি')}}
+</script></body></html>
