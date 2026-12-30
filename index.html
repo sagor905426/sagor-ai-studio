@@ -120,6 +120,13 @@ body.editing{padding-bottom:0}
 .chatBar{display:flex;gap:8px;padding:8px 0 2px}
 .chatBar input{flex:1;min-width:0;padding:13px;border-radius:999px;border:1px solid #333;background:#1c1c24;color:#fff;font-size:15px}
 .chatBar button{background:linear-gradient(135deg,#12c9dc,#ec4899);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:900;cursor:pointer;white-space:nowrap}
+.chatBar #chatVideoBtn,.chatBar #chatMicBtn{padding:12px 13px;font-size:17px;line-height:1}
+.chatVideoPreview{display:flex;gap:10px;align-items:center;background:#1c1c24;border:1px solid #7c3aed66;border-radius:16px;padding:8px;margin:8px 0 0}
+.chatVideoPreview video{width:92px;height:64px;object-fit:cover;border-radius:10px;background:#000;flex:0 0 auto}
+.chatVideoMeta{flex:1;min-width:0;font-size:13px;line-height:1.4}
+.chatVideoMeta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatVideoMeta small{color:#5eead4}
+.chatVideoPreview .chatVideoRemove{background:#333;color:#fff;border:0;border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer;flex:0 0 auto}
 
 /* ===== Attractive features design v11 ===== */
 :root{--grad:linear-gradient(135deg,#12c9dc,#7c3aed 55%,#ec4899)}
@@ -175,6 +182,20 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 .card:not(.hidden){animation:cardIn .35s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hero,.hero:before,.hero:after,.getStarted,.card:not(.hidden){animation:none}}
+/* CapCut-style toolbox: 3-column icon grid, icon upore label niche */
+.capGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px}
+.capGrid button{position:relative;background:none;border:0;color:#fff;cursor:pointer;padding:14px 4px 10px;border-radius:16px;font-family:inherit}
+.capGrid button:active{background:#26262e}
+.capGrid .capIco{display:block;font-size:27px;line-height:1.25;margin-bottom:5px}
+.capGrid .capName{display:block;font-size:13px;font-weight:700;line-height:1.25}
+.capGrid .capSub{display:block;font-size:11px;color:#9a9aa5;line-height:1.3;margin-top:2px}
+.capBadge{position:absolute;top:6px;right:8px;background:linear-gradient(135deg,#12c9dc,#ec4899);color:#fff;font-size:9px;font-weight:900;border-radius:999px;padding:2px 7px}
+.homeTools h2,.capHead{font-size:17px;margin:4px 0 6px}
+/* Editor toolbar: CapCut moto pashe scroll, icon upore label niche */
+.edToolbar{scrollbar-width:none;gap:0}
+.edToolbar::-webkit-scrollbar{display:none}
+.edToolbar button{flex:0 0 auto;min-width:64px}
+.edToolbar button.active{color:#12c9dc}
 </style></head><body>
 <header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
@@ -204,27 +225,40 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button class="featCard" onclick="show('copyright')"><b>©️</b><span>কপিরাইট চেক</span><small>আপলোডের আগে ঝুঁকি জানো</small></button>
 <button class="featCard" onclick="show('feed')"><b>🖼️</b><span>ফ্রি টেমপ্লেট</span><small>ছবি দিলেই ডিজাইন তৈরি</small></button>
 </div>
-<div class="homeTools"><h2>সব টুল</h2><div class="toolList">
-<button onclick="show('feed')">▦<br>Templates</button><button onclick="show('editor')">🎞️<br>CapCut এডিটর</button>
-<button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
-<button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
-<button onclick="show('video')">🎬<br>ভিডিও টুল</button><button onclick="show('ailab')">🤖<br>AI Lab</button>
-<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button>
-<button onclick="show('copyright')">©️<br>কপিরাইট চেক</button>
+<div class="homeTools"><h2>🧰 Toolbox</h2><div class="capGrid">
+<button onclick="openCapTool('autocut')"><span class="capIco">✂️</span><span class="capName">AutoCut</span><span class="capSub">ভিডিও এডিটর</span></button>
+<button onclick="openCapTool('retouch')"><span class="capIco">✨</span><span class="capName">Retouch</span><span class="capSub">ফটো এডিট</span></button>
+<button onclick="openCapTool('ailab')"><span class="capIco">🤖</span><span class="capName">AI Lab</span><span class="capSub">সব AI টুল</span></button>
+<button onclick="openCapTool('templates')"><span class="capBadge">Free</span><span class="capIco">🖼️</span><span class="capName">Templates</span><span class="capSub">ফ্রি টেমপ্লেট</span></button>
+<button onclick="openCapTool('video')"><span class="capIco">🎬</span><span class="capName">Video tools</span><span class="capSub">ভিডিও এডিট</span></button>
+<button onclick="openCapTool('enhance')"><span class="capIco">🪄</span><span class="capName">Auto enhance</span><span class="capSub">ঝাপসা ভিডিও HD</span></button>
+<button onclick="openCapTool('captions')"><span class="capIco">💬</span><span class="capName">Auto captions</span><span class="capSub">ক্যাপশন বসাও</span></button>
+<button onclick="openCapTool('vocalsplit')"><span class="capIco">🎤</span><span class="capName">Vocal split</span><span class="capSub">গান–বাজনা আলাদা</span></button>
+<button onclick="openCapTool('removebg')"><span class="capIco">🎨</span><span class="capName">Remove BG</span><span class="capSub">ব্যাকগ্রাউন্ড বদলাও</span></button>
+<button onclick="openCapTool('audio')"><span class="capIco">🎵</span><span class="capName">Audio</span><span class="capSub">সাউন্ড এডিট</span></button>
+<button onclick="openCapTool('effects')"><span class="capIco">🌟</span><span class="capName">Effects</span><span class="capSub">ইফেক্ট দাও</span></button>
+<button onclick="openCapTool('transition')"><span class="capIco">🔀</span><span class="capName">Transitions</span><span class="capSub">ট্রানজিশন</span></button>
+<button onclick="openCapTool('voiceclean')"><span class="capIco">🎙️</span><span class="capName">Voice clean</span><span class="capSub">নয়েজ রিমুভ</span></button>
+<button onclick="openCapTool('copyright')"><span class="capIco">©️</span><span class="capName">Copyright</span><span class="capSub">কপিরাইট চেক</span></button>
+<button onclick="openCapTool('chat')"><span class="capBadge">New</span><span class="capIco">💬</span><span class="capName">AI chat</span><span class="capSub">চ্যাটে ভিডিও দাও</span></button>
 </div></div></section>
 <section id="feed" class="card hidden">
 <div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor AI" oninput="filterFeed(this.value)"> 🔍</div></div>
 <div id="feedList"></div>
 </section>
-<section id="ailab" class="card hidden"><h2>✨ AI Lab</h2><p><small>সব AI টুল এক জায়গায় — একদম ফ্রি।</small></p><div class="toolList">
-<button onclick="show('photo')">📷<br>ফটো</button><button onclick="show('video')">🎬<br>ভিডিও</button>
-<button onclick="show('bg')">🎨<br>ব্যাকগ্রাউন্ড</button><button onclick="show('sound')">🔊<br>সাউন্ড</button>
-<button onclick="show('effects')">✨<br>ইফেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button>
-<button onclick="show('templates')">🖼️<br>টেমপ্লেট</button><button onclick="show('editor')">🎞️<br>এডিটর</button>
-<button onclick="show('chat')">💬<br>AI সহকারী চ্যাট</button>
-<button onclick="show('copyright')">©️<br>কপিরাইট চেক</button></div></section>
+<section id="ailab" class="card hidden"><h2>✨ AI Lab</h2><p><small>সব AI টুল এক জায়গায় — একদম ফ্রি।</small></p><div class="capGrid">
+<button onclick="openCapTool('chat')"><span class="capBadge">New</span><span class="capIco">💬</span><span class="capName">AI chat</span><span class="capSub">চ্যাটে ভিডিও দাও</span></button>
+<button onclick="openCapTool('enhance')"><span class="capIco">🪄</span><span class="capName">Auto enhance</span><span class="capSub">ঝাপসা ভিডিও HD</span></button>
+<button onclick="openCapTool('voiceclean')"><span class="capIco">🎙️</span><span class="capName">Voice clean</span><span class="capSub">নয়েজ রিমুভ</span></button>
+<button onclick="openCapTool('vocalsplit')"><span class="capIco">🎤</span><span class="capName">Vocal split</span><span class="capSub">গান–বাজনা আলাদা</span></button>
+<button onclick="openCapTool('removebg')"><span class="capIco">🎨</span><span class="capName">Remove BG</span><span class="capSub">ব্যাকগ্রাউন্ড বদলাও</span></button>
+<button onclick="openCapTool('captions')"><span class="capIco">💬</span><span class="capName">Auto captions</span><span class="capSub">ক্যাপশন বসাও</span></button>
+<button onclick="openCapTool('retouch')"><span class="capIco">✨</span><span class="capName">Retouch</span><span class="capSub">ফটো এডিট</span></button>
+<button onclick="openCapTool('effects')"><span class="capIco">🌟</span><span class="capName">Effects</span><span class="capSub">ইফেক্ট দাও</span></button>
+<button onclick="openCapTool('copyright')"><span class="capIco">©️</span><span class="capName">Copyright</span><span class="capSub">কপিরাইট চেক</span></button>
+</div></section>
 <section id="chat" class="card hidden"><h2>💬 AI সহকারী — বললেই সব অটো হবে</h2>
-<p><small>লিখো বা 🎙️ চেপে বলো, বাকি সব আমি নিজে করব — ম্যানুয়াল কিছু করতে হবে না। ফাইল লাগলে শুধু ফাইলটা বেছে দাও, তারপরের কাজ অটো চলবে।</small></p>
+<p><small>🎬 চেপে ভিডিওটা চ্যাটেই দাও, তারপর লিখো বা 🎙️ চেপে বলো কি করতে হবে — বাকি সব আমি নিজে অটো করব, ম্যানুয়াল কিছু করতে হবে না।</small></p>
 <div id="chatLog"></div>
 <div class="promptChips" style="padding:6px 0 2px">
 <button onclick="chatExample('ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো')">✨ ভিডিও পরিষ্কার + 1080p + ডাউনলোড</button>
@@ -233,7 +267,12 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button onclick="chatExample('গোলাপি ইফেক্ট, ব্যাকগ্রাউন্ড কালো, লেখা: অসমাপ্ত ভালোবাসা')">ইফেক্ট + লেখা</button>
 <button onclick="chatExample('কপিরাইট চেক করো')">©️ কপিরাইট চেক</button>
 <button onclick="chatExample('তুমি কি কি পারো?')">কি কি পারো?</button></div>
-<div class="chatBar"><input id="chatInput" type="text" placeholder="💬 লিখো: ঝাপসা ভিডিও পরিষ্কার করো, ভয়েস পরিষ্কার করো…" onkeydown="if(event.key==='Enter')sendChat()">
+<div id="chatVideoPreview" class="chatVideoPreview hidden"><video id="chatVideoThumb" controls playsinline preload="metadata"></video>
+<div class="chatVideoMeta"><b id="chatVideoName">🎬 ভিডিও</b><small id="chatVideoInfo">ভিডিও তৈরি — এখন বলো কি করতে হবে</small></div>
+<button class="chatVideoRemove" onclick="removeChatVideo()" title="ভিডিও সরাও">✕</button></div>
+<div class="chatBar"><button id="chatVideoBtn" onclick="document.getElementById('chatVideoFile').click()" title="ভিডিও দাও">🎬</button>
+<input type="file" id="chatVideoFile" accept="video/*" class="hidden" onchange="onChatVideo(this)">
+<input id="chatInput" type="text" placeholder="💬 লিখো: ঝাপসা ভিডিও পরিষ্কার করো, ভয়েস পরিষ্কার করো…" onkeydown="if(event.key==='Enter')sendChat()">
 <button id="chatMicBtn" onclick="startVoice('chat')" title="ভয়েস কমান্ড">🎙️</button>
 <button onclick="sendChat()">পাঠাও ➤</button></div>
 <div class="promptMsg" id="chatMsg" style="padding:2px 2px"></div>
@@ -528,10 +567,14 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button class="active" onclick="edTool(this,'clip')"><span>✂️</span>Edit</button>
 <button onclick="edTool(this,'audio')"><span>🎵</span>Audio</button>
 <button onclick="edTool(this,'text')"><span>T</span>Text</button>
-<button onclick="edTool(this,'effects')"><span>✨</span>Effects</button>
 <button onclick="edTool(this,'overlay')"><span>▦</span>Overlay</button>
+<button onclick="edTool(this,'effects')"><span>✨</span>Effects</button>
 <button onclick="edTool(this,'captions')"><span>💬</span>Captions</button>
-<button onclick="edTool(this,'filters')"><span>◐</span>Filters</button></nav>
+<button onclick="edTool(this,'filters')"><span>◐</span>Filters</button>
+<button onclick="edTool(this,'adjust')"><span>🎚️</span>Adjust</button>
+<button onclick="edTool(this,'transition')"><span>🔀</span>Transition</button>
+<button onclick="edTool(this,'background')"><span>🎨</span>Background</button>
+<button onclick="edTool(this,'canvas')"><span>📐</span>Canvas</button></nav>
 <audio id="edAudio" loop></audio>
 </section>
 
@@ -1257,12 +1300,35 @@ renderFeed(FEED);
 
 function edFocusText(){document.getElementById('edTextHead').scrollIntoView({behavior:'smooth'});setTimeout(()=>edText.focus(),400)}
 function edTool(btn,kind){document.querySelectorAll('#edToolbar button').forEach(b=>b.classList.toggle('active',b===btn));
+if(btn&&btn.scrollIntoView)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 if(kind==='audio'){document.getElementById('edMusic').click();return}
 if(kind==='effects'){show('effects');return}
+if(kind==='background'){show('bg');return}
 if(kind==='text'||kind==='captions'){if(kind==='captions'&&!edText.value)edText.value='ক্যাপশন লেখো 💬';edFocusText();return}
 if(kind==='overlay'){document.getElementById('edStickers').scrollIntoView({behavior:'smooth'});return}
-if(kind==='filters'){document.getElementById('edFilter').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('edFilter').focus();return}
+if(kind==='filters'||kind==='adjust'||kind==='transition'||kind==='canvas'){
+let id={filters:'edFilter',adjust:'edSpeed',transition:'edTrans',canvas:'edRatio'}[kind];
+let el=document.getElementById(id);el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus(),350);return}
 document.getElementById('edClipHead').scrollIntoView({behavior:'smooth'})}
+// CapCut toolbox router: grid tool -> right screen / panel
+function openCapTool(kind){
+let scrollTo=id=>setTimeout(()=>{let el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},120);
+if(kind==='autocut')show('editor');
+else if(kind==='retouch')show('photo');
+else if(kind==='ailab')show('ailab');
+else if(kind==='templates')show('feed');
+else if(kind==='video')show('video');
+else if(kind==='enhance'){show('video');scrollTo('vencBtn')}
+else if(kind==='captions'){show('editor');if(!edText.value)edText.value='ক্যাপশন লেখো 💬';setTimeout(edFocusText,150)}
+else if(kind==='vocalsplit'){show('sound');scrollTo('sepBtn')}
+else if(kind==='removebg')show('bg');
+else if(kind==='audio')show('sound');
+else if(kind==='effects')show('effects');
+else if(kind==='transition')show('trans');
+else if(kind==='voiceclean'){show('sound');scrollTo('vcleanBtn')}
+else if(kind==='copyright')show('copyright');
+else if(kind==='chat')show('chat');
+else show('home')}
 
 
 // Prompt edit box: Bangla / English command -> effect, text, background, speed...
@@ -1535,7 +1601,7 @@ try{chatHistory=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chatHi
 function saveChatHistory(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(chatHistory.slice(-200)))}catch(e){}}
 function renderChat(){let log=document.getElementById('chatLog');if(!log)return;
 if(!chatHistory.length)chatHistory=[{role:'bot',at:Date.now(),
-text:'আসসালামু আলাইকুম সাগর 👋 আমি তোমার AI সহকারী। শুধু বলো কি করতে হবে — বাকি সব আমি অটো করব।\nযেমন: "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো" বা "ভয়েসটা পরিষ্কার করে দাও"'}];
+text:'আসসালামু আলাইকুম সাগর 👋 আমি তোমার AI সহকারী। 🎬 চেপে ভিডিওটা এখানেই দাও, তারপর শুধু বলো কি করতে হবে — বাকি সব আমি অটো করব।\nযেমন: "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো" বা "ভয়েসটা পরিষ্কার করে দাও"'}];
 log.innerHTML='';
 chatHistory.forEach(m=>{let d=document.createElement('div');
 d.className='chatBubble '+(m.role==='me'?'me':'bot');d.textContent=m.text;
@@ -1550,9 +1616,53 @@ saveChatHistory();renderChat()}
 function clearChatHistory(){chatHistory=[];saveChatHistory();renderChat();
 document.getElementById('chatMsg').textContent='চ্যাট হিস্টোরি মুছে ফেলা হয়েছে 🗑️'}
 function chatExample(t){document.getElementById('chatInput').value=t;sendChat()}
+// Chat-box video input: attach video right inside chat, then command auto-edits it
+let chatVideoObj=null,chatVideoUrl=null,chatClipId=null;
+function fmtChatSize(b){if(!b)return'';let u=['B','KB','MB','GB'],i=0;while(b>=1024&&i<3){b/=1024;i++}return b.toFixed(b>=10||!i?0:1)+' '+u[i]}
+function fmtChatDur(sec){if(!isFinite(sec)||!sec)return'';sec=Math.round(sec);let m=Math.floor(sec/60),x=sec%60;return m?m+' মি. '+x+' সে.':x+' সেকেন্ড'}
+function onChatVideo(input){let f=input.files&&input.files[0];input.value='';if(!f)return;
+if(f.type&&!f.type.startsWith('video')){document.getElementById('chatMsg').textContent='⚠️ এটা ভিডিও ফাইল নয় — 🎬 চেপে ভিডিও বেছে দাও';return}
+attachChatVideo(f,true)}
+function attachChatVideo(f,announce){chatVideoObj=f;
+// replacing: drop previous chat clip so timeline does not stack duplicates
+if(chatClipId!=null){let i=edClips.findIndex(c=>c.id===chatClipId);if(i>=0)edClips.splice(i,1);chatClipId=null}
+if(chatVideoUrl)URL.revokeObjectURL(chatVideoUrl);
+chatVideoUrl=URL.createObjectURL(f);
+// wire into existing pipelines: video tool (enhance/voice-clean/download)
+vFile=f;vCleanedAudioBuf=null;vv.src=chatVideoUrl;resetEnhance();
+vv.onloadedmetadata=()=>{ve.value=Math.min(10,Math.floor(vv.duration||10));
+vmsg.textContent='ভিডিও তৈরি: '+vv.videoWidth+'×'+vv.videoHeight;
+let info=document.getElementById('chatVideoInfo');
+if(info)info.textContent='✅ তৈরি • '+vv.videoWidth+'×'+vv.videoHeight+(vv.duration?' • '+fmtChatDur(vv.duration):'')+' • '+fmtChatSize(f.size)+' — এখন বলো কি করতে হবে'};
+// wire into editor as a clip (effect/text/speed/transition commands)
+try{let el=document.createElement('video');el.src=chatVideoUrl;el.playsInline=true;el.preload='auto';
+let c={id:edSeq++,type:'video',name:f.name,url:chatVideoUrl,el,dur:0,trimS:0,trimE:3,speed:1,filter:'',reverse:false,trans:'none'};
+edPushHistory();edClips.push(c);chatClipId=c.id;edSel=edClips.length-1;
+el.onloadedmetadata=()=>{c.dur=el.duration||3;c.trimE=c.dur;edRefresh();edRender()};
+edRefresh();edRender()}catch(e){}
+// preview inside chat box
+let prev=document.getElementById('chatVideoPreview'),thumb=document.getElementById('chatVideoThumb');
+thumb.src=chatVideoUrl;document.getElementById('chatVideoName').textContent='🎬 '+f.name;
+document.getElementById('chatVideoInfo').textContent='✅ ভিডিও পেয়েছি • '+fmtChatSize(f.size)+' — এখন বলো কি করতে হবে';
+prev.classList.remove('hidden');
+document.getElementById('chatMsg').textContent='';
+document.getElementById('chatInput').focus();
+if(announce)addChat('bot','🎬 ভিডিও পেয়েছি: '+f.name+'\nএখন শুধু বলো কি করতে হবে — যেমন:\n• "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো"\n• "ভয়েসটা পরিষ্কার করে দাও"\n• "গোলাপি ইফেক্ট, লেখা: অসমাপ্ত ভালোবাসা"');
+if(pendingAuto)runPendingAuto('chatVideoFile')}
+function removeChatVideo(){let wasCurrent=vFile&&chatVideoObj&&vFile===chatVideoObj;chatVideoObj=null;
+if(chatClipId!=null){let i=edClips.findIndex(c=>c.id===chatClipId);if(i>=0)edClips.splice(i,1);chatClipId=null;edSel=edClips.length-1;try{edRefresh();edRender()}catch(e){}}
+if(wasCurrent){vFile=null;vCleanedAudioBuf=null;vv.pause();vv.removeAttribute('src');vv.load();resetEnhance()}
+let prev=document.getElementById('chatVideoPreview'),thumb=document.getElementById('chatVideoThumb');
+thumb.pause();thumb.removeAttribute('src');thumb.load();prev.classList.add('hidden');
+if(chatVideoUrl){URL.revokeObjectURL(chatVideoUrl);chatVideoUrl=null}
+document.getElementById('chatMsg').textContent='ভিডিও সরানো হয়েছে — নতুন ভিডিও দিতে 🎬 চাপো';
+document.getElementById('chatInput').focus()}
 async function sendChat(){let input=document.getElementById('chatInput');
-let raw=(input.value||'').trim();if(!raw)return;input.value='';
-addChat('me',raw);
+let raw=(input.value||'').trim();
+if(!raw){if(chatVideoObj){addChat('bot','🎬 ভিডিওটা তৈরি আছে। এখন বলো কি করতে হবে — "ঝাপসা ভিডিওটা পরিষ্কার করে 1080p করে ডাউনলোড করো" বা "ভয়েসটা পরিষ্কার করে দাও"');input.focus()}
+else{document.getElementById('chatMsg').textContent='🎬 আগে ভিডিও দাও, অথবা লিখে/বলে কমান্ড দাও';input.focus()}return}
+input.value='';
+addChat('me',(chatVideoObj?'🎬 '+chatVideoObj.name+'\n':'')+raw);
 let reply=await routeChatCommand(raw);
 if(reply)addChat('bot',reply)}
 async function routeChatCommand(raw){
@@ -1560,7 +1670,7 @@ let low=raw.toLowerCase();
 if(/^(হাই|হ্যালো|আসসালামু|hi|hello|hey)\b/.test(low))
 return 'হ্যালো সাগর 👋 বলো কি এডিট করতে হবে — ভিডিও পরিষ্কার, ভয়েস পরিষ্কার, ইফেক্ট, লেখা, টেমপ্লেট… সব অটো করে দেব।';
 if(/কি কি পারো|কী কী পারো|help|সাহায্য|কমান্ড/.test(low))
-return 'আমি অটো করতে পারি:\n✨ ঝাপসা ভিডিও শার্প + 720p/1080p আপস্কেল + ডাউনলোড\n🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো)\n🎤 গান–বাজনা আলাদা (কণ্ঠ / শুধু বাজনা কারাওকে)\n🔊 সাউন্ড: ভলিউম, বেস/ট্রেবল, পিচ, ইকো, রিভার্ব, ফেড ইন/আউট, নরমালাইজ, রিভার্স, পডকাস্ট প্রিসেট\n🎨 ইফেক্ট, ব্যাকগ্রাউন্ড রঙ, লেখা/স্টিকার\n🔀 ট্রানজিশন, স্পিড, স্লো/ফাস্ট, রিভার্স\n📐 TikTok/YouTube সাইজ, এক্সপোর্ট\n🖼️ টেমপ্লেট, ফটো, সাউন্ড টুল খোলা\n©️ কপিরাইট ঝুঁকি চেক (গ্যারান্টি নয়, শুধু আন্দাজ)\nশুধু এক লাইনে বলো, যেমন: "ঝাপসা ভিডিও পরিষ্কার করে ভয়েস পরিষ্কার করে ডাউনলোড করো"';
+return '🎬 চ্যাটের ভেতরেই ভিডিও দেওয়া যায় — ভিডিও দিয়ে শুধু কমান্ড বলো।\nআমি অটো করতে পারি:\n✨ ঝাপসা ভিডিও শার্প + 720p/1080p আপস্কেল + ডাউনলোড\n🎙️ ভয়েস পরিষ্কার (নয়েজ কমানো)\n🎤 গান–বাজনা আলাদা (কণ্ঠ / শুধু বাজনা কারাওকে)\n🔊 সাউন্ড: ভলিউম, বেস/ট্রেবল, পিচ, ইকো, রিভার্ব, ফেড ইন/আউট, নরমালাইজ, রিভার্স, পডকাস্ট প্রিসেট\n🎨 ইফেক্ট, ব্যাকগ্রাউন্ড রঙ, লেখা/স্টিকার\n🔀 ট্রানজিশন, স্পিড, স্লো/ফাস্ট, রিভার্স\n📐 TikTok/YouTube সাইজ, এক্সপোর্ট\n🖼️ টেমপ্লেট, ফটো, সাউন্ড টুল খোলা\n©️ কপিরাইট ঝুঁকি চেক (গ্যারান্টি নয়, শুধু আন্দাজ)\nশুধু এক লাইনে বলো, যেমন: "ঝাপসা ভিডিও পরিষ্কার করে ভয়েস পরিষ্কার করে ডাউনলোড করো"';
 if(detectCopyrightCheck(low)){show('copyright');
 return '©️ কপিরাইট রিস্ক চেকার খুলে দিলাম — প্রশ্নগুলোর উত্তর দিয়ে "ঝুঁকি চেক করো" চাপো।\n⚠️ আগেই বলে রাখি: এটা শুধু ঝুঁকি আন্দাজ করবে, ক্লেইম আসবে না এমন গ্যারান্টি কেউ দিতে পারে না — আসল স্ক্যান আপলোডের পর YouTube/Facebook-ই করে।'}
 let wantsSep=detectSeparation(low);
@@ -1664,7 +1774,7 @@ else if(p.kind==='editor-command'){await new Promise(r=>setTimeout(r,600));
 let el=document.getElementById('edPrompt');el.value=p.raw;
 let applied=applyPrompt('editor');
 if(applied.length)addChat('bot','✅ ক্লিপ পেয়েছি — অটো এডিট হয়ে গেছে: '+applied.join(' • '))}}
-['vfile','afile','edFiles','edMusic'].forEach(id=>{
+['vfile','afile','edFiles','edMusic','chatVideoFile'].forEach(id=>{
 document.getElementById(id).addEventListener('change',()=>{if(pendingAuto)runPendingAuto(id)})});
 renderChat();
 
