@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111827"><title>Sagor AI Studio</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111827"><title>Sagor Video Studio</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}canvas{image-rendering:auto}.qualityBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.qualityBar select{width:auto;flex:1;min-width:150px}.saveNote{color:#5eead4;font-size:13px}body{margin:0;font-family:system-ui;background:linear-gradient(135deg,#dbeafe,#ede9fe,#fce7f3);color:#111827;min-height:100vh}
 header{padding:20px;text-align:center}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px}
@@ -237,7 +237,7 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 #fxSheet .fxGrid{max-height:38vh}
 @media (prefers-reduced-motion:reduce){#fxSheet.open{animation:none}}
 </style></head><body>
-<header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
+<header><h1>🎬 Sagor Video Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
 <div class="tabs">
 <button onclick="show('photo')">📷 ফটো টুল</button>
@@ -252,10 +252,14 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 
 
 <section id="home" class="card">
-<div class="hero"><span class="heroBadge">⭐ একদম ফ্রি • কোনো ওয়াটারমার্ক নেই</span><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট আর সাউন্ড — সব এডিটিং এক অ্যাপে, একদম ফ্রি।</p>
+<div class="hero"><span class="heroBadge">⭐ একদম ফ্রি • কোনো ওয়াটারমার্ক নেই</span><h1>🎬 Sagor Video Studio</h1><p>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট আর সাউন্ড — সব এডিটিং এক অ্যাপে, একদম ফ্রি।</p>
 <button class="getStarted" onclick="show('feed')">Get started →</button></div>
 <div class="homeActions"><button class="newVideo" onclick="show('editor')">🎬<br>New video</button>
 <button class="editPhoto" onclick="show('photo')">📷<br>Edit photo</button></div>
+<div style="padding:0 20px"><input id="homeSearch" type="text" placeholder="🔍 টুল খোঁজো: captions, PIP, freeze, SRT, TTS…" oninput="homeSearchTools(this.value)"><div id="homeSearchRes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+<h2>🕘 Recent Projects / Drafts</h2><div id="recentProjects"><small>কোনো সেভ করা প্রজেক্ট নেই — এডিটরে কাজ করে Projects থেকে সেভ করো।</small></div>
+<h2>🌟 Trending Effects</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" onclick="show('effects')">Blur</button><button class="btn" onclick="show('effects')">Shake</button><button class="btn" onclick="show('effects')">Diamond Zoom</button><button class="btn" onclick="show('effects')">Edge Glow</button><button class="btn" onclick="show('trans')">Transitions</button></div></div>
 <h2 class="featTitle">🔥 জনপ্রিয় ফিচার</h2>
 <div class="featStrip">
 <button class="featCard" onclick="show('sound')"><b>🎤</b><span>গান–বাজনা আলাদা</span><small>কণ্ঠ আর মিউজিক আলাদা ফাইল</small></button>
@@ -283,7 +287,7 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button onclick="openCapTool('chat')"><span class="capBadge">New</span><span class="capIco">💬</span><span class="capName">AI chat</span><span class="capSub">চ্যাটে ভিডিও দাও</span></button>
 </div></div></section>
 <section id="feed" class="card hidden">
-<div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor AI" oninput="filterFeed(this.value)"> 🔍</div></div>
+<div class="feedTop"><div class="autoCut"><b>🎬</b>AutoCut</div><div class="search"><input id="feedSearch" placeholder="Search Sagor Video Studio" oninput="filterFeed(this.value)"> 🔍</div></div>
 <div id="feedList"></div>
 </section>
 <section id="ailab" class="card hidden"><h2>✨ AI Lab</h2><p><small>সব AI টুল এক জায়গায় — একদম ফ্রি।</small></p><div class="capGrid">
@@ -372,10 +376,18 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button onclick="show('editor')">🎞️<br>ভিডিও প্রজেক্ট</button><button onclick="show('templates')">🖼️<br>টেমপ্লেট প্রজেক্ট</button>
 <button onclick="show('photo')">📷<br>ফটো প্রজেক্ট</button><button onclick="show('trans')">🔀<br>ট্রানজিশন</button></div>
 <p><span class="saveNote" id="saveNote2"></span></p>
+<h3>💾 Draft Projects (নাম দিয়ে সেভ)</h3>
+<input id="projName" type="text" placeholder="প্রজেক্টের নাম: যেমন পর্ব ৮ এডিট">
+<p><button class="btn" onclick="saveNamedProject()">💾 প্রজেক্ট সেভ করো</button></p>
+<div id="projList"></div>
+<p><small>মিডিয়া ফাইল ফোনের ব্রাউজারে সেভ রাখা যায় না — সেভ হয় ক্লিপের নাম, ট্রিম, স্পিড, ইফেক্ট, টেক্সট/ক্যাপশন ও সেটিং। প্রজেক্ট খুললে ফাইলগুলো আবার যোগ করতে হবে।</small></p>
 <p><button class="btn" onclick="clearAutosave()">🗑️ অটোসেভ মুছে ফেলো</button></p></section>
-<section id="me" class="card hidden"><div class="profile"><div class="big">👤</div><h2>Sagor</h2><p>@SagorEdits • Sagor AI Studio</p>
+<section id="me" class="card hidden"><div class="profile"><div class="big">👤</div><h2>Sagor</h2><p>@SagorEdits • Sagor Video Studio</p>
 <p><button class="btn" onclick="document.getElementById('install').click()">📱 অ্যাপ ইনস্টল</button></p>
-<p><small>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট, সাউন্ড — সব ফ্রি।</small></p></div></section>
+<p><small>ফটো, ভিডিও, টেমপ্লেট, ইফেক্ট, সাউন্ড — সব ফ্রি।</small></p>
+<div style="text-align:left;background:#22222a;border-radius:16px;padding:14px;margin-top:14px">
+<h3>⭐ Free / Pro</h3><p>সব টুল, সব ইফেক্ট, সব টেমপ্লেট — <b>একদম ফ্রি</b>, কোনো ওয়াটারমার্ক নেই, কোনো সাবস্ক্রিপশন লাগবে না।</p>
+<h3>ℹ️ সৎ সীমাবদ্ধতা</h3><small>এটি ফোনের ভেতরে চলা ফ্রি এডিটর — ক্লাউড AI নয়। তাই AI ভিডিও জেনারেশন, নিখুঁত অবজেক্ট রিমুভাল বা পেশাদার AI ব্যাকগ্রাউন্ড কাটআউট এতে নেই; ব্যাকগ্রাউন্ড বদল রঙ-মিলের ওপর, অবজেক্ট সরানো ব্লার/মোজাইক প্যাচে হয়। এক্সপোর্ট রিয়েল-টাইমে হয় এবং ফোন সমর্থন করলে MP4, না হলে WebM হবে। 4K এক্সপোর্ট অনেক ফোনে ধীর হতে পারে। অটো ক্যাপশন/ভয়েস কমান্ড Chrome-এ ভালো চলে, অ্যাপের WebView-তে নাও চলতে পারে।</small></div></div></section>
 <nav class="bottomNav">
 <button data-nav="editor" class="active" onclick="show('home')"><span>✂️</span>Edit</button>
 <button data-nav="feed" onclick="show('feed')"><span>▦</span>Templates</button>
@@ -398,6 +410,9 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <div class="qualityBar"><label>ডাউনলোড কোয়ালিটি</label><select id="imgQuality"><option value="png">PNG — সেরা (লসলেস)</option><option value="jpg95" selected>JPG — হাই কোয়ালিটি</option><option value="jpg80">JPG — ছোট ফাইল</option></select></div>
 <p><button class="btn" onclick="rot()">↻ ঘোরাও</button> <button class="btn" onclick="flip()">↔ উল্টাও</button>
 <button class="btn" onclick="txt()">✍️ লেখা</button> <button class="btn" onclick="dl(pc,'sagor-photo.png')">⬇️ ডাউনলোড</button></p>
+<p><button class="btn" onclick="patchRemoveObject()">🧽 অবজেক্ট সরাও (মাঝখান ব্লার প্যাচ)</button>
+<button class="btn" onclick="imageToVideo()">🎬 ছবি থেকে ভিডিও (Zoom/Pan)</button></p>
+<p><small>অবজেক্ট সরানো: ছবির মাঝের অংশ মোজাইক/ব্লার করে ঢেকে দেয় — AI ইনপেইন্টিং নয়।</small></p>
 </section>
 
 <section id="video" class="card hidden"><h2>🎬 ভিডিও এডিটিং</h2>
@@ -539,6 +554,22 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <label>সময় (সেকেন্ড)<input id="tdur" type="range" min="1" max="5" step="0.5" value="2"></label>
 <label>লেখা (চাইলে)<input id="ttext" type="text" placeholder="যেমন: অসমাপ্ত ভালোবাসা ❤️"></label>
 </div>
+<h3>💬 Auto Captions / Subtitles (SRT)</h3>
+<textarea id="edSrt" rows="6" style="width:100%;background:#22222a;color:#fff;border:1px solid #333;border-radius:10px;padding:10px" placeholder="1&#10;00:00:00,000 --> 00:00:03,000&#10;আসসালামু আলাইকুম"></textarea>
+<label>SRT ফাইল আনো<input type="file" id="edSrtFile" accept=".srt,text/plain"></label>
+<p><button class="btn" onclick="edApplySrt()">💬 ক্যাপশন টাইমলাইনে বসাও</button>
+<button class="btn" onclick="edExportSrt()">⬇️ SRT এক্সপোর্ট</button>
+<button class="btn" id="edAutoCapBtn" onclick="edAutoCaptions()">🎙️ Auto Captions (বলো, লেখা হবে)</button></p>
+<h3>🗣️ AI Text-to-Speech</h3>
+<input id="edTtsText" type="text" placeholder="যা বলাতে চাও লিখো…">
+<label>ভাষা<select id="edTtsLang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select></label>
+<p><button class="btn" onclick="edSpeak()">▶️ ভয়েস শোনাও</button> <small>ফোনের নিজের ভয়েস ইঞ্জিন ব্যবহার হয়; বাংলা ভয়েস ফোনে না থাকলে শোনা নাও যেতে পারে।</small></p>
+<h3>🎵 Audio Pro</h3>
+<p><button class="btn" onclick="edExtractAudio()">🎧 ভিডিও থেকে অডিও আলাদা করো (WAV)</button></p>
+<p>সাউন্ড ইফেক্ট (ফ্রি, অ্যাপেই তৈরি):<br>
+<button class="btn" onclick="makeSfx('pop')">Pop</button> <button class="btn" onclick="makeSfx('whoosh')">Whoosh</button>
+<button class="btn" onclick="makeSfx('ding')">Ding</button> <button class="btn" onclick="makeSfx('boom')">Boom</button>
+<button class="btn" onclick="makeSfx('click')">Click</button></p>
 <div class="qualityBar"><label>এক্সপোর্ট কোয়ালিটি</label><select id="transQuality"><option value="480">480p — ছোট ফাইল</option><option value="720" selected>720p HD</option><option value="1080">1080p Full HD</option></select></div>
 <p><button class="btn" onclick="playTrans()">▶️ ট্রানজিশন চালাও</button>
 <button class="btn" onclick="exportTrans()">⬇️ ভিডিও ডাউনলোড (WebM)</button></p>
@@ -580,10 +611,27 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <div class="toolgrid">
 <label>ট্রিম শুরু<input id="edTrimS" type="number" min="0" step="0.1" value="0"></label>
 <label>ট্রিম শেষ<input id="edTrimE" type="number" min="0" step="0.1" value="3"></label>
-<label>স্পিড<select id="edSpeed"><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option><option>2</option><option>3</option></select></label>
+<label>স্পিড (0.1x–10x)<select id="edSpeed"><option>.1</option><option>.25</option><option>.5</option><option selected>1</option><option>1.5</option><option>2</option><option>3</option><option>5</option><option>10</option></select></label>
 <label>ফিল্টার<select id="edFilter"><option value="">নরমাল</option><option value="grayscale(1)">সাদা-কালো</option><option value="sepia(1)">সেপিয়া</option><option value="saturate(2) contrast(1.15)">রঙিন</option><option value="brightness(1.15) saturate(1.3)">উজ্জ্বল</option><option value="contrast(1.5) saturate(1.3)">নাটকীয়</option><option value="hue-rotate(-25deg) saturate(1.6)">গোলাপি</option><option value="invert(1)">উল্টো রঙ</option></select></label>
 <label>ট্রানজিশন<select id="edTrans"><option value="none">নাই</option><option value="fade">ফেড</option><option value="slide">স্লাইড</option><option value="zoom">জুম</option><option value="blur">ব্লার</option></select></label>
 <label>রিভার্স <input id="edReverse" type="checkbox" style="width:24px;height:24px"></label>
+<h3>🎛️ Pro Clip Tools</h3>
+<label>ক্রপ / জুম <span id="edCropVal">100%</span><input id="edCrop" type="range" min="100" max="300" value="100" oninput="edCropVal.textContent=this.value+'%'"></label>
+<label>ঘোরানো (Rotate °)<input id="edRotate" type="range" min="-180" max="180" value="0"></label>
+<label>↔ ফ্লিপ <input id="edFlip" type="checkbox" style="width:24px;height:24px"></label>
+<label>উজ্জ্বলতা<input id="edBright" type="range" min="50" max="150" value="100"></label>
+<label>কনট্রাস্ট<input id="edContrast" type="range" min="50" max="150" value="100"></label>
+<label>স্যাচুরেশন<input id="edSatur" type="range" min="0" max="200" value="100"></label>
+<label>🔑 Keyframe জুম শুরু %<input id="edKfStart" type="range" min="100" max="250" value="100"></label>
+<label>🔑 Keyframe জুম শেষ %<input id="edKfEnd" type="range" min="100" max="250" value="100"></label>
+<label>🎵 মিউজিক সিঙ্ক অফসেট (সেকেন্ড)<input id="edAudioOffset" type="number" step="0.1" value="0"></label>
+<p><button class="btn" onclick="edFreeze()">❄️ Freeze Frame (এই মুহূর্তের ছবি ক্লিপ)</button>
+<button class="btn" onclick="edMergeInfo()">🔗 Merge (সব ক্লিপ এক ভিডিও)</button></p>
+<h3>🖼️ Picture in Picture (PIP)</h3>
+<label>PIP ভিডিও/ছবি<input type="file" id="edPipFile" accept="video/*,image/*"></label>
+<label>PIP সাইজ %<input id="edPipSize" type="range" min="15" max="60" value="32"></label>
+<label>PIP জায়গা<select id="edPipPos"><option value="br">নিচে ডানে</option><option value="bl">নিচে বামে</option><option value="tr">উপরে ডানে</option><option value="tl">উপরে বামে</option></select></label>
+<p><button class="btn" onclick="edPipClear()">🗑️ PIP সরাও</button></p>
 </div>
 <p><button class="btn" onclick="edApplyClip()">✅ ক্লিপে বসাও</button>
 <button class="btn" onclick="edSplit()">✂️ প্লেহেডে স্প্লিট</button>
@@ -598,13 +646,17 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <label>লেখার সাইজ<input id="edTextSize" type="range" min="28" max="110" value="56"></label>
 <label>জায়গা<select id="edTextPos"><option value="bottom">নিচে</option><option value="center">মাঝে</option><option value="top">উপরে</option></select></label>
 <label>কত সেকেন্ড থাকবে<input id="edOverlayDur" type="number" min="1" max="30" value="3"></label>
+<label>ফন্ট (বাংলা/English)<select id="edTextFont"><option value="sans-serif">সাধারণ (বাংলা+English)</option><option value="serif">Serif / বইয়ের মতো</option><option value="monospace">Monospace</option><option value="cursive">হাতে লেখা স্টাইল</option></select></label>
+<label>টেক্সট অ্যানিমেশন<select id="edTextAnim"><option value="none">নাই</option><option value="fade">Fade in</option><option value="slide">Slide up</option><option value="pop">Pop / Zoom</option><option value="type">Typewriter</option></select></label>
+<label>ছায়া (Shadow) <input id="edTextShadow" type="checkbox" checked style="width:24px;height:24px"></label>
 </div>
 <p><button class="btn" onclick="edAddText()">✍️ টেক্সট যোগ করো</button></p>
 <div class="stickers" id="edStickers"></div>
 <div id="edOverlays"></div>
-<div class="qualityBar"><label>এক্সপোর্ট কোয়ালিটি</label><select id="edQuality"><option value="480">480p — দ্রুত, ছোট ফাইল</option><option value="720" selected>720p HD — ব্যালান্সড</option><option value="1080">1080p Full HD — সেরা</option><option value="0">অরিজিনাল সাইজ</option></select>
+<div class="qualityBar"><label>এক্সপোর্ট কোয়ালিটি</label><select id="edQuality"><option value="480">480p — দ্রুত, ছোট ফাইল</option><option value="720" selected>720p HD — ব্যালান্সড</option><option value="1080">1080p Full HD</option><option value="2160">4K UHD — ধীর হতে পারে</option><option value="0">অরিজিনাল সাইজ</option></select>
+<label>বিটরেট</label><select id="edBitrate"><option value="0">অটো</option><option value="2500000">2.5 Mbps — ছোট</option><option value="6000000">6 Mbps</option><option value="12000000" selected>12 Mbps — হাই</option><option value="20000000">20 Mbps — সর্বোচ্চ</option></select>
 <label>FPS</label><select id="edFps"><option>24</option><option selected>30</option><option>60</option></select></div>
-<p><button class="btn" onclick="edExport()">⬇️ এক্সপোর্ট ভিডিও (WebM)</button> <span class="saveNote" id="saveNote"></span></p>
+<p><button class="btn" onclick="edExport()">⬇️ এক্সপোর্ট ভিডিও (MP4/WebM)</button> <button class="btn" onclick="shareLastExport()">📤 শেয়ার করো (YouTube/Facebook/TikTok)</button> <span class="saveNote" id="saveNote"></span></p>
 <p><small id="edMsg">এক্সপোর্ট রিয়েল-টাইমে হবে; ভিডিও যত লম্বা, তত সময় লাগবে। রিভার্স ভিডিও কিছু ফোনে একটু আটকে আটকে চলতে পারে।</small></p>
 <nav class="edToolbar" id="edToolbar">
 <button class="active" onclick="edTool(this,'clip')"><span>✂️</span>Edit</button>
@@ -1226,7 +1278,7 @@ function edTotal(){return edClips.reduce((a,c)=>a+edDur(c),0)}
 function edLocate(t){let a=0;for(let i=0;i<edClips.length;i++){let d=edDur(edClips[i]);if(t<a+d||i===edClips.length-1)return{i,c:edClips[i],local:Math.min(d,Math.max(0,t-a)),start:a};a+=d}return null}
 edFiles.onchange=e=>{if(e.target.files.length)edPushHistory();[...e.target.files].forEach(f=>{let url=URL.createObjectURL(f),isV=f.type.startsWith('video');
 let el=document.createElement(isV?'video':'img');el.src=url;if(isV){el.muted=false;el.playsInline=true;el.preload='auto'}
-let c={id:edSeq++,type:isV?'video':'image',name:f.name,url,el,dur:isV?0:3,trimS:0,trimE:3,speed:1,filter:'',reverse:false,trans:'none'};
+let c={id:edSeq++,type:isV?'video':'image',name:f.name,file:f,url,el,dur:isV?0:3,trimS:0,trimE:3,speed:1,filter:'',reverse:false,trans:'none'};
 edClips.push(c);let ready=()=>{c.dur=isV?(el.duration||3):3;c.trimE=c.dur;edRefresh();edRender()};
 if(isV)el.onloadedmetadata=ready;else el.onload=ready});edSel=edClips.length-1;edRefresh();edRender()};
 let edMusicFile=null,edMusicCleanUrl=null;
@@ -1256,10 +1308,22 @@ edTime.textContent=edT.toFixed(1)+' / '+total.toFixed(1)+' সেকেন্ড
 function edSyncControls(){let c=edClips[edSel];if(!c)return;edTrimS.value=c.trimS.toFixed(1);edTrimE.value=c.trimE.toFixed(1);
 edSpeed.value=String(c.speed);
 if(c.filter&&![...edFilter.options].some(o=>o.value===c.filter)){let o=document.createElement('option');o.value=c.filter;o.textContent='✨ '+(c.fx||'ইফেক্ট');edFilter.appendChild(o)}
-edFilter.value=c.filter;edTrans.value=c.trans;edReverse.checked=c.reverse}
+edFilter.value=c.filter;edTrans.value=c.trans;edReverse.checked=c.reverse;
+let setV=(id,v)=>{let e=document.getElementById(id);if(e&&v!=null)e.value=v};
+setV('edCrop',(c.cropZoom||1)*100);setV('edRotate',c.rotate||0);setV('edBright',c.bright||100);
+setV('edContrast',c.contrast||100);setV('edSatur',c.satur==null?100:c.satur);
+setV('edKfStart',(c.kfStart||1)*100);setV('edKfEnd',(c.kfEnd||1)*100);
+let fl=document.getElementById('edFlip');if(fl)fl.checked=!!c.flipX;
+let cv=document.getElementById('edCropVal');if(cv)cv.textContent=Math.round((c.cropZoom||1)*100)+'%'}
 function edApplyClip(){let c=edClips[edSel];if(!c){alert('আগে ক্লিপ যোগ করো');return}edPushHistory();
 c.trimS=Math.max(0,Math.min(+edTrimS.value||0,c.dur-.1));c.trimE=Math.max(c.trimS+.1,Math.min(+edTrimE.value||c.dur,c.dur));
-c.speed=+edSpeed.value;c.filter=edFilter.value;c.trans=edTrans.value;c.reverse=edReverse.checked;edRefresh();edRender();scheduleAutosave()}
+c.speed=+edSpeed.value;c.filter=edFilter.value;c.trans=edTrans.value;c.reverse=edReverse.checked;
+let gv=id=>{let e=document.getElementById(id);return e?+e.value:0};
+c.cropZoom=Math.max(1,gv('edCrop')/100||1);c.rotate=gv('edRotate');
+c.bright=gv('edBright')||100;c.contrast=gv('edContrast')||100;c.satur=gv('edSatur');
+c.kfStart=Math.max(1,gv('edKfStart')/100||1);c.kfEnd=Math.max(1,gv('edKfEnd')/100||1);
+let fl=document.getElementById('edFlip');c.flipX=fl?fl.checked:false;
+edRefresh();edRender();scheduleAutosave();edMsg.textContent='✅ ক্লিপে Pro সেটিং বসেছে (ক্রপ/রঙ/keyframe)'}
 function edDrawMedia(c,local,alpha,dx,scale,blur,dy,rot){let el=c.el,w=edCv.width,h=edCv.height;
 let mw=c.type==='video'?el.videoWidth:el.naturalWidth,mh=c.type==='video'?el.videoHeight:el.naturalHeight;if(!mw)return;
 if(c.type==='video'){let st=c.reverse?c.trimE-local*c.speed:c.trimS+local*c.speed;
@@ -1267,10 +1331,13 @@ if(Math.abs(el.currentTime-st)>.28){try{el.currentTime=Math.max(0,Math.min(c.dur
 let fxScale=scale||1,fxDx=dx||0,fxDy=dy||0,fxRot=rot||0;
 if(c.fxAnim==='shake'){fxDx+=Math.sin(local*42)*w*.012;fxDy+=Math.cos(local*37)*h*.008}
 if(c.fxAnim==='zoom'){fxScale*=1+.09*(.5+.5*Math.sin(local*5.2));fxRot+=Math.sin(local*2.6)*.012}
-let s=Math.max(w/mw,h/mh)*fxScale;edX.save();edX.globalAlpha=alpha==null?1:alpha;
+let kf=1;if(c.kfStart||c.kfEnd){let pr=edDur(c)?Math.min(1,local/edDur(c)):0;kf=(c.kfStart||1)+((c.kfEnd||1)-(c.kfStart||1))*pr}
+let s=Math.max(w/mw,h/mh)*fxScale*(c.cropZoom||1)*kf;edX.save();edX.globalAlpha=alpha==null?1:alpha;
 let enh=c.enhance?(' contrast('+(1+c.enhance/100*.16)+') saturate('+(1+c.enhance/100*.22)+') brightness('+(1+c.enhance/100*.05)+')'):'';
-edX.filter=((c.filter||'')+enh+(blur?' blur('+blur+'px)':'')).trim()||'none';
-edX.translate(w/2+fxDx,h/2+fxDy);if(fxRot)edX.rotate(fxRot);edX.drawImage(el,-mw*s/2,-mh*s/2,mw*s,mh*s);edX.restore()}
+let adj=' brightness('+((c.bright||100)/100)+') contrast('+((c.contrast||100)/100)+') saturate('+((c.satur==null?100:c.satur)/100)+')';
+edX.filter=((c.filter||'')+adj+enh+(blur?' blur('+blur+'px)':'')).trim()||'none';
+edX.translate(w/2+fxDx,h/2+fxDy);let rr=fxRot+((c.rotate||0)*Math.PI/180);if(rr)edX.rotate(rr);
+if(c.flipX)edX.scale(-1,1);edX.drawImage(el,-mw*s/2,-mh*s/2,mw*s,mh*s);edX.restore()}
 function edRender(){edX.fillStyle=edBgColor;edX.fillRect(0,0,edCv.width,edCv.height);
 let loc=edLocate(edT);if(loc){let{c,local,i}=loc;
 edClips.forEach((x,j)=>{if(x.type==='video'&&j!==i)x.el.pause()});
@@ -1295,10 +1362,23 @@ if(fo==='vignette'){let g=edX.createRadialGradient(W/2,H/2,W/3,W/2,H/2,W/1.15);
 g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');edX.fillStyle=g;edX.fillRect(0,0,W,H)}
 if(fo==='grain'){edX.fillStyle='rgba(255,255,255,.45)';
 for(let i=0;i<900;i++)edX.fillRect((i*733+edT*997)%W,(i*389+edT*613)%H,2,2)}}
+if(window._pipEl){let pe=window._pipEl,pw=edCv.width*((+((document.getElementById('edPipSize')||{}).value||32))/100);
+let pmw=pe.videoWidth||pe.naturalWidth,pmh=pe.videoHeight||pe.naturalHeight;
+if(pmw){let ph=pw*pmh/pmw,pos=(document.getElementById('edPipPos')||{}).value||'br',mg=edCv.width*.03;
+let px=pos.endsWith('r')?edCv.width-pw-mg:mg,py=pos.startsWith('t')?mg:edCv.height-ph-mg;
+if(pe.tagName==='VIDEO'&&edPlaying)pe.play().catch(()=>{});
+edX.save();edX.beginPath();edX.roundRect(px,py,pw,ph,18);edX.clip();edX.drawImage(pe,px,py,pw,ph);edX.restore();
+edX.strokeStyle='#fff';edX.lineWidth=4;edX.beginPath();edX.roundRect(px,py,pw,ph,18);edX.stroke()}}
 edOverlays.filter(o=>edT>=o.start&&edT<=o.end).forEach(o=>{edX.save();edX.textAlign='center';
-edX.font='bold '+(o.size*edScale)+'px sans-serif';edX.fillStyle=o.color;edX.strokeStyle='#000';edX.lineWidth=Math.max(3,o.size*edScale/12);
+let oPr=o.end>o.start?Math.min(1,(edT-o.start)/Math.max(.4,(o.end-o.start)*.25)):1,oTxt=o.text,oScale=1;
+if(o.anim==='fade')edX.globalAlpha=oPr;
+if(o.anim==='pop')oScale=.6+.4*oPr;
+if(o.anim==='type')oTxt=o.text.slice(0,Math.max(1,Math.ceil(o.text.length*Math.min(1,(edT-o.start)/Math.max(.5,o.end-o.start)))));
+edX.font='bold '+(o.size*edScale*oScale)+'px '+(o.font||'sans-serif');edX.fillStyle=o.color;edX.strokeStyle='#000';edX.lineWidth=Math.max(3,o.size*edScale/12);
+if(o.shadow!==false){edX.shadowColor='rgba(0,0,0,.8)';edX.shadowBlur=12;edX.shadowOffsetY=4}
 let y=o.pos==='top'?(o.size+30)*edScale:o.pos==='center'?edCv.height/2:edCv.height-60*edScale;
-edX.strokeText(o.text,edCv.width/2,y);edX.fillText(o.text,edCv.width/2,y);edX.restore()});
+if(o.anim==='slide')y+=(1-oPr)*70*edScale;
+edX.strokeText(oTxt,edCv.width/2,y);edX.fillText(oTxt,edCv.width/2,y);edX.restore()});
 let total=edTotal();edScrub.value=edT;edTime.textContent=edT.toFixed(1)+' / '+total.toFixed(1)+' সেকেন্ড';
 let head=document.getElementById('edHead'),tl=document.getElementById('edTimeline');
 if(head)head.style.left=(total?6+edT/total*Math.max(0,tl.scrollWidth-12):6)+'px'}
@@ -1306,7 +1386,7 @@ function edLoop(now){if(!edPlaying)return;let dt=(now-edLast)/1000;edLast=now;ed
 if(edT>=edTotal()){edT=edTotal();edPause()}edRender();if(edPlaying)requestAnimationFrame(edLoop)}
 function edToggle(){if(!edClips.length){alert('আগে ভিডিও/ছবি যোগ করো');return}edPlaying?edPause():edPlay()}
 function edPlay(){if(edT>=edTotal())edT=0;edPlaying=true;edLast=performance.now();edPlayBtn.textContent='⏸️ থামাও';
-if(edAudio.src){edAudio.currentTime=edT%(edAudio.duration||edT||1);edAudio.volume=edMusicVol.value/100;edAudio.play().catch(()=>{})}
+if(edAudio.src){let off=+((document.getElementById('edAudioOffset')||{}).value||0);edAudio.currentTime=Math.max(0,(edT+off)%(edAudio.duration||edT||1));edAudio.volume=edMusicVol.value/100;edAudio.play().catch(()=>{})}
 requestAnimationFrame(edLoop)}
 function edPause(){edPlaying=false;edPlayBtn.textContent='▶️ চালাও';edAudio.pause();edClips.forEach(c=>{if(c.type==='video')c.el.pause()});edRender()}
 function edSeek(t){edT=Math.max(0,Math.min(edTotal(),t));edRender()}
@@ -1323,7 +1403,9 @@ function edDuplicate(){let c=edClips[edSel];if(!c)return;edPushHistory();edClips
 function edMove(d){let j=edSel+d;if(edSel<0||j<0||j>=edClips.length)return;edPushHistory();[edClips[edSel],edClips[j]]=[edClips[j],edClips[edSel]];edSel=j;edRefresh();edRender()}
 function edDelete(){if(edSel<0)return;edPushHistory();edClips.splice(edSel,1);edSel=Math.min(edSel,edClips.length-1);edT=Math.min(edT,edTotal());edRefresh();edRender()}
 function edAddOverlay(text,size,color,pos){edPushHistory();let dur=Math.max(1,+edOverlayDur.value||3);
-edOverlays.push({text,size,color,pos,start:edT,end:edT+dur});edListOverlays();edRender()}
+let fe=document.getElementById('edTextFont'),ae=document.getElementById('edTextAnim'),se=document.getElementById('edTextShadow');
+edOverlays.push({text,size,color,pos,start:edT,end:edT+dur,font:fe?fe.value:'sans-serif',anim:ae?ae.value:'none',shadow:se?se.checked:true});
+edListOverlays();edRender()}
 function edAddText(){if(!edText.value.trim()){alert('লেখা লেখো');return}
 edAddOverlay(edText.value.trim(),+edTextSize.value,edTextColor.value,edTextPos.value);edText.value=''}
 ['❤️','⭐','✨','🔥','😍','😭','👍','🎵','🌸','💔'].forEach(e=>{let b=document.createElement('button');b.textContent=e;
@@ -1339,15 +1421,18 @@ if(!window.MediaRecorder||!edCv.captureStream){alert('এই ব্রাউজ�
 edPause();edSeek(0);
 let qv=+((document.getElementById('edQuality')||{}).value||720),fps=+((document.getElementById('edFps')||{}).value||30);
 let ow=edCv.width,oh=edCv.height,shortSide=Math.min(ow,oh);
-edScale=qv?Math.min(2,qv/shortSide):1;
+edScale=qv?Math.min(3,qv/shortSide):1;
 if(edScale!==1){edCv.width=Math.round(ow*edScale/2)*2;edCv.height=Math.round(oh*edScale/2)*2;smooth(edX)}
-let bitrate=qv>=1080?12000000:qv>=720?6000000:qv>0?2500000:16000000;
+let bitrate=+((document.getElementById('edBitrate')||{}).value||0)||(qv>=1080?12000000:qv>=720?6000000:qv>0?2500000:16000000);
 let stream=edCv.captureStream(fps);
 try{if(edAudio.src&&edAudio.captureStream)edAudio.captureStream().getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
-let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+let mime=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+let isMp4=mime&&mime.startsWith('video/mp4');
 let rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:bitrate,audioBitsPerSecond:192000}:undefined),ch=[];
 rec.ondataavailable=e=>ch.push(e.data);
-rec.onstop=()=>{saveBlob(new Blob(ch,{type:'video/webm'}),'sagor-edited-video-'+(qv?qv+'p':'original')+'.webm');
+rec.onstop=()=>{let blob=new Blob(ch,{type:isMp4?'video/mp4':'video/webm'});
+window._lastExport={blob,name:'sagor-video-studio-'+(qv?qv+'p':'original')+(isMp4?'.mp4':'.webm')};
+saveBlob(blob,window._lastExport.name);
 edCv.width=ow;edCv.height=oh;edScale=1;smooth(edX);edRender();
 edMsg.textContent='এক্সপোর্ট তৈরি হয়েছে ✅ ('+edCv.width+'×'+edCv.height+' প্রিভিউ, '+(qv?qv+'p':'অরিজিনাল')+' '+fps+'fps)'};
 edMsg.textContent='এক্সপোর্ট হচ্ছে… ('+(qv?qv+'p':'অরিজিনাল')+', '+fps+'fps) ভিডিওটা চলবে, শেষ হলে ডাউনলোড হবে।';rec.start(250);edPlay();
@@ -1940,5 +2025,126 @@ SAVE_IDS.forEach(id=>{let el=document.getElementById(id);if(el){el.addEventListe
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveAutosave()});
 addEventListener('beforeunload',saveAutosave);
 restoreAutosave();
+
+
+// ===== Sagor Video Studio Pro additions (free, on-device) =====
+const PRO_TOOLS=[['Auto Captions','editor'],['PIP','editor'],['Freeze Frame','editor'],['Keyframe','editor'],['SRT Subtitle','editor'],['Text to Speech','editor'],['Audio Extract','editor'],['Sound Effects','editor'],['Templates','feed'],['Effects','effects'],['Transitions','trans'],['Remove Background','bg'],['Voice Clean','sound'],['Vocal Split','sound'],['AI Chat','chat'],['Copyright Check','copyright'],['Photo Edit','photo'],['Video Enhance','video']];
+function homeSearchTools(q){let box=document.getElementById('homeSearchRes');q=(q||'').trim().toLowerCase();
+if(!q){box.innerHTML='';return}
+box.innerHTML='';PRO_TOOLS.filter(t=>t[0].toLowerCase().includes(q)).forEach(t=>{
+let b=document.createElement('button');b.className='btn';b.textContent=t[0];b.onclick=()=>show(t[1]);box.appendChild(b)});
+if(!box.children.length)box.innerHTML='<small>কোনো টুল পাওয়া যায়নি</small>'}
+const PROJ_KEY='sagor-video-studio-projects-v1';
+function loadProjects(){try{return JSON.parse(localStorage.getItem(PROJ_KEY)||'[]')}catch(e){return[]}}
+function renderProjects(){let list=loadProjects();
+let html=list.length?list.map((pr,i)=>'<div class="overlayItem"><span>🎬 '+pr.name+' <small>'+new Date(pr.at).toLocaleString('bn-BD')+' • '+pr.clips.length+' ক্লিপ</small></span><span><button class="btn" onclick="openNamedProject('+i+')">খোলো</button> <button class="btn" onclick="deleteNamedProject('+i+')">🗑️</button></span></div>').join(''):'<small>কোনো সেভ করা প্রজেক্ট নেই — এডিটরে কাজ করে Projects থেকে সেভ করো।</small>';
+['projList','recentProjects'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=html})}
+function saveNamedProject(){let name=(document.getElementById('projName').value||'').trim()||('প্রজেক্ট '+(loadProjects().length+1));
+let list=loadProjects();list.unshift({name,at:Date.now(),ratio:edRatio.value,bg:edBgColor,
+clips:edClips.map(c=>({name:c.name,type:c.type,dur:c.dur,trimS:c.trimS,trimE:c.trimE,speed:c.speed,filter:c.filter,reverse:c.reverse,trans:c.trans,cropZoom:c.cropZoom,rotate:c.rotate,bright:c.bright,contrast:c.contrast,satur:c.satur,kfStart:c.kfStart,kfEnd:c.kfEnd})),
+overlays:edOverlays});try{localStorage.setItem(PROJ_KEY,JSON.stringify(list.slice(0,30)))}catch(e){}
+renderProjects();alert('💾 "'+name+'" সেভ হয়েছে — Recent Projects-এ পাবে')}
+function openNamedProject(i){let pr=loadProjects()[i];if(!pr)return;
+if(pr.ratio){edRatio.value=pr.ratio;let[a,b]=pr.ratio.split('x');edCv.width=+a;edCv.height=+b}
+if(pr.bg)edBgColor=pr.bg;edOverlays=pr.overlays||[];edListOverlays();show('editor');edRefresh();edRender();
+edMsg.textContent='📁 "'+pr.name+'" খুলেছে — ক্লিপের ফাইলগুলো আবার যোগ করো ('+pr.clips.map(c=>c.name).join(', ')+'), টেক্সট/ক্যাপশন ফিরে এসেছে ✅'}
+function deleteNamedProject(i){let list=loadProjects();list.splice(i,1);localStorage.setItem(PROJ_KEY,JSON.stringify(list));renderProjects()}
+function edFreeze(){let loc=edLocate(edT);if(!loc){alert('আগে ক্লিপ যোগ করো');return}
+edRender();edCv.toBlob(blob=>{let url=URL.createObjectURL(blob),el=new Image();el.src=url;
+let c={id:edSeq++,type:'image',name:'freeze-frame.png',url,el,dur:3,trimS:0,trimE:3,speed:1,filter:'',reverse:false,trans:'fade'};
+el.onload=()=>{edPushHistory();edClips.splice(loc.i+1,0,c);edSel=loc.i+1;edRefresh();edRender();
+edMsg.textContent='❄️ Freeze frame ক্লিপ যোগ হয়েছে (3 সেকেন্ড)'}},'image/png')}
+function edMergeInfo(){if(edClips.length<2){alert('Merge করতে অন্তত 2টি ক্লিপ যোগ করো');return}
+edMsg.textContent='🔗 '+edClips.length+'টি ক্লিপ টাইমলাইনে পরপর সাজানো আছে — Export চাপলেই সব মিলে একটা ভিডিও হবে ✅';edSeek(0)}
+document.getElementById('edPipFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;
+let isV=f.type.startsWith('video'),el=document.createElement(isV?'video':'img');
+el.src=URL.createObjectURL(f);if(isV){el.muted=true;el.loop=true;el.playsInline=true}
+window._pipEl=el;el.onload=el.onloadedmetadata=()=>edRender();edRender();
+edMsg.textContent='🖼️ PIP যোগ হয়েছে — সাইজ/জায়গা বদলালে প্রিভিউতে দেখবে, এক্সপোর্টেও যাবে'});
+['edPipSize','edPipPos'].forEach(id=>document.getElementById(id).addEventListener('input',()=>edRender()));
+function edPipClear(){window._pipEl=null;edRender();edMsg.textContent='PIP সরানো হয়েছে'}
+function srtTime(s){s=Math.max(0,s);let h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=Math.floor(s%60),ms=Math.round((s%1)*1000);
+let pad=(n,l)=>String(n).padStart(l||2,'0');return pad(h)+':'+pad(m)+':'+pad(ss)+','+pad(ms,3)}
+function parseSrt(txt){let out=[];txt.replace(/\r/g,'').split(/\n\n+/).forEach(block=>{
+let lines=block.trim().split('\n');let ti=lines.findIndex(l=>l.includes('-->'));if(ti<0)return;
+let m=lines[ti].match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/);if(!m)return;
+let st=+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/1000,en=+m[5]*3600+ +m[6]*60+ +m[7]+ +m[8]/1000;
+let text=lines.slice(ti+1).join(' ').trim();if(text)out.push({text,start:st,end:Math.max(en,st+.3)})});return out}
+document.getElementById('edSrtFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;
+document.getElementById('edSrt').value=await f.text();edMsg.textContent='SRT ফাইল এসেছে — "ক্যাপশন টাইমলাইনে বসাও" চাপো 💬'});
+function edApplySrt(){let caps=parseSrt(document.getElementById('edSrt').value);
+if(!caps.length){alert('SRT ঠিকমতো লেখো বা ফাইল দাও');return}edPushHistory();
+caps.forEach(c=>edOverlays.push({text:c.text,size:44,color:'#ffffff',pos:'bottom',start:c.start,end:c.end,font:'sans-serif',anim:'fade',shadow:true}));
+edListOverlays();edRender();scheduleAutosave();edMsg.textContent='💬 '+caps.length+'টি ক্যাপশন টাইমলাইনে বসেছে — এক্সপোর্টে ভিডিওর ওপর দেখাবে'}
+function edExportSrt(){let caps=edOverlays.slice().sort((a,b)=>a.start-b.start);
+if(!caps.length){alert('আগে ক্যাপশন/টেক্সট যোগ করো');return}
+let txt=caps.map((c,i)=>(i+1)+'\n'+srtTime(c.start)+' --> '+srtTime(c.end)+'\n'+c.text).join('\n\n')+'\n';
+saveBlob(new Blob([txt],{type:'text/plain'}),'sagor-subtitles.srt');edMsg.textContent='⬇️ SRT ডাউনলোড হয়েছে'}
+let autoCapRec=null;
+function edAutoCaptions(){let btn=document.getElementById('edAutoCapBtn');
+if(autoCapRec){autoCapRec.stop();autoCapRec=null;btn.textContent='🎙️ Auto Captions (বলো, লেখা হবে)';return}
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert('এই ফোনে/অ্যাপে অটো ক্যাপশন চলছে না — Chrome ব্রাউজারে লাইভ লিংক খুলে চেষ্টা করো, অথবা SRT লিখে বসাও');return}
+autoCapRec=new SR();autoCapRec.lang='bn-BD';autoCapRec.continuous=true;autoCapRec.interimResults=false;
+autoCapRec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;
+let text=e.results[i][0].transcript.trim();if(!text)continue;
+edOverlays.push({text,size:44,color:'#ffffff',pos:'bottom',start:edT,end:edT+3,font:'sans-serif',anim:'fade',shadow:true});
+let ta=document.getElementById('edSrt');ta.value+=(ta.value?'\n\n':'')+(edOverlays.length)+'\n'+srtTime(edT)+' --> '+srtTime(edT+3)+'\n'+text;
+edListOverlays();edRender()}};
+autoCapRec.onerror=()=>{edMsg.textContent='🎙️ শোনা যাচ্ছে না — মাইক অনুমতি দাও বা Chrome-এ চেষ্টা করো'};
+autoCapRec.onend=()=>{if(autoCapRec){try{autoCapRec.start()}catch(e){}}};
+try{autoCapRec.start();btn.textContent='⏹️ Auto Captions থামাও';edMsg.textContent='🎙️ শুনছি… বলো, ক্যাপশন অটো বসবে (ভিডিও চালিয়ে বললে সময় মিলবে)'}catch(e){autoCapRec=null}}
+function edSpeak(){let t=document.getElementById('edTtsText').value.trim();if(!t){alert('আগে লেখো');return}
+if(!window.speechSynthesis){alert('এই ফোনে Text-to-Speech নেই');return}
+speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);
+u.lang=document.getElementById('edTtsLang').value;u.rate=.95;speechSynthesis.speak(u);
+edMsg.textContent='🗣️ ভয়েস বলা হচ্ছে…'}
+async function edExtractAudio(){let loc=edLocate(edT);
+let file=(loc&&loc.c.file)||window._chatVideoFile||vFile;
+if(!file){alert('আগে ভিডিও যোগ করো (চ্যাটে বা ভিডিও টুলে), তারপর অডিও আলাদা হবে');return}
+try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+let buf=await actx.decodeAudioData(await file.arrayBuffer());
+saveBlob(bufferToWav(buf),'sagor-extracted-audio.wav');
+edMsg.textContent='🎧 অডিও আলাদা হয়ে WAV ডাউনলোড হয়েছে ✅'}catch(e){alert('এই ভিডিও থেকে অডিও বের করা গেল না (অডিও ট্র্যাক নাও থাকতে পারে)')}}
+function makeSfx(kind){actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+let sr=actx.sampleRate,dur=kind==='whoosh'?.7:kind==='boom'?.8:.35;
+let buf=actx.createBuffer(1,Math.floor(sr*dur),sr),d=buf.getChannelData(0);
+for(let i=0;i<d.length;i++){let t=i/sr,env=Math.exp(-t*(kind==='boom'?5:9));
+if(kind==='pop')d[i]=Math.sin(2*Math.PI*(500-900*t)*t)*env;
+else if(kind==='ding')d[i]=(Math.sin(2*Math.PI*1320*t)+.5*Math.sin(2*Math.PI*1980*t))*env*.7;
+else if(kind==='click')d[i]=(i<sr*.02?(Math.random()*2-1):0)*env;
+else if(kind==='boom')d[i]=Math.sin(2*Math.PI*(90-60*t)*t)*env+(Math.random()*2-1)*env*.25;
+else{let n=Math.random()*2-1;d[i]=n*Math.sin(Math.PI*t/dur)*.5}}
+saveBlob(bufferToWav(buf),'sagor-sfx-'+kind+'.wav');
+edMsg.textContent='🔊 '+kind+' সাউন্ড ইফেক্ট ডাউনলোড হয়েছে — Add audio দিয়ে টাইমলাইনে বসাতে পারো'}
+async function shareLastExport(){if(!window._lastExport){alert('আগে এক্সপোর্ট করো, তারপর শেয়ার করা যাবে');return}
+let file=new File([window._lastExport.blob],window._lastExport.name,{type:window._lastExport.blob.type});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Sagor Video Studio'})}catch(e){}}
+else{saveBlob(window._lastExport.blob,window._lastExport.name);
+alert('শেয়ার অপশন এই ফোনে নেই — ফাইলটা Downloads-এ সেভ হলো, সেখান থেকে YouTube/Facebook/TikTok-এ আপলোড করো')}}
+function patchRemoveObject(){if(!pc.width){alert('আগে ছবি দাও');return}
+let x=pc.getContext('2d'),w=pc.width,h=pc.height,pw=w*.34,ph=h*.34,px=(w-pw)/2,py=(h-ph)/2;
+let tmp=document.createElement('canvas');tmp.width=24;tmp.height=24;
+tmp.getContext('2d').drawImage(pc,px,py,pw,ph,0,0,24,24);
+x.save();x.imageSmoothingEnabled=true;x.filter='blur(2px)';x.drawImage(tmp,px,py,pw,ph);x.restore();
+alert('🧽 মাঝখানটা ব্লার প্যাচ দিয়ে ঢাকা হয়েছে — ডাউনলোড করো')}
+function imageToVideo(){if(!pc.width){alert('আগে ছবি দাও');return}
+if(!window.MediaRecorder){alert('এই ব্রাউজারে হচ্ছে না, Chrome-এ চেষ্টা করো');return}
+let c=document.createElement('canvas');c.width=720;c.height=1280;let x=smooth(c.getContext('2d'));
+let stream=c.captureStream(30),mime=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+let rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined),ch=[];
+rec.ondataavailable=e=>ch.push(e.data);
+rec.onstop=()=>saveBlob(new Blob(ch,{type:mime||'video/webm'}),'sagor-image-video'+(mime==='video/mp4'?'.mp4':'.webm'));
+let t0=performance.now();rec.start();
+(function frame(now){let pr=Math.min(1,((now||t0)-t0)/4000),sc=1+.18*pr;
+x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+let s=Math.max(c.width/pc.width,c.height/pc.height)*sc;
+x.drawImage(pc,(c.width-pc.width*s)/2,(c.height-pc.height*s)/2+pr*30,pc.width*s,pc.height*s);
+x.fillStyle='#fff';x.font='bold 44px sans-serif';x.textAlign='center';
+x.strokeStyle='#000';x.lineWidth=8;x.strokeText('Sagor Video Studio',c.width/2,c.height-70);
+x.fillText('Sagor Video Studio',c.width/2,c.height-70);
+if(pr<1)requestAnimationFrame(frame);else setTimeout(()=>rec.stop(),200)})(t0);
+alert('🎬 ছবি থেকে 4 সেকেন্ডের Zoom/Pan ভিডিও বানানো হচ্ছে… শেষ হলে ডাউনলোড হবে')}
+renderProjects();
 
 </script></body></html>
