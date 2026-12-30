@@ -196,6 +196,46 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 .edToolbar::-webkit-scrollbar{display:none}
 .edToolbar button{flex:0 0 auto;min-width:64px}
 .edToolbar button.active{color:#12c9dc}
+
+/* ===== Effects panel like screenshot: search + tabs + trending grid ===== */
+.fxTop{display:flex;align-items:center;gap:16px;padding:10px 14px;background:#0d0d11}
+.fxTop button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:2px}
+.fxTop .sp{flex:1}
+.fxUhd{background:#26262e!important;border-radius:10px;padding:10px 14px!important;font-size:15px!important;font-weight:800}
+.fxExport{background:linear-gradient(135deg,#a5f3fc,#5eead4)!important;color:#001318!important;border-radius:10px;padding:11px 20px!important;font-size:16px!important;font-weight:900}
+#effects{padding:0 0 20px;background:#0d0d11}
+#effects h2{display:none}
+.fxPreview{background:#000;padding:8px 0 2px;text-align:center}
+#ec{width:min(100%,520px);max-height:34vh;object-fit:contain;border-radius:0;background:#1a1a22}
+.fxPlayRow{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;color:#ddd;background:#0d0d11}
+.fxPlayRow button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.fxPanel{background:#17171d;border-radius:22px 22px 0 0;padding:14px 12px 10px;margin-top:4px}
+.fxSearchRow{display:flex;align-items:center;gap:10px}
+.fxSearch{flex:1;display:flex;align-items:center;gap:8px;background:#26262e;border-radius:12px;padding:12px 14px;color:#9a9aa5}
+.fxSearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:15px}
+.fxSearch input::placeholder{color:#8b8b96}
+.fxCheck{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;padding:2px 6px}
+.fxTabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:14px 4px 10px;border-bottom:1px solid #26262e}
+.fxTabs::-webkit-scrollbar{display:none}
+.fxTabs button{flex:0 0 auto;background:none;border:0;color:#9a9aa5;font-size:16px;font-weight:700;cursor:pointer;padding:2px 0 8px;position:relative;font-family:inherit}
+.fxTabs button.active{color:#fff}
+.fxTabs button.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#12c9dc}
+.fxGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 2px 6px;max-height:46vh;overflow-y:auto}
+.fxTile{background:none;border:0;color:#cfcfd6;cursor:pointer;padding:0;font-family:inherit;text-align:center}
+.fxThumb{position:relative;aspect-ratio:.84;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid transparent;box-shadow:inset 0 0 0 1px #ffffff22}
+.fxThumb .scene{filter:drop-shadow(0 4px 8px #0008);line-height:1.15}
+.fxDl{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:#0009;color:#fff;font-size:12px;display:grid;place-items:center}
+.fxTile.sel .fxThumb{border-color:#fff}
+.fxTile.sel{color:#fff}
+.fxName{display:block;font-size:12.5px;margin-top:7px;line-height:1.25;min-height:30px}
+.fxEmpty{grid-column:1/-1;text-align:center;color:#9a9aa5;padding:24px 0}
+.fxControls{padding:12px 14px 0}
+#fxSheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#17171d;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #000c;max-height:58vh;display:none}
+#fxSheet.open{display:block;animation:fxUp .28s ease both}
+@keyframes fxUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+#fxSheet .fxPanel{margin:0;max-height:58vh}
+#fxSheet .fxGrid{max-height:38vh}
+@media (prefers-reduced-motion:reduce){#fxSheet.open{animation:none}}
 </style></head><body>
 <header><h1>✨ Sagor AI Studio</h1><p>ফটো, ভিডিও, CapCut-স্টাইল এডিটর, ব্যাকগ্রাউন্ড, সাউন্ড, ইফেক্ট ও ট্রানজিশন — আলাদা আলাদা টুল</p>
 <button class="btn" id="install">📱 অ্যাপ ইনস্টল</button></header>
@@ -467,9 +507,12 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 </section>
 
 <section id="effects" class="card hidden"><h2>✨ ইফেক্ট টুল</h2>
-<p><small>ছবি দিয়ে বিভিন্ন ইফেক্ট চাপো। একই ইফেক্ট ভিডিও টুলে তোলা ভিডিওতেও লাগবে।</small></p>
-<input type="file" id="efile" accept="image/*"><br><br><canvas id="ec"></canvas>
-<p id="fxbtns"></p>
+<div class="fxTop"><button onclick="show('home')" aria-label="বন্ধ">✕</button><button onclick="document.querySelector('#fxPanelPhoto .fxSearch input').focus()" aria-label="খোঁজো">🔍</button><span class="sp"></span><button class="fxUhd" onclick="alert('AI UHD: এক্সপোর্ট কোয়ালিটি এডিটরে 1080p বেছে নাও ✨')">AI UHD ▾</button><button class="fxExport" onclick="dl(ec,'sagor-effect.png')">Export</button></div>
+<div class="fxPreview"><canvas id="ec"></canvas></div>
+<div class="fxPlayRow"><button onclick="show('editor')" title="ফুলস্ক্রিন এডিটর">⛶</button><button onclick="drawEffect()" title="প্রিভিউ">▶</button><span><button onclick="resetEffect()" title="Undo">↩</button> <button onclick="drawEffect()" title="Redo">↪</button></span></div>
+<div class="fxPanel" id="fxPanelPhoto"></div>
+<div class="fxControls"><p><small>ছবি দিয়ে ইফেক্ট চাপো। একই ইফেক্ট এডিটরের ক্লিপ আর ভিডিও টুলেও লাগবে।</small></p>
+<input type="file" id="efile" accept="image/*"><p id="fxbtns" class="hidden"></p>
 <div class="grid">
 <label>রঙ ঘোরাও (Hue)<input id="ehue" type="range" min="0" max="360" value="0"></label>
 <label>ইফেক্টের মাত্রা<input id="eamt" type="range" min="0" max="200" value="100"></label>
@@ -478,7 +521,7 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 </div>
 <p><button class="btn" onclick="drawEffect(true)">🖼️ ফ্রেম দাও</button>
 <button class="btn" onclick="resetEffect()">↩️ নরমাল করো</button>
-<button class="btn" onclick="dl(ec,'sagor-effect.png')">⬇️ ডাউনলোড</button></p>
+<button class="btn" onclick="dl(ec,'sagor-effect.png')">⬇️ ডাউনলোড</button></p></div>
 </section>
 
 <section id="trans" class="card hidden"><h2>🔀 ট্রানজিশন টুল</h2>
@@ -576,6 +619,7 @@ select:focus,input[type=text]:focus,input[type=number]:focus{outline:2px solid #
 <button onclick="edTool(this,'background')"><span>🎨</span>Background</button>
 <button onclick="edTool(this,'canvas')"><span>📐</span>Canvas</button></nav>
 <audio id="edAudio" loop></audio>
+<div id="fxSheet"><div class="fxPanel" id="fxPanelEditor"></div></div>
 </section>
 
 <section id="templates" class="card hidden"><h2>🖼️ ফটো টেমপ্লেট — ছবি দিলেই অটো অ্যাপ্লাই</h2>
@@ -1036,12 +1080,75 @@ recorder.start();recBtn.textContent='⏹️ থামাও'}catch(e){alert('ম
 // Effects
 let eimg=new Image(),epreset='',eframed=false;
 const PRESETS={'নরমাল':'','সাদা-কালো':'grayscale(1)','সেপিয়া':'sepia(1)','ভিনটেজ':'sepia(.6) contrast(1.1) brightness(1.05)','উষ্ণ':'sepia(.35) saturate(1.4)','ঠান্ডা':'hue-rotate(15deg) saturate(1.2) brightness(1.05)','নাটকীয়':'contrast(1.5) saturate(1.3)','স্বপ্ন':'blur(1.5px) brightness(1.15) saturate(1.3)','নিয়ন':'saturate(2.5) contrast(1.3) hue-rotate(-20deg)','পোস্টার':'contrast(1.8) saturate(1.8)','উল্টো রঙ':'invert(1)','গোলাপি':'sepia(.3) hue-rotate(-30deg) saturate(1.6)'};
-Object.keys(PRESETS).forEach(n=>{let b=document.createElement('button');b.className='btn';b.style.margin='3px';b.textContent=n;
-b.onclick=()=>{epreset=PRESETS[n];drawEffect();if(vv.src)vv.style.filter=epreset};fxbtns.appendChild(b)});
+
+// Trending effects grid (screenshot moto): name, tabs, filter, overlay, anim, thumb gradient, scene emoji
+const FX_TABS=['Trending','New Year🎆','Butterbear','Classic','NEW','Highlight'];
+const FX=[
+['None',['Trending'],'','','','linear-gradient(150deg,#2a2a33,#17171d)','⊘'],
+['Blur',['Trending','Highlight'],'blur(2.5px) brightness(1.06)','','','linear-gradient(150deg,#f9a8d4,#fde68a)','🌸✨'],
+['Shake',['Trending','NEW'],'saturate(1.35) contrast(1.12)','','shake','linear-gradient(150deg,#fdba74,#f472b6)','💃🎉'],
+['Diamond Zoom',['Trending','New Year🎆','Highlight'],'brightness(1.14) saturate(1.45)','sparkle','zoom','linear-gradient(150deg,#38bdf8,#2563eb)','💎✨'],
+['Butterfly Dream',['Trending','Butterbear'],'brightness(1.1) saturate(1.3) hue-rotate(-12deg)','sparkle','','linear-gradient(150deg,#7dd3fc,#a5f3fc)','🦋🌈'],
+['Edge Glow',['Trending','NEW','Highlight'],'contrast(1.22) saturate(1.5)','edge','','linear-gradient(150deg,#1e3a8a,#0ea5e9)','🌟💙'],
+['Black Flash 2',['Trending','NEW'],'contrast(1.35) saturate(1.25)','flash','','linear-gradient(150deg,#7f1d1d,#db2777)','⚡🖤'],
+['Butterfly Flutter',['Trending','Butterbear'],'sepia(.22) saturate(1.45) brightness(1.08)','hearts','','linear-gradient(150deg,#fbcfe8,#fde68a)','🦋💗'],
+['Heart Rain',['Trending','Butterbear'],'sepia(.28) hue-rotate(-28deg) saturate(1.6)','hearts','','linear-gradient(150deg,#ec4899,#7c3aed)','❤️🌧️'],
+['Sparkle Glow',['Trending','Highlight','New Year🎆'],'brightness(1.16) saturate(1.4)','sparkle','','linear-gradient(150deg,#f59e0b,#ec4899)','✨👑'],
+['Fireworks',['New Year🎆'],'contrast(1.3) saturate(1.7) brightness(1.08)','fireworks','','linear-gradient(150deg,#111827,#7c3aed)','🎆🎇'],
+['Golden Party',['New Year🎆','Highlight'],'sepia(.45) saturate(1.7) brightness(1.12)','stars','','linear-gradient(150deg,#92400e,#facc15)','🥳✨'],
+['Snow Fall',['New Year🎆','Classic'],'brightness(1.12) saturate(.85) hue-rotate(12deg)','snow','','linear-gradient(150deg,#bae6fd,#e0f2fe)','❄️☃️'],
+['Party Flash',['New Year🎆','NEW'],'saturate(2) contrast(1.25)','flash','shake','linear-gradient(150deg,#db2777,#f59e0b)','🎉🪩'],
+['Cute Pink',['Butterbear'],'sepia(.3) hue-rotate(-32deg) saturate(1.55) brightness(1.1)','hearts','','linear-gradient(150deg,#f9a8d4,#fbcfe8)','🧸💗'],
+['Soft Dream',['Butterbear','Classic'],'blur(1.4px) brightness(1.16) saturate(1.28)','sparkle','','linear-gradient(150deg,#ddd6fe,#fbcfe8)','☁️✨'],
+['Teddy Warm',['Butterbear','Classic'],'sepia(.5) saturate(1.35) brightness(1.06)','','','linear-gradient(150deg,#d97706,#fde68a)','🧸🍯'],
+['B&W Film',['Classic'],'grayscale(1) contrast(1.18)','grain','','linear-gradient(150deg,#374151,#111827)','🎞️🖤'],
+['Sepia',['Classic'],'sepia(1)','','','linear-gradient(150deg,#92400e,#d6a05a)','📜🤎'],
+['Vintage',['Classic'],'sepia(.6) contrast(1.1) brightness(1.05)','vignette','','linear-gradient(150deg,#78350f,#f59e0b)','📷🎞️'],
+['Warm',['Classic'],'sepia(.35) saturate(1.4)','','','linear-gradient(150deg,#f97316,#facc15)','🌅🧡'],
+['Cool',['Classic'],'hue-rotate(15deg) saturate(1.2) brightness(1.05)','','','linear-gradient(150deg,#0ea5e9,#22d3ee)','🧊💙'],
+['Dramatic',['Classic','Highlight'],'contrast(1.5) saturate(1.3)','vignette','','linear-gradient(150deg,#111827,#7f1d1d)','🎬🔥'],
+['Poster',['Classic','NEW'],'contrast(1.8) saturate(1.8)','','','linear-gradient(150deg,#dc2626,#f59e0b)','🖼️🎨'],
+['Invert',['Classic'],'invert(1)','','','linear-gradient(150deg,#e5e7eb,#6b7280)','🙃🌈'],
+['Neon',['NEW','Highlight'],'saturate(2.5) contrast(1.3) hue-rotate(-20deg)','edge','','linear-gradient(150deg,#4c1d95,#ec4899)','💜⚡'],
+['Glitch',['NEW'],'saturate(1.9) contrast(1.35) hue-rotate(18deg)','','shake','linear-gradient(150deg,#164e63,#db2777)','📺⚡'],
+['Zoom Pulse',['NEW'],'brightness(1.1) saturate(1.45)','','zoom','linear-gradient(150deg,#065f46,#22c55e)','🔍💚'],
+['Star Glow',['NEW','Highlight','New Year🎆'],'brightness(1.18) saturate(1.35)','stars','','linear-gradient(150deg,#1e3a8a,#facc15)','⭐🌙'],
+['Pink Love',['Highlight','Butterbear'],'sepia(.3) hue-rotate(-30deg) saturate(1.6)','hearts','','linear-gradient(150deg,#db2777,#f9a8d4)','💗🌸']];
+let fxSel='None',eFxOverlay='',eFxAnim='';
+function fxByName(n){return FX.find(f=>f[0]===n)||FX[0]}
+function buildFxPanel(el,mode){
+ el.innerHTML='<div class="fxSearchRow"><div class="fxSearch">🔍<input type="text" placeholder="People are searching blur"></div><button class="fxCheck" title="ঠিক আছে">✓</button></div>'+
+ '<div class="fxTabs">'+FX_TABS.map((t,i)=>'<button data-tab="'+t+'" class="'+(i===0?'active':'')+'">'+t+'</button>').join('')+'</div><div class="fxGrid"></div>';
+ let grid=el.querySelector('.fxGrid'),input=el.querySelector('input'),tab='Trending';
+ function render(){let q=input.value.trim().toLowerCase();
+  let list=FX.filter(f=>(q?f[0].toLowerCase().includes(q):f[1].includes(tab)));
+  grid.innerHTML=list.length?'':'<div class="fxEmpty">কোনো ইফেক্ট পাওয়া যায়নি 🔍</div>';
+  list.forEach(f=>{let b=document.createElement('button');b.className='fxTile'+(f[0]===fxSel?' sel':'');
+   b.innerHTML='<span class="fxThumb" style="background:'+f[5]+'">'+(f[0]==='None'?'':'<span class="fxDl">↓</span>')+'<span class="scene">'+f[6]+'</span></span><span class="fxName">'+f[0]+'</span>';
+   b.onclick=()=>applyFx(f[0],mode);grid.appendChild(b)})}
+ el.querySelectorAll('.fxTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;input.value='';
+  el.querySelectorAll('.fxTabs button').forEach(x=>x.classList.toggle('active',x===b));render()});
+ input.oninput=render;
+ el.querySelector('.fxCheck').onclick=()=>{if(mode==='editor')closeFxSheet();else show('editor')};
+ el._fxRender=render;render()}
+function refreshFxPanels(){document.querySelectorAll('.fxPanel').forEach(el=>{if(el._fxRender)el._fxRender()})}
+function applyFx(name,mode){let f=fxByName(name);fxSel=name;epreset=f[2];eFxOverlay=f[3];eFxAnim=f[4];
+ if(['vignette','grain','hearts','stars','sparkle','snow'].includes(f[3]))eover.value=f[3];else eover.value='';
+ drawEffect();if(vv.src)vv.style.filter=epreset;
+ let c=edClips[edSel];
+ if(c){edPushHistory();c.filter=f[2];c.fx=name;c.fxOverlay=f[3];c.fxAnim=f[4];edSyncControls();edRender();scheduleAutosave();
+  edMsg.textContent='✨ '+name+' ইফেক্ট ক্লিপে বসেছে'}
+ else if(mode==='editor')edMsg.textContent='✨ '+name+' বেছে নেওয়া হয়েছে — ক্লিপ যোগ করলেই বসবে';
+ refreshFxPanels()}
+function openFxSheet(){document.getElementById('fxSheet').classList.add('open');refreshFxPanels()}
+function closeFxSheet(){document.getElementById('fxSheet').classList.remove('open')}
+buildFxPanel(document.getElementById('fxPanelPhoto'),'photo');
+buildFxPanel(document.getElementById('fxPanelEditor'),'editor');
+
 efile.onchange=e=>{if(e.target.files[0]){eimg.onload=()=>drawEffect();eimg.src=URL.createObjectURL(e.target.files[0])}};
 let fxRaf=rafThrottle(()=>drawEffect());['ehue','eamt'].forEach(id=>document.getElementById(id).oninput=fxRaf);
 eover.onchange=()=>drawEffect();
-function resetEffect(){epreset='';ehue.value=0;eamt.value=100;eover.value='';eframed=false;drawEffect()}
+function resetEffect(){epreset='';fxSel='None';eFxOverlay='';eFxAnim='';ehue.value=0;eamt.value=100;eover.value='';eframed=false;drawEffect();refreshFxPanels()}
 function drawEffect(frame){if(frame)eframed=true;if(!eimg.width){if(frame)alert('আগে ছবি দাও');return}
 let sc=Math.min(1,1600/Math.max(eimg.width,eimg.height)),ew=Math.round(eimg.width*sc),eh=Math.round(eimg.height*sc);
 if(ec.width!==ew||ec.height!==eh){ec.width=ew;ec.height=eh}
@@ -1051,8 +1158,11 @@ x.globalAlpha=1;x.filter='none';let o=eover.value;
 if(o==='vignette'){let g=x.createRadialGradient(ec.width/2,ec.height/2,ec.width/3,ec.width/2,ec.height/2,ec.width/1.2);
 g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=g;x.fillRect(0,0,ec.width,ec.height)}
 if(o==='grain'){x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<2500;i++)x.fillRect(Math.random()*ec.width,Math.random()*ec.height,1.5,1.5)}
-let em={hearts:'❤️',stars:'⭐',sparkle:'✨',snow:'❄️'}[o];
-if(em){x.font=Math.max(28,ec.width/18)+'px sans-serif';for(let i=0;i<28;i++)x.fillText(em,Math.random()*ec.width,Math.random()*ec.height)}
+let em={hearts:'❤️',stars:'⭐',sparkle:'✨',snow:'❄️',fireworks:'🎆'}[o]||{hearts:'❤️',stars:'⭐',sparkle:'✨',snow:'❄️',fireworks:'🎆'}[eFxOverlay];
+if(em){x.font=Math.max(28,ec.width/18)+'px sans-serif';for(let i=0;i<28;i++)x.fillText(em,(i*197)%ec.width,(i*311)%ec.height)}
+if(eFxOverlay==='edge'){x.strokeStyle='#facc15';x.lineWidth=Math.max(8,ec.width/70);x.shadowColor='#f59e0b';x.shadowBlur=36;
+x.strokeRect(x.lineWidth,x.lineWidth,ec.width-2*x.lineWidth,ec.height-2*x.lineWidth);x.shadowBlur=0}
+if(eFxOverlay==='flash'){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,ec.width,ec.height)}
 if(eframed){x.strokeStyle=eframe.value;x.lineWidth=Math.max(10,ec.width/60);x.strokeRect(x.lineWidth/2,x.lineWidth/2,ec.width-x.lineWidth,ec.height-x.lineWidth)}}
 
 // Transitions
@@ -1144,18 +1254,23 @@ d.onclick=()=>{edSel=i;edSyncControls();edRefresh();edRender()};tl.appendChild(d
 let head=document.getElementById('edHead');head.style.left=(total?6+edT/total*Math.max(0,tl.scrollWidth-12):6)+'px';
 edTime.textContent=edT.toFixed(1)+' / '+total.toFixed(1)+' সেকেন্ড';edSyncControls();edListOverlays()}
 function edSyncControls(){let c=edClips[edSel];if(!c)return;edTrimS.value=c.trimS.toFixed(1);edTrimE.value=c.trimE.toFixed(1);
-edSpeed.value=String(c.speed);edFilter.value=c.filter;edTrans.value=c.trans;edReverse.checked=c.reverse}
+edSpeed.value=String(c.speed);
+if(c.filter&&![...edFilter.options].some(o=>o.value===c.filter)){let o=document.createElement('option');o.value=c.filter;o.textContent='✨ '+(c.fx||'ইফেক্ট');edFilter.appendChild(o)}
+edFilter.value=c.filter;edTrans.value=c.trans;edReverse.checked=c.reverse}
 function edApplyClip(){let c=edClips[edSel];if(!c){alert('আগে ক্লিপ যোগ করো');return}edPushHistory();
 c.trimS=Math.max(0,Math.min(+edTrimS.value||0,c.dur-.1));c.trimE=Math.max(c.trimS+.1,Math.min(+edTrimE.value||c.dur,c.dur));
 c.speed=+edSpeed.value;c.filter=edFilter.value;c.trans=edTrans.value;c.reverse=edReverse.checked;edRefresh();edRender();scheduleAutosave()}
-function edDrawMedia(c,local,alpha,dx,scale,blur){let el=c.el,w=edCv.width,h=edCv.height;
+function edDrawMedia(c,local,alpha,dx,scale,blur,dy,rot){let el=c.el,w=edCv.width,h=edCv.height;
 let mw=c.type==='video'?el.videoWidth:el.naturalWidth,mh=c.type==='video'?el.videoHeight:el.naturalHeight;if(!mw)return;
 if(c.type==='video'){let st=c.reverse?c.trimE-local*c.speed:c.trimS+local*c.speed;
 if(Math.abs(el.currentTime-st)>.28){try{el.currentTime=Math.max(0,Math.min(c.dur-.05,st))}catch(e){}}}
-let s=Math.max(w/mw,h/mh)*(scale||1);edX.save();edX.globalAlpha=alpha==null?1:alpha;
+let fxScale=scale||1,fxDx=dx||0,fxDy=dy||0,fxRot=rot||0;
+if(c.fxAnim==='shake'){fxDx+=Math.sin(local*42)*w*.012;fxDy+=Math.cos(local*37)*h*.008}
+if(c.fxAnim==='zoom'){fxScale*=1+.09*(.5+.5*Math.sin(local*5.2));fxRot+=Math.sin(local*2.6)*.012}
+let s=Math.max(w/mw,h/mh)*fxScale;edX.save();edX.globalAlpha=alpha==null?1:alpha;
 let enh=c.enhance?(' contrast('+(1+c.enhance/100*.16)+') saturate('+(1+c.enhance/100*.22)+') brightness('+(1+c.enhance/100*.05)+')'):'';
 edX.filter=((c.filter||'')+enh+(blur?' blur('+blur+'px)':'')).trim()||'none';
-edX.translate(w/2+(dx||0),h/2);edX.drawImage(el,-mw*s/2,-mh*s/2,mw*s,mh*s);edX.restore()}
+edX.translate(w/2+fxDx,h/2+fxDy);if(fxRot)edX.rotate(fxRot);edX.drawImage(el,-mw*s/2,-mh*s/2,mw*s,mh*s);edX.restore()}
 function edRender(){edX.fillStyle=edBgColor;edX.fillRect(0,0,edCv.width,edCv.height);
 let loc=edLocate(edT);if(loc){let{c,local,i}=loc;
 edClips.forEach((x,j)=>{if(x.type==='video'&&j!==i)x.el.pause()});
@@ -1168,6 +1283,18 @@ else if(c.trans==='slide')edDrawMedia(c,local,1,(1-p)*edCv.width,1,0);
 else if(c.trans==='zoom')edDrawMedia(c,local,p,0,.75+.25*p,0);
 else if(c.trans==='blur')edDrawMedia(c,local,p,0,1,(1-p)*14)}
 else edDrawMedia(c,local,1,0,1,0)}
+if(loc&&loc.c.fxOverlay){let fo=loc.c.fxOverlay,W=edCv.width,H=edCv.height;
+let em={hearts:'❤️',stars:'⭐',sparkle:'✨',snow:'❄️',fireworks:'🎆'}[fo];
+if(em){edX.save();edX.font=Math.max(30,W/16)+'px sans-serif';
+for(let i=0;i<26;i++){let px=(i*197+edT*46*(1+i%3))%W,py=(i*311+edT*(fo==='snow'?90:55)*(1+i%4))%(H+80)-40;
+edX.fillText(em,px,py)}edX.restore()}
+if(fo==='edge'){edX.save();edX.strokeStyle='#facc15';edX.lineWidth=Math.max(8,W/70);edX.shadowColor='#f59e0b';edX.shadowBlur=42;
+edX.strokeRect(edX.lineWidth,edX.lineWidth,W-2*edX.lineWidth,H-2*edX.lineWidth);edX.restore()}
+if(fo==='flash'&&Math.sin(edT*9)>0.55){edX.fillStyle='rgba(0,0,0,.45)';edX.fillRect(0,0,W,H)}
+if(fo==='vignette'){let g=edX.createRadialGradient(W/2,H/2,W/3,W/2,H/2,W/1.15);
+g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');edX.fillStyle=g;edX.fillRect(0,0,W,H)}
+if(fo==='grain'){edX.fillStyle='rgba(255,255,255,.45)';
+for(let i=0;i<900;i++)edX.fillRect((i*733+edT*997)%W,(i*389+edT*613)%H,2,2)}}
 edOverlays.filter(o=>edT>=o.start&&edT<=o.end).forEach(o=>{edX.save();edX.textAlign='center';
 edX.font='bold '+(o.size*edScale)+'px sans-serif';edX.fillStyle=o.color;edX.strokeStyle='#000';edX.lineWidth=Math.max(3,o.size*edScale/12);
 let y=o.pos==='top'?(o.size+30)*edScale:o.pos==='center'?edCv.height/2:edCv.height-60*edScale;
@@ -1302,7 +1429,7 @@ function edFocusText(){document.getElementById('edTextHead').scrollIntoView({beh
 function edTool(btn,kind){document.querySelectorAll('#edToolbar button').forEach(b=>b.classList.toggle('active',b===btn));
 if(btn&&btn.scrollIntoView)btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 if(kind==='audio'){document.getElementById('edMusic').click();return}
-if(kind==='effects'){show('effects');return}
+if(kind==='effects'){openFxSheet();return}
 if(kind==='background'){show('bg');return}
 if(kind==='text'||kind==='captions'){if(kind==='captions'&&!edText.value)edText.value='ক্যাপশন লেখো 💬';edFocusText();return}
 if(kind==='overlay'){document.getElementById('edStickers').scrollIntoView({behavior:'smooth'});return}
@@ -1350,7 +1477,11 @@ const PROMPT_EFFECTS=[
 [/রঙিন|colorful|colourful|vivid/,'saturate(2) contrast(1.15)','রঙিন ইফেক্ট'],
 [/উজ্জ্বল|bright/,'brightness(1.2) saturate(1.25)','উজ্জ্বল ইফেক্ট'],
 [/অন্ধকার|dark|moody/,'brightness(.75) contrast(1.2)','অন্ধকার ইফেক্ট'],
-[/নরমাল|normal|original|আগের মতো/,'','নরমাল (ইফেক্ট সরানো)']];
+[/নরমাল|normal|original|আগের মতো/,'','নরমাল (ইফেক্ট সরানো)'],
+[/ব্লার|blur/,'blur(2.5px) brightness(1.06)','Blur ইফেক্ট'],
+[/শেক|shake|কাঁপ/,'saturate(1.35) contrast(1.12)','Shake ইফেক্ট'],
+[/ডায়মন্ড|diamond/,'brightness(1.14) saturate(1.45)','Diamond Zoom ইফেক্ট'],
+[/বাটারফ্লাই|butterfly/,'brightness(1.1) saturate(1.3) hue-rotate(-12deg)','Butterfly Dream ইফেক্ট']];
 function promptExample(t){let el=document.getElementById('edPrompt');el.value=t;applyPrompt('editor')}
 const PROMPT_UI={photo:['photoPrompt','photoPromptMsg','photoMicBtn'],editor:['edPrompt','edPromptMsg','edMicBtn'],
 sound:['soundPrompt','soundPromptMsg','soundMicBtn'],video:['videoPrompt','videoPromptMsg','videoMicBtn'],
